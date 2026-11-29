@@ -5,7 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Jorenoe Tools - 独立开发者的工具集合。">
+<meta name="theme-color" content="#080b14">
 <title>Jorenoe Tools - Developer Toolkit</title>
+
+<!-- Lucide 图标库 -->
+<script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
 :root {
@@ -18,6 +22,7 @@
     --primary: #738cff;
     --purple: #a16ef0;
     --green: #77d8a3;
+    --warning: #eac477;
 }
 
 * {
@@ -35,23 +40,36 @@ body {
     line-height: 1.7;
 }
 
-a { color: inherit; text-decoration: none; }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
 button, input { font: inherit; }
+
+button { color: inherit; }
 
 .container {
     width: min(1150px, 91%);
     margin: auto;
 }
 
-/* 导航 */
+[data-lucide] {
+    width: 17px;
+    height: 17px;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+/* 导航栏 */
 
 header {
     height: 76px;
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(8,11,20,.9);
+    background: rgba(8,11,20,.92);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
 }
@@ -74,18 +92,44 @@ header {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 25px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
 }
 
-.nav-links a:hover { color: white; }
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-links a:hover [data-lucide] {
+    color: var(--primary);
+}
 
 .github-link {
     border: 1px solid #34415b;
     border-radius: 8px;
-    padding: 8px 15px;
+    padding: 9px 15px;
     color: white !important;
+    background: #151d2d;
+    transition: .25s;
+}
+
+.github-link:hover {
+    background: #202d46;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.github-link .github-icon {
+    width: 19px;
+    height: 19px;
 }
 
 /* 首页 */
@@ -98,7 +142,9 @@ header {
 }
 
 .hero-tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 6px 15px;
     border: 1px solid #394b83;
     border-radius: 30px;
@@ -106,6 +152,11 @@ header {
     font-size: 12px;
     letter-spacing: 1px;
     margin-bottom: 25px;
+}
+
+.hero-tag i {
+    width: 15px;
+    height: 15px;
 }
 
 .hero h1 {
@@ -139,6 +190,7 @@ header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 9px;
     padding: 12px 25px;
     border-radius: 9px;
     font-size: 14px;
@@ -160,7 +212,10 @@ header {
     color: #d2d9e9;
 }
 
-.btn-outline:hover { border-color: var(--primary); }
+.btn-outline:hover {
+    border-color: var(--primary);
+    background: #151d2d;
+}
 
 /* 统计 */
 
@@ -225,7 +280,10 @@ section { padding: 75px 0; }
 }
 
 .category {
-    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
     border: 1px solid var(--border);
     background: #101624;
     border-radius: 8px;
@@ -235,6 +293,11 @@ section { padding: 75px 0; }
     transition: .2s;
 }
 
+.category i {
+    width: 15px;
+    height: 15px;
+}
+
 .category:hover,
 .category.active {
     background: #27375e;
@@ -242,9 +305,24 @@ section { padding: 75px 0; }
     color: white;
 }
 
+.search-wrap {
+    position: relative;
+    width: 260px;
+}
+
+.search-wrap i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    width: 16px;
+    height: 16px;
+}
+
 .search {
-    width: 240px;
-    padding: 10px 14px;
+    width: 100%;
+    padding: 10px 14px 10px 39px;
     outline: none;
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -254,6 +332,8 @@ section { padding: 75px 0; }
 }
 
 .search:focus { border-color: var(--primary); }
+
+/* 工具卡片 */
 
 .tool-grid {
     display: grid;
@@ -296,12 +376,20 @@ section { padding: 75px 0; }
 }
 
 .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: 10px;
     color: var(--green);
     background: #15372b;
     border: 1px solid #245b43;
     padding: 4px 9px;
     border-radius: 20px;
+}
+
+.status i {
+    width: 11px;
+    height: 11px;
 }
 
 .status-pre {
@@ -317,10 +405,18 @@ section { padding: 75px 0; }
 }
 
 .version {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     color: #9eafff;
     font-size: 12px;
     font-weight: 600;
     margin-bottom: 10px;
+}
+
+.version i {
+    width: 13px;
+    height: 13px;
 }
 
 .tool-card p {
@@ -355,12 +451,38 @@ section { padding: 75px 0; }
     padding-top: 20px;
 }
 
+.tool-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.tool-date i {
+    width: 13px;
+    height: 13px;
+}
+
+.tool-links {
+    display: flex;
+    gap: 12px;
+}
+
 .tool-bottom a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: 12px;
     color: #9eafff;
 }
 
 .tool-bottom a:hover { color: white; }
+
+.tool-bottom a i {
+    width: 13px;
+    height: 13px;
+}
 
 .asset-list {
     display: flex;
@@ -374,12 +496,13 @@ section { padding: 75px 0; }
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    padding: 8px 10px;
+    padding: 9px 10px;
     border: 1px solid #26334c;
     border-radius: 7px;
     color: #aebcf5;
     font-size: 11px;
     overflow-wrap: anywhere;
+    transition: .2s;
 }
 
 .asset-link:hover {
@@ -387,9 +510,22 @@ section { padding: 75px 0; }
     border-color: #52699e;
 }
 
+.asset-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.asset-name i {
+    width: 14px;
+    height: 14px;
+}
+
 .asset-count {
     color: var(--muted);
     white-space: nowrap;
+    font-size: 10px;
 }
 
 .release-notes {
@@ -401,9 +537,17 @@ section { padding: 75px 0; }
 }
 
 .release-notes summary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
     color: #a5b3d0;
     cursor: pointer;
     font-size: 11px;
+}
+
+.release-notes summary i {
+    width: 14px;
+    height: 14px;
 }
 
 .release-notes pre {
@@ -423,25 +567,52 @@ section { padding: 75px 0; }
     grid-column: 1 / -1;
 }
 
+.empty i, .loading i, .error i {
+    display: block;
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 12px;
+}
+
 .error { color: #f09a9a; }
 
 .refresh-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
     color: var(--muted);
     font-size: 11px;
     margin-bottom: 18px;
 }
 
+.refresh-info i {
+    width: 14px;
+    height: 14px;
+}
+
 .refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     border: 1px solid var(--border);
     background: #101624;
     color: #aebcf5;
     border-radius: 7px;
-    padding: 7px 12px;
+    padding: 8px 13px;
     cursor: pointer;
     font-size: 11px;
+    transition: .2s;
 }
 
-.refresh-btn:hover { border-color: var(--primary); }
+.refresh-btn:hover {
+    border-color: var(--primary);
+    background: #18233a;
+}
+
+.refresh-btn i {
+    width: 14px;
+    height: 14px;
+}
 
 /* 关于作者 */
 
@@ -486,21 +657,20 @@ section { padding: 75px 0; }
 .about-links {
     display: flex;
     gap: 18px;
+    flex-wrap: wrap;
     margin-top: 15px;
     font-size: 12px;
     color: #9eafff;
 }
 
-/* 页脚 */
-
-footer {
-    padding: 35px 0;
-    text-align: center;
-    color: #66728a;
-    font-size: 12px;
+.about-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
-    
+.about-links a:hover { color: white; }
+
 /* 免责声明 */
 
 .disclaimer-section {
@@ -532,6 +702,11 @@ footer {
     color: #f2c46f;
     background: #382d1d;
     border: 1px solid #66502d;
+}
+
+.disclaimer-icon i {
+    width: 29px;
+    height: 29px;
 }
 
 .disclaimer-header h2 {
@@ -574,10 +749,17 @@ footer {
 }
 
 .disclaimer-warning strong {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     color: #eac477;
     font-size: 14px;
     margin-bottom: 6px;
+}
+
+.disclaimer-warning strong i {
+    width: 15px;
+    height: 15px;
 }
 
 .disclaimer-warning p {
@@ -589,14 +771,17 @@ footer {
 .disclaimer-final {
     margin-top: 25px;
     padding: 22px;
-    background: linear-gradient(120deg, #302719, #241f1a);
+    background: linear-gradient(120deg,#302719,#241f1a);
     border: 1px solid #68502b;
     border-radius: 10px;
     text-align: center;
 }
 
 .disclaimer-final strong {
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
     color: #f2c46f;
     font-size: 15px;
     margin-bottom: 9px;
@@ -616,28 +801,28 @@ footer {
     font-weight: 700;
 }
 
-@media(max-width:560px) {
-    .disclaimer-section {
-        padding: 55px 0;
-    }
+/* 页脚 */
 
-    .disclaimer-content {
-        padding: 18px;
-    }
-
-    .disclaimer-warning {
-        padding: 15px;
-    }
-
-    .disclaimer-final {
-        padding: 18px 14px;
-    }
-
-    .disclaimer-header h2 {
-        font-size: 23px;
-    }
+footer {
+    padding: 35px 0;
+    text-align: center;
+    color: #66728a;
+    font-size: 12px;
+    border-top: 1px solid #182033;
 }
 
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+}
+
+.footer-brand i {
+    width: 19px;
+    height: 19px;
+    color: #9eafff;
+}
 
 footer strong { color: #aab8d4; }
 
@@ -648,26 +833,43 @@ footer strong { color: #aab8d4; }
     .nav-links { gap: 15px; }
 }
 
+@media(max-width:650px) {
+    .nav-links a:not(.github-link) {
+        display: none;
+    }
+}
+
 @media(max-width:560px) {
     .tool-grid { grid-template-columns: 1fr; }
-    .hero { padding: 80px 0 65px; }
-    .hero h1 { letter-spacing: -2px; }
-    .stats { gap: 30px; }
 
-    .nav-links a:not(.github-link) { display: none; }
+    .hero { padding: 80px 0 65px; }
+
+    .hero h1 { letter-spacing: -2px; }
+
+    .stats { gap: 30px; }
 
     .section-heading {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .search { width: 100%; }
+    .search-wrap { width: 100%; }
 
     .about-card {
         align-items: flex-start;
         flex-direction: column;
         padding: 25px;
     }
+
+    .disclaimer-section { padding: 55px 0; }
+
+    .disclaimer-content { padding: 18px; }
+
+    .disclaimer-warning { padding: 15px; }
+
+    .disclaimer-final { padding: 18px 14px; }
+
+    .disclaimer-header h2 { font-size: 23px; }
 }
 </style>
 </head>
@@ -676,28 +878,65 @@ footer strong { color: #aab8d4; }
 
 <header>
     <div class="container nav">
-        <a href="#" class="logo">JORENOE<span>.</span></a>
+
+        <a href="#home" class="logo">
+            JORENOE<span>.</span>
+        </a>
 
         <nav class="nav-links">
-            <a href="#home">😀首页</a>
-            <a href="#tools">🛠️工具集合</a>
-            <a href="#about">🔫关于作者</a>
-            <a href="#fuck">⚠️注意事项</a>
+
+            <a href="#home">
+                <i data-lucide="house"></i>
+                首页
+            </a>
+
+            <a href="#tools">
+                <i data-lucide="wrench"></i>
+                工具集合
+            </a>
+
+            <a href="#about">
+                <i data-lucide="user-round"></i>
+                关于作者
+            </a>
+
+            <a href="#disclaimer">
+                <i data-lucide="shield-alert"></i>
+                注意事项
+            </a>
+
             <a id="githubLink"
                href="https://github.com/JoraNoe"
                target="_blank"
                rel="noopener noreferrer"
-               class="github-link">GitHub ↗</a>
+               class="github-link">
+
+                <!-- GitHub 官方 Octocat 图标 -->
+                <svg class="github-icon"
+                     viewBox="0 0 24 24"
+                     fill="currentColor"
+                     aria-label="GitHub">
+                    <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.02.76 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z"/>
+                </svg>
+
+                GitHub
+
+                <i data-lucide="external-link"></i>
+            </a>
+
         </nav>
     </div>
 </header>
 
 <main>
 
+<!-- 首页 -->
+
 <section class="hero" id="home">
     <div class="container">
 
         <div class="hero-tag">
+            <i data-lucide="code-2"></i>
             INDEPENDENT DEVELOPER · TOOLKIT
         </div>
 
@@ -713,8 +952,11 @@ footer strong { color: #aab8d4; }
         </p>
 
         <div class="hero-actions">
+
             <a href="#tools" class="btn btn-primary">
-                探索我的工具 ↓
+                <i data-lucide="rocket"></i>
+                探索我的工具
+                <i data-lucide="arrow-down"></i>
             </a>
 
             <a id="heroGithub"
@@ -722,11 +964,22 @@ footer strong { color: #aab8d4; }
                target="_blank"
                rel="noopener noreferrer"
                class="btn btn-outline">
-                访问 GitHub ↗
+
+                <svg viewBox="0 0 24 24"
+                     width="18"
+                     height="18"
+                     fill="currentColor">
+                    <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.02.76 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z"/>
+                </svg>
+
+                访问 GitHub
+                <i data-lucide="external-link"></i>
             </a>
+
         </div>
 
         <div class="stats">
+
             <div class="stat">
                 <strong id="toolCount">--</strong>
                 <span>发布版本</span>
@@ -741,62 +994,92 @@ footer strong { color: #aab8d4; }
                 <strong id="downloadCount">--</strong>
                 <span>累计下载</span>
             </div>
+
         </div>
     </div>
 </section>
+
+<!-- 工具集合 -->
 
 <section class="tools-section" id="tools">
     <div class="container">
 
         <div class="section-heading">
+
             <div>
-                <h2>我的工具集合</h2>
+                <h2>
+                    <i data-lucide="package-open"
+                       style="display:inline-block;vertical-align:middle;color:#9eafff;"></i>
+                    我的工具集合
+                </h2>
+
                 <p>Tools & Projects · 实用工具与个人作品</p>
             </div>
 
             <button class="refresh-btn" id="refreshBtn">
-                ↻ 刷新数据
+                <i data-lucide="refresh-cw"></i>
+                刷新数据
             </button>
+
         </div>
 
         <div class="toolbar">
+
             <div class="categories" id="categories">
+
                 <button class="category active" data-category="all">
+                    <i data-lucide="layers"></i>
                     全部工具
                 </button>
+
                 <button class="category" data-category="windows">
+                    <i data-lucide="monitor"></i>
                     Windows
                 </button>
+
                 <button class="category" data-category="developer">
+                    <i data-lucide="code-2"></i>
                     开发工具
                 </button>
+
                 <button class="category" data-category="utility">
+                    <i data-lucide="wrench"></i>
                     实用工具
                 </button>
+
                 <button class="category" data-category="other">
+                    <i data-lucide="box"></i>
                     其他
                 </button>
+
             </div>
 
-            <input
-                type="text"
-                id="searchInput"
-                class="search"
-                placeholder="搜索工具名称、版本、技术..."
-            >
+            <div class="search-wrap">
+                <i data-lucide="search"></i>
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search"
+                    placeholder="搜索工具名称、版本、技术..."
+                >
+            </div>
+
         </div>
 
         <div class="refresh-info" id="refreshInfo">
+            <i data-lucide="loader-circle"></i>
             正在连接 GitHub...
         </div>
 
         <div class="tool-grid" id="toolGrid">
-            <div class="loading">正在获取 GitHub Release 数据...</div>
+            <div class="loading">
+                <i data-lucide="loader-circle"></i>
+                正在获取 GitHub Release 数据...
+            </div>
         </div>
 
     </div>
 </section>
-
 
 <!-- 关于作者 -->
 
@@ -805,16 +1088,20 @@ footer strong { color: #aab8d4; }
 
         <div class="section-heading"
              style="justify-content:center;text-align:center;">
+
             <div>
                 <h2>About Me</h2>
                 <p>Independent Developer</p>
             </div>
+
         </div>
 
         <div class="about-card">
+
             <div class="avatar">J</div>
 
             <div class="about-info">
+
                 <h3>Jorenoe</h3>
 
                 <p>
@@ -825,36 +1112,47 @@ footer strong { color: #aab8d4; }
 
                 <p>
                     喜欢研究技术、解决问题，
-                    也喜欢把自己的想法变成真正可用的产品,我很帅的哦。
+                    也喜欢把自己的想法变成真正实用的软件，并且本人很帅！！！。
                 </p>
 
                 <div class="about-links">
+
                     <a href="https://github.com/JoraNoe"
                        target="_blank"
                        rel="noopener noreferrer">
-                        GitHub ↗
+                        <i data-lucide="github"></i>
+                        GitHub
                     </a>
 
                     <a href="https://jorenoe.top"
                        target="_blank"
                        rel="noopener noreferrer">
-                        Personal Website（好像挂了，没钱卖服务器，就这样吧） ↗
+                        <i data-lucide="globe"></i>
+                        Personal Website（好像挂了，没钱卖服务器，就这样吧）
                     </a>
+
                 </div>
             </div>
         </div>
+
     </div>
 </section>
 
 <!-- 免责声明 -->
 
-<section class="disclaimer-section" id="fuck">
+<section class="disclaimer-section" id="disclaimer">
     <div class="container disclaimer-container">
 
         <div class="disclaimer-header">
-            <span class="disclaimer-icon">⚠</span>
+
+            <span class="disclaimer-icon">
+                <i data-lucide="shield-alert"></i>
+            </span>
+
             <h2>免责声明与使用警告</h2>
+
             <p>DISCLAIMER & USER NOTICE · 下载前请仔细阅读</p>
+
         </div>
 
         <div class="disclaimer-content">
@@ -865,7 +1163,10 @@ footer strong { color: #aab8d4; }
             </p>
 
             <div class="disclaimer-warning">
-                <strong>01. 关于安全</strong>
+                <strong>
+                    <i data-lucide="shield-check"></i>
+                    01. 关于安全
+                </strong>
                 <p>
                     害怕有毒的，可以不用。我无法为你的设备安全做任何担保，
                     信不过就请不要下载、不要安装。
@@ -873,7 +1174,10 @@ footer strong { color: #aab8d4; }
             </div>
 
             <div class="disclaimer-warning">
-                <strong>02. 关于使用</strong>
+                <strong>
+                    <i data-lucide="book-open"></i>
+                    02. 关于使用
+                </strong>
                 <p>
                     不会用的，别用。本工具没有手把手教程，不提供一对一指导。
                     看不懂、不会操作，请直接放弃，不要勉强尝试。
@@ -881,7 +1185,10 @@ footer strong { color: #aab8d4; }
             </div>
 
             <div class="disclaimer-warning">
-                <strong>03. 关于责任</strong>
+                <strong>
+                    <i data-lucide="scale"></i>
+                    03. 关于责任
+                </strong>
                 <p>
                     没人强迫你下载。下载与否完全是你自己的选择，
                     用与不用也由你自己决定。
@@ -890,7 +1197,10 @@ footer strong { color: #aab8d4; }
             </div>
 
             <div class="disclaimer-warning">
-                <strong>04. 关于承诺</strong>
+                <strong>
+                    <i data-lucide="file-check"></i>
+                    04. 关于承诺
+                </strong>
                 <p>
                     个人分享，不承诺任何东西。
                     不保证兼容性、不保证更新、不保证答疑，
@@ -899,7 +1209,9 @@ footer strong { color: #aab8d4; }
             </div>
 
             <div class="disclaimer-final">
+
                 <strong>
+                    <i data-lucide="alert-triangle"></i>
                     下载即视为你已阅读并同意以上内容。
                 </strong>
 
@@ -909,32 +1221,37 @@ footer strong { color: #aab8d4; }
                 </p>
 
                 <span>感谢理解。</span>
+
             </div>
 
         </div>
     </div>
 </section>
 
-
-</section>
-
 </main>
+
+<!-- 页脚 -->
 
 <footer>
     <div class="container">
-        <strong>JORENOE.</strong>
+
+        <div class="footer-brand">
+            <i data-lucide="code-2"></i>
+            <strong>JORENOE.</strong>
+        </div>
+
         <p>Designed & Developed by Jorenoe.</p>
+
         <p style="margin-top:8px;">
             © 2026 Jorenoe. All Rights Reserved.
         </p>
+
     </div>
 </footer>
 
 <script>
 /* =====================================================
    JORENOE TOOLS - GITHUB RELEASE AUTO SYNC
-
-   只需要修改下面两个配置即可更换仓库。
 ===================================================== */
 
 const GITHUB_OWNER = "JoraNoe";
@@ -951,7 +1268,6 @@ const CACHE_KEY =
 
 const CACHE_DURATION = 5 * 60 * 1000;
 
-// 分类名称
 const CATEGORY_NAMES = {
     windows: "Windows",
     developer: "开发工具",
@@ -959,7 +1275,6 @@ const CATEGORY_NAMES = {
     other: "其他"
 };
 
-// 分类图标默认值
 const CATEGORY_ICONS = {
     windows: "🖥️",
     developer: "⚙️",
@@ -974,12 +1289,23 @@ const refreshInfo = document.getElementById("refreshInfo");
 let allReleases = [];
 let currentCategory = "all";
 
-// GitHub 链接
+/* GitHub 链接 */
+
 document.getElementById("githubLink").href = REPO_URL;
 document.getElementById("heroGithub").href = REPO_URL;
 
 /* =====================================================
-   解析 Release Description 中的元数据
+   Lucide 图标刷新
+===================================================== */
+
+function refreshIcons() {
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+}
+
+/* =====================================================
+   解析 Release 元数据
 ===================================================== */
 
 function parseRelease(release) {
@@ -1014,7 +1340,6 @@ function parseRelease(release) {
         });
     }
 
-    // 移除元数据，保留真正的更新日志
     const notes = body.replace(
         /<!--\s*JORENOE_META[\s\S]*?-->/i,
         ""
@@ -1032,7 +1357,7 @@ function parseRelease(release) {
         product: metadata.product || release.name || release.tag_name,
         title: metadata.title || release.name || release.tag_name,
         description: metadata.description || "暂无软件介绍。",
-        category: category,
+        category,
         icon: metadata.icon || CATEGORY_ICONS[category],
         technology: metadata.technology || "",
         platform: metadata.platform || "",
@@ -1041,18 +1366,16 @@ function parseRelease(release) {
         date: release.published_at,
         prerelease: release.prerelease,
         url: release.html_url,
-        notes: notes,
+        notes,
         assets: release.assets || [],
         downloadCount: (release.assets || [])
-            .reduce((sum, asset) => sum + (asset.download_count || 0), 0)
+            .reduce((sum, asset) =>
+                sum + (asset.download_count || 0), 0)
     };
 }
 
 /* =====================================================
    获取所有历史 Release
-
-   每页 100 条，直到没有下一页。
-   GitHub 公开仓库不需要 Token。
 ===================================================== */
 
 async function fetchAllReleases() {
@@ -1078,6 +1401,7 @@ async function fetchAllReleases() {
             let message = `GitHub API 请求失败：${response.status}`;
 
             if (response.status === 403) {
+
                 const remaining =
                     response.headers.get("X-RateLimit-Remaining");
 
@@ -1101,9 +1425,7 @@ async function fetchAllReleases() {
 
         releases.push(...data);
 
-        if (data.length < 100) {
-            break;
-        }
+        if (data.length < 100) break;
 
         page++;
     }
@@ -1118,6 +1440,7 @@ async function fetchAllReleases() {
 function getCache() {
 
     try {
+
         const raw = localStorage.getItem(CACHE_KEY);
 
         if (!raw) return null;
@@ -1139,7 +1462,7 @@ function saveCache(data) {
 
         localStorage.setItem(CACHE_KEY, JSON.stringify({
             timestamp: Date.now(),
-            data: data
+            data
         }));
 
     } catch (error) {
@@ -1157,8 +1480,10 @@ function safeUrl(value) {
 
         const url = new URL(value);
 
-        if (url.protocol === "https:" ||
-            url.protocol === "http:") {
+        if (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        ) {
             return url.href;
         }
 
@@ -1168,10 +1493,7 @@ function safeUrl(value) {
 }
 
 /* =====================================================
-   创建 DOM 元素
-
-   不使用 innerHTML 插入 GitHub 用户内容，
-   防止 Release Description 中的 HTML 注入。
+   安全创建 DOM 元素
 ===================================================== */
 
 function createElement(tag, className, content) {
@@ -1189,10 +1511,17 @@ function createElement(tag, className, content) {
     return element;
 }
 
-/* =====================================================
-   渲染单个 Release 卡片
+function createIcon(name) {
 
-   每个 Release 都会单独显示。
+    const icon = document.createElement("i");
+
+    icon.setAttribute("data-lucide", name);
+
+    return icon;
+}
+
+/* =====================================================
+   创建 Release 卡片
 ===================================================== */
 
 function createReleaseCard(item) {
@@ -1212,7 +1541,8 @@ function createReleaseCard(item) {
         item.notes
     ].join(" ").toLowerCase();
 
-    // 顶部
+    /* 顶部 */
+
     const top = createElement("div", "tool-top");
 
     top.appendChild(
@@ -1221,33 +1551,52 @@ function createReleaseCard(item) {
 
     const status = createElement(
         "span",
-        item.prerelease ? "status status-pre" : "status",
-        item.prerelease ? "预发布版本" : "已发布"
+        item.prerelease ? "status status-pre" : "status"
+    );
+
+    status.appendChild(
+        createIcon(item.prerelease ? "flask-conical" : "check-circle")
+    );
+
+    status.appendChild(
+        document.createTextNode(
+            item.prerelease ? "预发布版本" : "已发布"
+        )
     );
 
     top.appendChild(status);
+
     card.appendChild(top);
 
-    // 软件名称
+    /* 名称 */
+
     card.appendChild(
         createElement("h3", "", item.title)
     );
 
-    card.appendChild(
-        createElement("div", "version", item.version)
+    const version = createElement("div", "version");
+
+    version.appendChild(createIcon("tag"));
+    version.appendChild(
+        document.createTextNode(item.version)
     );
 
-    // 描述
+    card.appendChild(version);
+
+    /* 描述 */
+
     card.appendChild(
         createElement("p", "", item.description)
     );
 
-    // 技术标签
+    /* 标签 */
+
     const meta = createElement("div", "tool-meta");
 
     if (item.technology) {
 
         item.technology.split(",").forEach(value => {
+
             meta.appendChild(
                 createElement("span", "", value.trim())
             );
@@ -1257,6 +1606,7 @@ function createReleaseCard(item) {
     if (item.platform) {
 
         item.platform.split(",").forEach(value => {
+
             meta.appendChild(
                 createElement("span", "", value.trim())
             );
@@ -1269,7 +1619,8 @@ function createReleaseCard(item) {
 
     card.appendChild(meta);
 
-    // 下载文件
+    /* 下载文件 */
+
     if (item.assets.length > 0) {
 
         const assetList = createElement("div", "asset-list");
@@ -1285,11 +1636,16 @@ function createReleaseCard(item) {
             link.href = url;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
-            link.download = "";
 
-            link.appendChild(
-                createElement("span", "", "↓ " + asset.name)
+            const name = createElement("span", "asset-name");
+
+            name.appendChild(createIcon("download"));
+
+            name.appendChild(
+                createElement("span", "", asset.name)
             );
+
+            link.appendChild(name);
 
             link.appendChild(
                 createElement(
@@ -1302,17 +1658,26 @@ function createReleaseCard(item) {
             assetList.appendChild(link);
         });
 
-        card.appendChild(assetList);
+        if (assetList.children.length > 0) {
+            card.appendChild(assetList);
+        }
     }
 
-    // 更新日志
+    /* 更新日志 */
+
     if (item.notes) {
 
         const details = createElement("details", "release-notes");
 
-        details.appendChild(
-            createElement("summary", "", "查看更新日志")
+        const summary = createElement("summary");
+
+        summary.appendChild(createIcon("file-text"));
+
+        summary.appendChild(
+            document.createTextNode("查看更新日志")
         );
+
+        details.appendChild(summary);
 
         details.appendChild(
             createElement("pre", "", item.notes)
@@ -1321,31 +1686,41 @@ function createReleaseCard(item) {
         card.appendChild(details);
     }
 
-    // 底部信息
+    /* 底部 */
+
     const bottom = createElement("div", "tool-bottom");
 
     const date = item.date
         ? new Date(item.date).toLocaleDateString("zh-CN")
         : "未知时间";
 
-    bottom.appendChild(
-        createElement("span", "", date)
+    const dateElement = createElement("span", "tool-date");
+
+    dateElement.appendChild(createIcon("calendar-days"));
+
+    dateElement.appendChild(
+        document.createTextNode(date)
     );
 
-    const links = createElement("div", "");
+    bottom.appendChild(dateElement);
 
-    links.style.display = "flex";
-    links.style.gap = "12px";
+    const links = createElement("div", "tool-links");
 
     const releaseLink = safeUrl(item.url);
 
     if (releaseLink) {
 
-        const releaseA = createElement("a", "", "Release ↗");
+        const releaseA = createElement("a", "");
 
         releaseA.href = releaseLink;
         releaseA.target = "_blank";
         releaseA.rel = "noopener noreferrer";
+
+        releaseA.appendChild(createIcon("github"));
+
+        releaseA.appendChild(
+            document.createTextNode("Release")
+        );
 
         links.appendChild(releaseA);
     }
@@ -1354,11 +1729,17 @@ function createReleaseCard(item) {
 
     if (website) {
 
-        const websiteA = createElement("a", "", "项目主页 ↗");
+        const websiteA = createElement("a", "");
 
         websiteA.href = website;
         websiteA.target = "_blank";
         websiteA.rel = "noopener noreferrer";
+
+        websiteA.appendChild(createIcon("globe"));
+
+        websiteA.appendChild(
+            document.createTextNode("项目主页")
+        );
 
         links.appendChild(websiteA);
     }
@@ -1403,7 +1784,7 @@ function filterTools() {
 }
 
 /* =====================================================
-   渲染卡片列表
+   渲染卡片
 ===================================================== */
 
 function renderCards(items) {
@@ -1412,13 +1793,19 @@ function renderCards(items) {
 
     if (items.length === 0) {
 
-        toolGrid.appendChild(
-            createElement(
-                "div",
-                "empty",
+        const empty = createElement("div", "empty");
+
+        empty.appendChild(createIcon("search-x"));
+
+        empty.appendChild(
+            document.createTextNode(
                 "没有找到相关工具，请尝试其他关键词。"
             )
         );
+
+        toolGrid.appendChild(empty);
+
+        refreshIcons();
 
         return;
     }
@@ -1430,10 +1817,13 @@ function renderCards(items) {
     });
 
     toolGrid.appendChild(fragment);
+
+    // 动态卡片图标初始化
+    refreshIcons();
 }
 
 /* =====================================================
-   更新统计数据
+   更新统计
 ===================================================== */
 
 function updateStats() {
@@ -1476,17 +1866,17 @@ function setReleases(rawData) {
 
 /* =====================================================
    主加载流程
-
-   先读取缓存，随后请求 GitHub 最新数据。
 ===================================================== */
 
 async function loadReleases(forceRefresh = false) {
 
     const cached = getCache();
 
-    if (!forceRefresh &&
+    if (
+        !forceRefresh &&
         cached &&
-        Date.now() - cached.timestamp < CACHE_DURATION) {
+        Date.now() - cached.timestamp < CACHE_DURATION
+    ) {
 
         setReleases(cached.data);
 
@@ -1501,9 +1891,19 @@ async function loadReleases(forceRefresh = false) {
         );
     }
 
-    refreshInfo.textContent = cached
-        ? "正在检查 GitHub 更新..."
-        : "正在获取 GitHub Release 数据...";
+    refreshInfo.replaceChildren();
+
+    refreshInfo.appendChild(createIcon("loader-circle"));
+
+    refreshInfo.appendChild(
+        document.createTextNode(
+            cached
+                ? "正在检查 GitHub 更新..."
+                : "正在获取 GitHub Release 数据..."
+        )
+    );
+
+    refreshIcons();
 
     try {
 
@@ -1562,7 +1962,14 @@ searchInput.addEventListener("input", filterTools);
 document.getElementById("refreshBtn")
     .addEventListener("click", () => loadReleases(true));
 
-/* 启动 */
+/* =====================================================
+   启动
+===================================================== */
+
+// 初始化静态图标
+refreshIcons();
+
+// 加载 GitHub Release
 loadReleases();
 
 </script>
