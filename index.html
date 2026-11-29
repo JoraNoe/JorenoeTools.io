@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Jorenoe Tools - 独立开发者的工具集合，分享实用软件与技术作品。">
+<meta name="description" content="Jorenoe Tools - 独立开发者的工具集合。">
 <title>Jorenoe Tools - Developer Toolkit</title>
 
 <style>
@@ -17,6 +17,7 @@
     --muted: #8993a9;
     --primary: #738cff;
     --purple: #a16ef0;
+    --green: #77d8a3;
 }
 
 * {
@@ -25,9 +26,7 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
@@ -36,28 +35,23 @@ body {
     line-height: 1.7;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
 
-button, input {
-    font: inherit;
-}
+button, input { font: inherit; }
 
 .container {
     width: min(1150px, 91%);
     margin: auto;
 }
 
-/* 导航栏 */
+/* 导航 */
 
 header {
     height: 76px;
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(8,11,20,.88);
+    background: rgba(8,11,20,.9);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
 }
@@ -75,9 +69,7 @@ header {
     letter-spacing: 1px;
 }
 
-.logo span {
-    color: var(--primary);
-}
+.logo span { color: var(--primary); }
 
 .nav-links {
     display: flex;
@@ -87,9 +79,7 @@ header {
     font-size: 14px;
 }
 
-.nav-links a:hover {
-    color: white;
-}
+.nav-links a:hover { color: white; }
 
 .github-link {
     border: 1px solid #34415b;
@@ -154,6 +144,7 @@ header {
     font-size: 14px;
     font-weight: 700;
     transition: .25s;
+    cursor: pointer;
 }
 
 .btn-primary {
@@ -162,21 +153,16 @@ header {
     box-shadow: 0 8px 30px #587bff28;
 }
 
-.btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 35px #587bff50;
-}
+.btn-primary:hover { transform: translateY(-3px); }
 
 .btn-outline {
     border: 1px solid #34415b;
     color: #d2d9e9;
 }
 
-.btn-outline:hover {
-    border-color: var(--primary);
-}
+.btn-outline:hover { border-color: var(--primary); }
 
-/* 统计信息 */
+/* 统计 */
 
 .stats {
     display: flex;
@@ -199,9 +185,7 @@ header {
 
 /* 通用标题 */
 
-section {
-    padding: 75px 0;
-}
+section { padding: 75px 0; }
 
 .section-heading {
     display: flex;
@@ -211,9 +195,7 @@ section {
     gap: 20px;
 }
 
-.section-heading h2 {
-    font-size: 27px;
-}
+.section-heading h2 { font-size: 27px; }
 
 .section-heading p {
     color: var(--muted);
@@ -271,9 +253,7 @@ section {
     font-size: 13px;
 }
 
-.search:focus {
-    border-color: var(--primary);
-}
+.search:focus { border-color: var(--primary); }
 
 .tool-grid {
     display: grid;
@@ -284,12 +264,13 @@ section {
 .tool-card {
     display: flex;
     flex-direction: column;
-    min-height: 265px;
+    min-height: 300px;
     padding: 24px;
     border: 1px solid var(--border);
     border-radius: 14px;
     background: var(--panel);
     transition: .25s;
+    overflow: hidden;
 }
 
 .tool-card:hover {
@@ -316,17 +297,17 @@ section {
 
 .status {
     font-size: 10px;
-    color: #77d8a3;
+    color: var(--green);
     background: #15372b;
     border: 1px solid #245b43;
     padding: 4px 9px;
     border-radius: 20px;
 }
 
-.status-soon {
-    color: #b3bdd0;
-    background: #252d3c;
-    border-color: #39465c;
+.status-pre {
+    color: #e8c47b;
+    background: #3b3020;
+    border-color: #68502b;
 }
 
 .tool-card h3 {
@@ -335,10 +316,18 @@ section {
     margin-bottom: 7px;
 }
 
+.version {
+    color: #9eafff;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
 .tool-card p {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.8;
+    white-space: pre-line;
 }
 
 .tool-meta {
@@ -360,6 +349,8 @@ section {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
     margin-top: auto;
     padding-top: 20px;
 }
@@ -369,17 +360,88 @@ section {
     color: #9eafff;
 }
 
-.tool-bottom a:hover {
-    color: white;
+.tool-bottom a:hover { color: white; }
+
+.asset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 15px;
 }
 
-.empty {
-    display: none;
+.asset-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid #26334c;
+    border-radius: 7px;
+    color: #aebcf5;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.asset-link:hover {
+    background: #202e4a;
+    border-color: #52699e;
+}
+
+.asset-count {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.release-notes {
+    margin-top: 13px;
+    padding: 10px 12px;
+    background: #0c1220;
+    border-radius: 8px;
+    border: 1px solid #202b40;
+}
+
+.release-notes summary {
+    color: #a5b3d0;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.release-notes pre {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    line-height: 1.8;
+}
+
+.empty, .loading, .error {
     text-align: center;
     color: var(--muted);
     padding: 55px 10px;
     grid-column: 1 / -1;
 }
+
+.error { color: #f09a9a; }
+
+.refresh-info {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.refresh-btn {
+    border: 1px solid var(--border);
+    background: #101624;
+    color: #aebcf5;
+    border-radius: 7px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.refresh-btn:hover { border-color: var(--primary); }
 
 /* 关于作者 */
 
@@ -413,9 +475,7 @@ section {
     background: linear-gradient(135deg,#668aff,#a16ef0);
 }
 
-.about-info h3 {
-    font-size: 22px;
-}
+.about-info h3 { font-size: 22px; }
 
 .about-info p {
     color: var(--muted);
@@ -440,51 +500,29 @@ footer {
     font-size: 12px;
 }
 
-footer strong {
-    color: #aab8d4;
-}
+footer strong { color: #aab8d4; }
 
 /* 响应式 */
 
 @media(max-width:850px) {
-    .tool-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .nav-links {
-        gap: 15px;
-    }
+    .tool-grid { grid-template-columns: repeat(2,1fr); }
+    .nav-links { gap: 15px; }
 }
 
 @media(max-width:560px) {
-    .tool-grid {
-        grid-template-columns: 1fr;
-    }
+    .tool-grid { grid-template-columns: 1fr; }
+    .hero { padding: 80px 0 65px; }
+    .hero h1 { letter-spacing: -2px; }
+    .stats { gap: 30px; }
 
-    .hero {
-        padding: 80px 0 65px;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    .stats {
-        gap: 30px;
-    }
-
-    .nav-links a:not(.github-link) {
-        display: none;
-    }
+    .nav-links a:not(.github-link) { display: none; }
 
     .section-heading {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .search {
-        width: 100%;
-    }
+    .search { width: 100%; }
 
     .about-card {
         align-items: flex-start;
@@ -497,7 +535,6 @@ footer strong {
 
 <body>
 
-<!-- 导航 -->
 <header>
     <div class="container nav">
         <a href="#" class="logo">JORENOE<span>.</span></a>
@@ -506,7 +543,8 @@ footer strong {
             <a href="#home">首页</a>
             <a href="#tools">工具集合</a>
             <a href="#about">关于作者</a>
-            <a href="https://github.com/JoraNoe"
+            <a id="githubLink"
+               href="https://github.com/JoraNoe"
                target="_blank"
                rel="noopener noreferrer"
                class="github-link">GitHub ↗</a>
@@ -516,7 +554,6 @@ footer strong {
 
 <main>
 
-<!-- 首页 -->
 <section class="hero" id="home">
     <div class="container">
 
@@ -540,7 +577,8 @@ footer strong {
                 探索我的工具 ↓
             </a>
 
-            <a href="https://github.com/JoraNoe"
+            <a id="heroGithub"
+               href="https://github.com/JoraNoe"
                target="_blank"
                rel="noopener noreferrer"
                class="btn btn-outline">
@@ -550,25 +588,23 @@ footer strong {
 
         <div class="stats">
             <div class="stat">
-                <strong id="toolCount">1</strong>
-                <span>已发布工具</span>
+                <strong id="toolCount">--</strong>
+                <span>发布版本</span>
             </div>
 
             <div class="stat">
-                <strong> .NET </strong>
-                <span>主要技术方向</span>
+                <strong id="productCount">--</strong>
+                <span>软件项目</span>
             </div>
 
             <div class="stat">
-                <strong>∞</strong>
-                <span>持续创造</span>
+                <strong id="downloadCount">--</strong>
+                <span>累计下载</span>
             </div>
         </div>
-
     </div>
 </section>
 
-<!-- 工具列表 -->
 <section class="tools-section" id="tools">
     <div class="container">
 
@@ -577,23 +613,26 @@ footer strong {
                 <h2>我的工具集合</h2>
                 <p>Tools & Projects · 实用工具与个人作品</p>
             </div>
+
+            <button class="refresh-btn" id="refreshBtn">
+                ↻ 刷新数据
+            </button>
         </div>
 
         <div class="toolbar">
-
-            <div class="categories">
+            <div class="categories" id="categories">
                 <button class="category active" data-category="all">
                     全部工具
                 </button>
-
                 <button class="category" data-category="windows">
                     Windows
                 </button>
-
                 <button class="category" data-category="developer">
                     开发工具
                 </button>
-
+                <button class="category" data-category="utility">
+                    实用工具
+                </button>
                 <button class="category" data-category="other">
                     其他
                 </button>
@@ -603,127 +642,21 @@ footer strong {
                 type="text"
                 id="searchInput"
                 class="search"
-                placeholder="搜索工具名称..."
+                placeholder="搜索工具名称、版本、技术..."
             >
         </div>
 
-        <div class="tool-grid" id="toolGrid">
-
-            <!-- 工具 1 -->
-            <article class="tool-card"
-                     data-category="windows"
-                     data-search="Jorenoe Windows Lock 安全授权 桌面保护">
-
-                <div class="tool-top">
-                    <div class="tool-icon">🔐</div>
-                    <span class="status">已发布</span>
-                </div>
-
-                <h3>Jorenoe Windows Lock</h3>
-
-                <p>
-                    Windows 桌面安全访问与授权管理工具。
-                    通过密码验证机制控制桌面访问流程，
-                    提供开机授权及快捷键防护等功能。
-                </p>
-
-                <div class="tool-meta">
-                    <span>WPF</span>
-                    <span>.NET 10</span>
-                    <span>Windows x64</span>
-                </div>
-
-                <div class="tool-bottom">
-                    <span style="color:#71809b;font-size:11px;">
-                        Version 1.0.0
-                    </span>
-
-                    <a href="https://joranoe.github.io/JorenoeWindowsLock.io"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        查看详情 ↗
-                    </a>
-                </div>
-
-            </article>
-
-            <!-- 工具 2 -->
-            <article class="tool-card"
-                     data-category="developer"
-                     data-search="更多开发工具 .NET C#">
-
-                <div class="tool-top">
-                    <div class="tool-icon">⚙️</div>
-                    <span class="status status-soon">开发中</span>
-                </div>
-
-                <h3>Developer Tools</h3>
-
-                <p>
-                    持续探索 .NET、C# 及 Windows
-                    开发领域，整理并开发更多实用工具。
-                </p>
-
-                <div class="tool-meta">
-                    <span>C#</span>
-                    <span>.NET</span>
-                    <span>Development</span>
-                </div>
-
-                <div class="tool-bottom">
-                    <span style="color:#71809b;font-size:11px;">
-                        Coming Soon
-                    </span>
-                    <span style="color:#8993a9;font-size:12px;">
-                        敬请期待
-                    </span>
-                </div>
-
-            </article>
-
-            <!-- 工具 3 -->
-            <article class="tool-card"
-                     data-category="other"
-                     data-search="更多项目 实验 项目">
-
-                <div class="tool-top">
-                    <div class="tool-icon">🚀</div>
-                    <span class="status status-soon">计划中</span>
-                </div>
-
-                <h3>More Projects</h3>
-
-                <p>
-                    不止于软件开发。
-                    更多有趣的想法、实验项目和实用工具，
-                    将陆续在这里发布。
-                </p>
-
-                <div class="tool-meta">
-                    <span>Projects</span>
-                    <span>Experiments</span>
-                </div>
-
-                <div class="tool-bottom">
-                    <span style="color:#71809b;font-size:11px;">
-                        Stay Tuned
-                    </span>
-                    <span style="color:#8993a9;font-size:12px;">
-                        即将推出
-                    </span>
-                </div>
-
-            </article>
-
-            <div class="empty" id="emptyState">
-                没有找到相关工具，请尝试其他关键词。
-            </div>
-
+        <div class="refresh-info" id="refreshInfo">
+            正在连接 GitHub...
         </div>
+
+        <div class="tool-grid" id="toolGrid">
+            <div class="loading">正在获取 GitHub Release 数据...</div>
+        </div>
+
     </div>
 </section>
 
-<!-- 作者介绍 -->
 <section class="about" id="about">
     <div class="container">
 
@@ -736,7 +669,6 @@ footer strong {
         </div>
 
         <div class="about-card">
-
             <div class="avatar">J</div>
 
             <div class="about-info">
@@ -767,7 +699,6 @@ footer strong {
                     </a>
                 </div>
             </div>
-
         </div>
     </div>
 </section>
@@ -785,49 +716,626 @@ footer strong {
 </footer>
 
 <script>
-// 分类筛选与搜索
-const categoryButtons = document.querySelectorAll(".category");
-const searchInput = document.getElementById("searchInput");
-const cards = document.querySelectorAll(".tool-card");
-const emptyState = document.getElementById("emptyState");
+/* =====================================================
+   JORENOE TOOLS - GITHUB RELEASE AUTO SYNC
 
+   只需要修改下面两个配置即可更换仓库。
+===================================================== */
+
+const GITHUB_OWNER = "JoraNoe";
+const GITHUB_REPO = "JorenoeTools";
+
+const API_URL =
+    `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases`;
+
+const REPO_URL =
+    `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
+
+const CACHE_KEY =
+    `jorenoe_releases_${GITHUB_OWNER}_${GITHUB_REPO}`;
+
+const CACHE_DURATION = 5 * 60 * 1000;
+
+// 分类名称
+const CATEGORY_NAMES = {
+    windows: "Windows",
+    developer: "开发工具",
+    utility: "实用工具",
+    other: "其他"
+};
+
+// 分类图标默认值
+const CATEGORY_ICONS = {
+    windows: "🖥️",
+    developer: "⚙️",
+    utility: "🧰",
+    other: "🚀"
+};
+
+const toolGrid = document.getElementById("toolGrid");
+const searchInput = document.getElementById("searchInput");
+const refreshInfo = document.getElementById("refreshInfo");
+
+let allReleases = [];
 let currentCategory = "all";
 
-function filterTools() {
-    const keyword = searchInput.value.trim().toLowerCase();
-    let visibleCount = 0;
+// GitHub 链接
+document.getElementById("githubLink").href = REPO_URL;
+document.getElementById("heroGithub").href = REPO_URL;
 
-    cards.forEach(card => {
-        const category = card.dataset.category;
-        const searchText = (
-            card.dataset.search + " " + card.innerText
-        ).toLowerCase();
+/* =====================================================
+   解析 Release Description 中的元数据
+===================================================== */
+
+function parseRelease(release) {
+
+    const body = release.body || "";
+
+    const metaMatch = body.match(
+        /<!--\s*JORENOE_META([\s\S]*?)-->/i
+    );
+
+    const metadata = {};
+
+    if (metaMatch) {
+
+        metaMatch[1].split(/\r?\n/).forEach(line => {
+
+            const index = line.indexOf(":");
+
+            if (index === -1) return;
+
+            const key = line.slice(0, index)
+                .trim()
+                .toLowerCase();
+
+            const value = line.slice(index + 1)
+                .trim()
+                .replace(/^["']|["']$/g, "");
+
+            if (key && value) {
+                metadata[key] = value;
+            }
+        });
+    }
+
+    // 移除元数据，保留真正的更新日志
+    const notes = body.replace(
+        /<!--\s*JORENOE_META[\s\S]*?-->/i,
+        ""
+    ).trim();
+
+    const rawCategory = (metadata.category || "other")
+        .toLowerCase();
+
+    const category = CATEGORY_NAMES[rawCategory]
+        ? rawCategory
+        : "other";
+
+    return {
+        id: release.id,
+        product: metadata.product || release.name || release.tag_name,
+        title: metadata.title || release.name || release.tag_name,
+        description: metadata.description || "暂无软件介绍。",
+        category: category,
+        icon: metadata.icon || CATEGORY_ICONS[category],
+        technology: metadata.technology || "",
+        platform: metadata.platform || "",
+        website: metadata.website || "",
+        version: metadata.version || release.tag_name,
+        date: release.published_at,
+        prerelease: release.prerelease,
+        url: release.html_url,
+        notes: notes,
+        assets: release.assets || [],
+        downloadCount: (release.assets || [])
+            .reduce((sum, asset) => sum + (asset.download_count || 0), 0)
+    };
+}
+
+/* =====================================================
+   获取所有历史 Release
+
+   每页 100 条，直到没有下一页。
+   GitHub 公开仓库不需要 Token。
+===================================================== */
+
+async function fetchAllReleases() {
+
+    const releases = [];
+
+    let page = 1;
+
+    while (true) {
+
+        const url = `${API_URL}?per_page=100&page=${page}`;
+
+        const response = await fetch(url, {
+            headers: {
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28"
+            },
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+
+            let message = `GitHub API 请求失败：${response.status}`;
+
+            if (response.status === 403) {
+                const remaining =
+                    response.headers.get("X-RateLimit-Remaining");
+
+                message = remaining === "0"
+                    ? "GitHub API 请求次数已达到限制，请稍后重试。"
+                    : "GitHub API 暂时拒绝请求，请稍后重试。";
+            }
+
+            if (response.status === 404) {
+                message = "没有找到仓库，请检查 GitHub 仓库名称及公开状态。";
+            }
+
+            throw new Error(message);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("GitHub 返回的数据格式不正确。");
+        }
+
+        releases.push(...data);
+
+        if (data.length < 100) {
+            break;
+        }
+
+        page++;
+    }
+
+    return releases;
+}
+
+/* =====================================================
+   LocalStorage 缓存
+===================================================== */
+
+function getCache() {
+
+    try {
+        const raw = localStorage.getItem(CACHE_KEY);
+
+        if (!raw) return null;
+
+        const cache = JSON.parse(raw);
+
+        if (!Array.isArray(cache.data)) return null;
+
+        return cache;
+
+    } catch {
+        return null;
+    }
+}
+
+function saveCache(data) {
+
+    try {
+
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+            timestamp: Date.now(),
+            data: data
+        }));
+
+    } catch (error) {
+        console.warn("缓存写入失败：", error);
+    }
+}
+
+/* =====================================================
+   安全处理链接
+===================================================== */
+
+function safeUrl(value) {
+
+    try {
+
+        const url = new URL(value);
+
+        if (url.protocol === "https:" ||
+            url.protocol === "http:") {
+            return url.href;
+        }
+
+    } catch {}
+
+    return null;
+}
+
+/* =====================================================
+   创建 DOM 元素
+
+   不使用 innerHTML 插入 GitHub 用户内容，
+   防止 Release Description 中的 HTML 注入。
+===================================================== */
+
+function createElement(tag, className, content) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    if (content !== undefined && content !== null) {
+        element.textContent = String(content);
+    }
+
+    return element;
+}
+
+/* =====================================================
+   渲染单个 Release 卡片
+
+   每个 Release 都会单独显示。
+===================================================== */
+
+function createReleaseCard(item) {
+
+    const card = createElement("article", "tool-card");
+
+    card.dataset.category = item.category;
+
+    card.dataset.search = [
+        item.product,
+        item.title,
+        item.description,
+        item.version,
+        item.technology,
+        item.platform,
+        item.category,
+        item.notes
+    ].join(" ").toLowerCase();
+
+    // 顶部
+    const top = createElement("div", "tool-top");
+
+    top.appendChild(
+        createElement("div", "tool-icon", item.icon)
+    );
+
+    const status = createElement(
+        "span",
+        item.prerelease ? "status status-pre" : "status",
+        item.prerelease ? "预发布版本" : "已发布"
+    );
+
+    top.appendChild(status);
+    card.appendChild(top);
+
+    // 软件名称
+    card.appendChild(
+        createElement("h3", "", item.title)
+    );
+
+    card.appendChild(
+        createElement("div", "version", item.version)
+    );
+
+    // 描述
+    card.appendChild(
+        createElement("p", "", item.description)
+    );
+
+    // 技术标签
+    const meta = createElement("div", "tool-meta");
+
+    if (item.technology) {
+
+        item.technology.split(",").forEach(value => {
+            meta.appendChild(
+                createElement("span", "", value.trim())
+            );
+        });
+    }
+
+    if (item.platform) {
+
+        item.platform.split(",").forEach(value => {
+            meta.appendChild(
+                createElement("span", "", value.trim())
+            );
+        });
+    }
+
+    meta.appendChild(
+        createElement("span", "", CATEGORY_NAMES[item.category])
+    );
+
+    card.appendChild(meta);
+
+    // 下载文件
+    if (item.assets.length > 0) {
+
+        const assetList = createElement("div", "asset-list");
+
+        item.assets.forEach(asset => {
+
+            const url = safeUrl(asset.browser_download_url);
+
+            if (!url) return;
+
+            const link = createElement("a", "asset-link");
+
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.download = "";
+
+            link.appendChild(
+                createElement("span", "", "↓ " + asset.name)
+            );
+
+            link.appendChild(
+                createElement(
+                    "span",
+                    "asset-count",
+                    `${(asset.download_count || 0).toLocaleString()} 次下载`
+                )
+            );
+
+            assetList.appendChild(link);
+        });
+
+        card.appendChild(assetList);
+    }
+
+    // 更新日志
+    if (item.notes) {
+
+        const details = createElement("details", "release-notes");
+
+        details.appendChild(
+            createElement("summary", "", "查看更新日志")
+        );
+
+        details.appendChild(
+            createElement("pre", "", item.notes)
+        );
+
+        card.appendChild(details);
+    }
+
+    // 底部信息
+    const bottom = createElement("div", "tool-bottom");
+
+    const date = item.date
+        ? new Date(item.date).toLocaleDateString("zh-CN")
+        : "未知时间";
+
+    bottom.appendChild(
+        createElement("span", "", date)
+    );
+
+    const links = createElement("div", "");
+
+    links.style.display = "flex";
+    links.style.gap = "12px";
+
+    const releaseLink = safeUrl(item.url);
+
+    if (releaseLink) {
+
+        const releaseA = createElement("a", "", "Release ↗");
+
+        releaseA.href = releaseLink;
+        releaseA.target = "_blank";
+        releaseA.rel = "noopener noreferrer";
+
+        links.appendChild(releaseA);
+    }
+
+    const website = safeUrl(item.website);
+
+    if (website) {
+
+        const websiteA = createElement("a", "", "项目主页 ↗");
+
+        websiteA.href = website;
+        websiteA.target = "_blank";
+        websiteA.rel = "noopener noreferrer";
+
+        links.appendChild(websiteA);
+    }
+
+    bottom.appendChild(links);
+
+    card.appendChild(bottom);
+
+    return card;
+}
+
+/* =====================================================
+   搜索与分类
+===================================================== */
+
+function filterTools() {
+
+    const keyword = searchInput.value
+        .trim()
+        .toLowerCase();
+
+    const filtered = allReleases.filter(item => {
 
         const categoryMatch =
             currentCategory === "all" ||
-            category === currentCategory;
+            item.category === currentCategory;
 
-        const searchMatch =
-            searchText.includes(keyword);
+        const searchMatch = [
+            item.product,
+            item.title,
+            item.description,
+            item.version,
+            item.technology,
+            item.platform,
+            item.notes
+        ].join(" ").toLowerCase().includes(keyword);
 
-        const visible = categoryMatch && searchMatch;
-
-        card.style.display = visible ? "flex" : "none";
-
-        if (visible) visibleCount++;
+        return categoryMatch && searchMatch;
     });
 
-    emptyState.style.display =
-        visibleCount === 0 ? "block" : "none";
+    renderCards(filtered);
 }
 
-categoryButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        categoryButtons.forEach(item =>
-            item.classList.remove("active")
+/* =====================================================
+   渲染卡片列表
+===================================================== */
+
+function renderCards(items) {
+
+    toolGrid.replaceChildren();
+
+    if (items.length === 0) {
+
+        toolGrid.appendChild(
+            createElement(
+                "div",
+                "empty",
+                "没有找到相关工具，请尝试其他关键词。"
+            )
         );
 
+        return;
+    }
+
+    const fragment = document.createDocumentFragment();
+
+    items.forEach(item => {
+        fragment.appendChild(createReleaseCard(item));
+    });
+
+    toolGrid.appendChild(fragment);
+}
+
+/* =====================================================
+   更新统计数据
+===================================================== */
+
+function updateStats() {
+
+    const products = new Set(
+        allReleases.map(item => item.product)
+    );
+
+    const downloads = allReleases.reduce(
+        (sum, item) => sum + item.downloadCount,
+        0
+    );
+
+    document.getElementById("toolCount").textContent =
+        allReleases.length.toLocaleString();
+
+    document.getElementById("productCount").textContent =
+        products.size.toLocaleString();
+
+    document.getElementById("downloadCount").textContent =
+        downloads.toLocaleString();
+}
+
+/* =====================================================
+   更新页面数据
+===================================================== */
+
+function setReleases(rawData) {
+
+    allReleases = rawData
+        .filter(release => !release.draft)
+        .map(parseRelease)
+        .sort((a, b) =>
+            new Date(b.date || 0) - new Date(a.date || 0)
+        );
+
+    updateStats();
+    filterTools();
+}
+
+/* =====================================================
+   主加载流程
+
+   先读取缓存，随后请求 GitHub 最新数据。
+===================================================== */
+
+async function loadReleases(forceRefresh = false) {
+
+    const cached = getCache();
+
+    if (!forceRefresh &&
+        cached &&
+        Date.now() - cached.timestamp < CACHE_DURATION) {
+
+        setReleases(cached.data);
+
+        refreshInfo.textContent =
+            "已显示缓存数据 · " +
+            new Date(cached.timestamp).toLocaleTimeString("zh-CN");
+
+    } else if (!allReleases.length) {
+
+        toolGrid.replaceChildren(
+            createElement("div", "loading", "正在连接 GitHub...")
+        );
+    }
+
+    refreshInfo.textContent = cached
+        ? "正在检查 GitHub 更新..."
+        : "正在获取 GitHub Release 数据...";
+
+    try {
+
+        const data = await fetchAllReleases();
+
+        saveCache(data);
+
+        setReleases(data);
+
+        refreshInfo.textContent =
+            `数据同步成功 · 共获取 ${allReleases.length} 个版本 · ` +
+            new Date().toLocaleTimeString("zh-CN");
+
+    } catch (error) {
+
+        console.error("GitHub Release 同步失败：", error);
+
+        if (allReleases.length > 0) {
+
+            refreshInfo.textContent =
+                "网络同步失败，当前显示缓存数据。";
+
+        } else {
+
+            toolGrid.replaceChildren(
+                createElement("div", "error", error.message)
+            );
+
+            refreshInfo.textContent = "数据同步失败。";
+        }
+    }
+}
+
+/* =====================================================
+   事件绑定
+===================================================== */
+
+document.querySelectorAll(".category").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".category").forEach(item => {
+            item.classList.remove("active");
+        });
+
         button.classList.add("active");
+
         currentCategory = button.dataset.category;
 
         filterTools();
@@ -836,13 +1344,12 @@ categoryButtons.forEach(button => {
 
 searchInput.addEventListener("input", filterTools);
 
-// 自动统计已发布工具
-const publishedCount = document.querySelectorAll(
-    ".tool-card .status:not(.status-soon)"
-).length;
+document.getElementById("refreshBtn")
+    .addEventListener("click", () => loadReleases(true));
 
-document.getElementById("toolCount").textContent =
-    publishedCount;
+/* 启动 */
+loadReleases();
+
 </script>
 
 </body>
