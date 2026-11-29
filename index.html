@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jorenoe Tools - 独立开发者的工具集合，分享实用软件与技术作品。">
+<title>Jorenoe Tools - Developer Toolkit</title>
+
+<style>
+:root {
+    --bg: #080b14;
+    --panel: #101624;
+    --panel-hover: #151f32;
+    --border: #202b40;
+    --text: #e8ecf5;
+    --muted: #8993a9;
+    --primary: #738cff;
+    --purple: #a16ef0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+.container {
+    width: min(1150px, 91%);
+    margin: auto;
+}
+
+/* 导航栏 */
+
+header {
+    height: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,11,20,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.github-link {
+    border: 1px solid #34415b;
+    border-radius: 8px;
+    padding: 8px 15px;
+    color: white !important;
+}
+
+/* 首页 */
+
+.hero {
+    padding: 115px 0 90px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 15%, #384e9638, transparent 60%);
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 6px 15px;
+    border: 1px solid #394b83;
+    border-radius: 30px;
+    color: #9eafff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.2;
+    letter-spacing: -3px;
+    font-weight: 850;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg,#83a0ff,#b18af8);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 620px;
+    margin: 25px auto 30px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.btn-primary {
+    background: linear-gradient(110deg,#587bff,#8665ed);
+    color: white;
+    box-shadow: 0 8px 30px #587bff28;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px #587bff50;
+}
+
+.btn-outline {
+    border: 1px solid #34415b;
+    color: #d2d9e9;
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+}
+
+/* 统计信息 */
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 65px;
+    margin-top: 65px;
+    flex-wrap: wrap;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: white;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* 通用标题 */
+
+section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 32px;
+    gap: 20px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* 工具区域 */
+
+.tools-section {
+    border-top: 1px solid #182033;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.categories {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.category {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    background: #101624;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.category:hover,
+.category.active {
+    background: #27375e;
+    border-color: #526cbd;
+    color: white;
+}
+
+.search {
+    width: 240px;
+    padding: 10px 14px;
+    outline: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #101624;
+    color: white;
+    font-size: 13px;
+}
+
+.search:focus {
+    border-color: var(--primary);
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.tool-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 265px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+    transition: .25s;
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+    background: var(--panel-hover);
+    border-color: #52699e;
+}
+
+.tool-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tool-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    background: linear-gradient(135deg,#263c73,#352a68);
+}
+
+.status {
+    font-size: 10px;
+    color: #77d8a3;
+    background: #15372b;
+    border: 1px solid #245b43;
+    padding: 4px 9px;
+    border-radius: 20px;
+}
+
+.status-soon {
+    color: #b3bdd0;
+    background: #252d3c;
+    border-color: #39465c;
+}
+
+.tool-card h3 {
+    font-size: 18px;
+    margin-top: 20px;
+    margin-bottom: 7px;
+}
+
+.tool-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.tool-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 17px;
+}
+
+.tool-meta span {
+    padding: 4px 8px;
+    background: #1a2437;
+    color: #9ba9c4;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.tool-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.tool-bottom a {
+    font-size: 12px;
+    color: #9eafff;
+}
+
+.tool-bottom a:hover {
+    color: white;
+}
+
+.empty {
+    display: none;
+    text-align: center;
+    color: var(--muted);
+    padding: 55px 10px;
+    grid-column: 1 / -1;
+}
+
+/* 关于作者 */
+
+.about {
+    background: linear-gradient(110deg,#111a30,#15132a);
+    border-top: 1px solid #27334e;
+    border-bottom: 1px solid #27334e;
+}
+
+.about-card {
+    max-width: 750px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 35px;
+    background: #111827;
+    border: 1px solid #34415b;
+    border-radius: 16px;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    font-size: 30px;
+    font-weight: 800;
+    background: linear-gradient(135deg,#668aff,#a16ef0);
+}
+
+.about-info h3 {
+    font-size: 22px;
+}
+
+.about-info p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.about-links {
+    display: flex;
+    gap: 18px;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #9eafff;
+}
+
+/* 页脚 */
+
+footer {
+    padding: 35px 0;
+    text-align: center;
+    color: #66728a;
+    font-size: 12px;
+}
+
+footer strong {
+    color: #aab8d4;
+}
+
+/* 响应式 */
+
+@media(max-width:850px) {
+    .tool-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+@media(max-width:560px) {
+    .tool-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 80px 0 65px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .stats {
+        gap: 30px;
+    }
+
+    .nav-links a:not(.github-link) {
+        display: none;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .about-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 导航 -->
+<header>
+    <div class="container nav">
+        <a href="#" class="logo">JORENOE<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="#home">首页</a>
+            <a href="#tools">工具集合</a>
+            <a href="#about">关于作者</a>
+            <a href="https://github.com/JoraNoe"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="github-link">GitHub ↗</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- 首页 -->
+<section class="hero" id="home">
+    <div class="container">
+
+        <div class="hero-tag">
+            INDEPENDENT DEVELOPER · TOOLKIT
+        </div>
+
+        <h1>
+            Build Something.<br>
+            <span class="gradient-text">Make It Useful.</span>
+        </h1>
+
+        <p class="hero-description">
+            欢迎来到 Jorenoe Tools。
+            这里汇集了个人开发的实用软件、技术工具和有趣的项目。
+            持续探索，持续创造，让技术真正服务于生活。
+        </p>
+
+        <div class="hero-actions">
+            <a href="#tools" class="btn btn-primary">
+                探索我的工具 ↓
+            </a>
+
+            <a href="https://github.com/JoraNoe"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-outline">
+                访问 GitHub ↗
+            </a>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <strong id="toolCount">1</strong>
+                <span>已发布工具</span>
+            </div>
+
+            <div class="stat">
+                <strong> .NET </strong>
+                <span>主要技术方向</span>
+            </div>
+
+            <div class="stat">
+                <strong>∞</strong>
+                <span>持续创造</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- 工具列表 -->
+<section class="tools-section" id="tools">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <h2>我的工具集合</h2>
+                <p>Tools & Projects · 实用工具与个人作品</p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+
+            <div class="categories">
+                <button class="category active" data-category="all">
+                    全部工具
+                </button>
+
+                <button class="category" data-category="windows">
+                    Windows
+                </button>
+
+                <button class="category" data-category="developer">
+                    开发工具
+                </button>
+
+                <button class="category" data-category="other">
+                    其他
+                </button>
+            </div>
+
+            <input
+                type="text"
+                id="searchInput"
+                class="search"
+                placeholder="搜索工具名称..."
+            >
+        </div>
+
+        <div class="tool-grid" id="toolGrid">
+
+            <!-- 工具 1 -->
+            <article class="tool-card"
+                     data-category="windows"
+                     data-search="Jorenoe Windows Lock 安全授权 桌面保护">
+
+                <div class="tool-top">
+                    <div class="tool-icon">🔐</div>
+                    <span class="status">已发布</span>
+                </div>
+
+                <h3>Jorenoe Windows Lock</h3>
+
+                <p>
+                    Windows 桌面安全访问与授权管理工具。
+                    通过密码验证机制控制桌面访问流程，
+                    提供开机授权及快捷键防护等功能。
+                </p>
+
+                <div class="tool-meta">
+                    <span>WPF</span>
+                    <span>.NET 10</span>
+                    <span>Windows x64</span>
+                </div>
+
+                <div class="tool-bottom">
+                    <span style="color:#71809b;font-size:11px;">
+                        Version 1.0.0
+                    </span>
+
+                    <a href="https://github.com/JoraNoe/JorenoeWindowsLock.io/releases"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        查看详情 ↗
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- 工具 2 -->
+            <article class="tool-card"
+                     data-category="developer"
+                     data-search="更多开发工具 .NET C#">
+
+                <div class="tool-top">
+                    <div class="tool-icon">⚙️</div>
+                    <span class="status status-soon">开发中</span>
+                </div>
+
+                <h3>Developer Tools</h3>
+
+                <p>
+                    持续探索 .NET、C# 及 Windows
+                    开发领域，整理并开发更多实用工具。
+                </p>
+
+                <div class="tool-meta">
+                    <span>C#</span>
+                    <span>.NET</span>
+                    <span>Development</span>
+                </div>
+
+                <div class="tool-bottom">
+                    <span style="color:#71809b;font-size:11px;">
+                        Coming Soon
+                    </span>
+                    <span style="color:#8993a9;font-size:12px;">
+                        敬请期待
+                    </span>
+                </div>
+
+            </article>
+
+            <!-- 工具 3 -->
+            <article class="tool-card"
+                     data-category="other"
+                     data-search="更多项目 实验 项目">
+
+                <div class="tool-top">
+                    <div class="tool-icon">🚀</div>
+                    <span class="status status-soon">计划中</span>
+                </div>
+
+                <h3>More Projects</h3>
+
+                <p>
+                    不止于软件开发。
+                    更多有趣的想法、实验项目和实用工具，
+                    将陆续在这里发布。
+                </p>
+
+                <div class="tool-meta">
+                    <span>Projects</span>
+                    <span>Experiments</span>
+                </div>
+
+                <div class="tool-bottom">
+                    <span style="color:#71809b;font-size:11px;">
+                        Stay Tuned
+                    </span>
+                    <span style="color:#8993a9;font-size:12px;">
+                        即将推出
+                    </span>
+                </div>
+
+            </article>
+
+            <div class="empty" id="emptyState">
+                没有找到相关工具，请尝试其他关键词。
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 作者介绍 -->
+<section class="about" id="about">
+    <div class="container">
+
+        <div class="section-heading"
+             style="justify-content:center;text-align:center;">
+            <div>
+                <h2>About Me</h2>
+                <p>Independent Developer</p>
+            </div>
+        </div>
+
+        <div class="about-card">
+
+            <div class="avatar">J</div>
+
+            <div class="about-info">
+                <h3>Jorenoe</h3>
+
+                <p>
+                    一名热爱技术的独立开发者。
+                    专注于 .NET、C#、ASP.NET Core
+                    及 Windows 桌面应用开发。
+                </p>
+
+                <p>
+                    喜欢研究技术、解决问题，
+                    也喜欢把自己的想法变成真正可用的产品。
+                </p>
+
+                <div class="about-links">
+                    <a href="https://github.com/JoraNoe"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+
+                    <a href="https://jorenoe.top"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Personal Website ↗
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <strong>JORENOE.</strong>
+        <p>Designed & Developed by Jorenoe.</p>
+        <p style="margin-top:8px;">
+            © 2026 Jorenoe. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+
+<script>
+// 分类筛选与搜索
+const categoryButtons = document.querySelectorAll(".category");
+const searchInput = document.getElementById("searchInput");
+const cards = document.querySelectorAll(".tool-card");
+const emptyState = document.getElementById("emptyState");
+
+let currentCategory = "all";
+
+function filterTools() {
+    const keyword = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const category = card.dataset.category;
+        const searchText = (
+            card.dataset.search + " " + card.innerText
+        ).toLowerCase();
+
+        const categoryMatch =
+            currentCategory === "all" ||
+            category === currentCategory;
+
+        const searchMatch =
+            searchText.includes(keyword);
+
+        const visible = categoryMatch && searchMatch;
+
+        card.style.display = visible ? "flex" : "none";
+
+        if (visible) visibleCount++;
+    });
+
+    emptyState.style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+
+categoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        categoryButtons.forEach(item =>
+            item.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        currentCategory = button.dataset.category;
+
+        filterTools();
+    });
+});
+
+searchInput.addEventListener("input", filterTools);
+
+// 自动统计已发布工具
+const publishedCount = document.querySelectorAll(
+    ".tool-card .status:not(.status-soon)"
+).length;
+
+document.getElementById("toolCount").textContent =
+    publishedCount;
+</script>
+
+</body>
+</html>
