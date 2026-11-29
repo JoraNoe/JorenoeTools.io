@@ -500,6 +500,145 @@ footer {
     font-size: 12px;
 }
 
+    
+/* 免责声明 */
+
+.disclaimer-section {
+    padding: 75px 0;
+    background:
+        radial-gradient(ellipse at 50% 0%, #a8792412, transparent 65%),
+        #0b101c;
+    border-top: 1px solid #252c3b;
+}
+
+.disclaimer-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.disclaimer-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.disclaimer-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    font-size: 27px;
+    color: #f2c46f;
+    background: #382d1d;
+    border: 1px solid #66502d;
+}
+
+.disclaimer-header h2 {
+    font-size: 27px;
+    color: #f0f2f8;
+}
+
+.disclaimer-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.disclaimer-content {
+    padding: 30px;
+    background: #111827;
+    border: 1px solid #293449;
+    border-radius: 15px;
+}
+
+.disclaimer-intro {
+    color: #c3ccdc;
+    font-size: 14px;
+    margin-bottom: 22px;
+    line-height: 1.9;
+}
+
+.disclaimer-warning {
+    padding: 17px 20px;
+    margin-bottom: 13px;
+    background: #151d2b;
+    border: 1px solid #29364b;
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.disclaimer-warning:hover {
+    border-color: #66502d;
+    background: #192131;
+}
+
+.disclaimer-warning strong {
+    display: block;
+    color: #eac477;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.disclaimer-warning p {
+    color: #a6b0c3;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.disclaimer-final {
+    margin-top: 25px;
+    padding: 22px;
+    background: linear-gradient(120deg, #302719, #241f1a);
+    border: 1px solid #68502b;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.disclaimer-final strong {
+    display: block;
+    color: #f2c46f;
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.disclaimer-final p {
+    color: #d0c4ae;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.disclaimer-final span {
+    display: block;
+    margin-top: 13px;
+    color: #e6bd70;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media(max-width:560px) {
+    .disclaimer-section {
+        padding: 55px 0;
+    }
+
+    .disclaimer-content {
+        padding: 18px;
+    }
+
+    .disclaimer-warning {
+        padding: 15px;
+    }
+
+    .disclaimer-final {
+        padding: 18px 14px;
+    }
+
+    .disclaimer-header h2 {
+        font-size: 23px;
+    }
+}
+
+
 footer strong { color: #aab8d4; }
 
 /* 响应式 */
@@ -658,6 +797,9 @@ footer strong { color: #aab8d4; }
     </div>
 </section>
 
+
+<!-- 关于作者 -->
+
 <section class="about" id="about">
     <div class="container">
 
@@ -683,7 +825,7 @@ footer strong { color: #aab8d4; }
 
                 <p>
                     喜欢研究技术、解决问题，
-                    也喜欢把自己的想法变成真正可用的产品。
+                    也喜欢把自己的想法变成真正可用的产品,我很帅的哦。
                 </p>
 
                 <div class="about-links">
@@ -702,48 +844,77 @@ footer strong { color: #aab8d4; }
             </div>
         </div>
     </div>
+</section>
 
-    
+<!-- 免责声明 -->
+
 <section class="disclaimer-section" id="fuck">
-    <div class="disclaimer-header">
-        <span class="disclaimer-icon">⚠</span>
-        <h2>免责声明与使用警告</h2>
-        <p>下载和使用前，请仔细阅读以下内容</p>
-    </div>
+    <div class="container disclaimer-container">
 
-    <div class="disclaimer-content">
-        <p>
-            本工具为个人日常常用工具，仅作分享交流，
-            非商业推广，也非强制推荐。
-        </p>
-
-        <div class="disclaimer-warning">
-            <p><strong>01. 关于安全</strong></p>
-            <p>害怕有毒的，可以不用。我无法为你的设备安全做任何担保，信不过就请不要下载、不要安装。</p>
+        <div class="disclaimer-header">
+            <span class="disclaimer-icon">⚠</span>
+            <h2>免责声明与使用警告</h2>
+            <p>DISCLAIMER & USER NOTICE · 下载前请仔细阅读</p>
         </div>
 
-        <div class="disclaimer-warning">
-            <p><strong>02. 关于使用</strong></p>
-            <p>不会用的，别用。本工具没有手把手教程，不提供一对一指导。看不懂、不会操作，请直接放弃，不要勉强尝试。</p>
-        </div>
+        <div class="disclaimer-content">
 
-        <div class="disclaimer-warning">
-            <p><strong>03. 关于责任</strong></p>
-            <p>没人强迫你下载。下载与否完全是你自己的选择，用与不用也由你自己决定。本人不承担因使用本工具产生的任何后果。</p>
-        </div>
+            <p class="disclaimer-intro">
+                本工具为个人日常常用工具，仅作分享交流，
+                非商业推广，也非强制推荐。
+            </p>
 
-        <div class="disclaimer-warning">
-            <p><strong>04. 关于承诺</strong></p>
-            <p>个人分享，不承诺任何东西。不保证兼容性、不保证更新、不保证答疑，纯粹是个人常用工具拿出来分享而已。</p>
-        </div>
+            <div class="disclaimer-warning">
+                <strong>01. 关于安全</strong>
+                <p>
+                    害怕有毒的，可以不用。我无法为你的设备安全做任何担保，
+                    信不过就请不要下载、不要安装。
+                </p>
+            </div>
 
-        <div class="disclaimer-final">
-            <strong>下载即视为你已阅读并同意以上内容。</strong>
-            <p>信不过、不会用、不放心——请直接划走，不必下载，也不必多言。</p>
-            <span>感谢理解。</span>
+            <div class="disclaimer-warning">
+                <strong>02. 关于使用</strong>
+                <p>
+                    不会用的，别用。本工具没有手把手教程，不提供一对一指导。
+                    看不懂、不会操作，请直接放弃，不要勉强尝试。
+                </p>
+            </div>
+
+            <div class="disclaimer-warning">
+                <strong>03. 关于责任</strong>
+                <p>
+                    没人强迫你下载。下载与否完全是你自己的选择，
+                    用与不用也由你自己决定。
+                    本人不承担因使用本工具产生的任何后果。
+                </p>
+            </div>
+
+            <div class="disclaimer-warning">
+                <strong>04. 关于承诺</strong>
+                <p>
+                    个人分享，不承诺任何东西。
+                    不保证兼容性、不保证更新、不保证答疑，
+                    纯粹是个人常用工具拿出来分享而已。
+                </p>
+            </div>
+
+            <div class="disclaimer-final">
+                <strong>
+                    下载即视为你已阅读并同意以上内容。
+                </strong>
+
+                <p>
+                    信不过、不会用、不放心——
+                    请直接划走，不必下载，也不必多言。
+                </p>
+
+                <span>感谢理解。</span>
+            </div>
+
         </div>
     </div>
 </section>
+
 
 </section>
 
