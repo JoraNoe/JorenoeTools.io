@@ -784,6 +784,100 @@
             color: white;
         }
 
+
+        /* 留言反馈 */
+
+        .guestbook-section {
+            background:
+                radial-gradient(ellipse at 50% 0%, #738cff12, transparent 65%),
+                #0b101c;
+            border-top: 1px solid #27334e;
+            border-bottom: 1px solid #27334e;
+        }
+
+        .guestbook-container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .guestbook-header {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .guestbook-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            border-radius: 16px;
+            color: #9eafff;
+            background: #202d4c;
+            border: 1px solid #394e83;
+        }
+
+        .guestbook-icon i {
+            width: 27px;
+            height: 27px;
+        }
+
+        .guestbook-header h2 {
+            font-size: 27px;
+        }
+
+        .guestbook-header p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .guestbook-card {
+            padding: 25px;
+            background: #111827;
+            border: 1px solid #293449;
+            border-radius: 15px;
+        }
+
+        .guestbook-intro {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            padding: 15px;
+            background: #151f32;
+            border: 1px solid #293957;
+            border-radius: 9px;
+        }
+
+        .guestbook-intro i {
+            color: #9eafff;
+            width: 21px;
+            height: 21px;
+        }
+
+        .guestbook-intro p {
+            color: #aab8d4;
+            font-size: 12px;
+        }
+
+        .giscus {
+            min-height: 180px;
+            < !-- 开发者留言板 --><section class="guestbook-section" id="guestbook"><div class="container guestbook-container"><div class="guestbook-header"><span class="guestbook-icon"><i data-lucide="messages-square"></i></span><h2>Developer Guestbook</h2><p>留言反馈 · 分享建议 · 交流技术</p></div><div class="guestbook-card"><div class="guestbook-intro"><i data-lucide="message-circle"></i><p>欢迎来到 Jorenoe Tools 留言板。 无论是工具使用反馈、功能建议，还是技术交流， 都欢迎留下你的想法。 请使用 GitHub 账号参与讨论。 </p></div>< !-- Giscus 留言系统 --><div class="giscus"></div></div></div></section>
+        }
+
+        @media(max-width:560px) {
+            .guestbook-card {
+                padding: 15px;
+            }
+
+            .guestbook-header h2 {
+                font-size: 23px;
+            }
+        }
+
+
+
         /* 免责声明 */
 
         .disclaimer-section {
@@ -1075,6 +1169,11 @@
                     关于作者
                 </a>
 
+                <a href="#guestbook">
+                    <i data-lucide="messages-square"></i>
+                    留言反馈
+                </a>
+
                 <a href="#disclaimer">
                     <i data-lucide="shield-alert"></i>
                     注意事项
@@ -1360,6 +1459,48 @@
             </div>
         </section>
 
+
+
+        <!-- 开发者留言板 -->
+
+        <section class="guestbook-section" id="guestbook">
+            <div class="container guestbook-container">
+
+                <div class="guestbook-header">
+
+                    <span class="guestbook-icon">
+                        <i data-lucide="messages-square"></i>
+                    </span>
+
+                    <h2>Developer Guestbook</h2>
+
+                    <p>留言反馈 · 分享建议 · 交流技术</p>
+
+                </div>
+
+                <div class="guestbook-card">
+
+                    <div class="guestbook-intro">
+                        <i data-lucide="message-circle"></i>
+
+                        <p>
+                            欢迎来到 Jorenoe Tools 留言板。
+                            无论是工具使用反馈、功能建议，还是技术交流，
+                            都欢迎留下你的想法。
+                            请使用 GitHub 账号参与讨论。
+                        </p>
+                    </div>
+
+                    <!-- Giscus 留言系统 -->
+
+                    <div class="giscus"></div>
+
+                </div>
+
+            </div>
+        </section>
+
+
         <!-- 免责声明 -->
 
         <section class="disclaimer-section" id="disclaimer">
@@ -1470,6 +1611,7 @@
 
         </div>
     </footer>
+
 
     <script>
         /* =====================================================
@@ -2213,6 +2355,19 @@
         loadReleases();
 
     </script>
+
+
+    <!-- Giscus 评论系统 -->
+
+    <script src="https://giscus.app/client.js" data-repo="JoraNoe/JorenoeTools.io" data-repo-id="R_kgDOWAMzhg"
+        data-category="留言反馈" data-category-id="DIC_kwDOWAMzhs4DMSSk" data-mapping="pathname" data-strict="0"
+        data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="dark_dimmed"
+        data-lang="zh-CN" crossorigin="anonymous" async>
+        </script>
+</body>
+
+</html>
+
 
 </body>
 
