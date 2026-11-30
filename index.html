@@ -3,10 +3,10 @@
 
 <head>
 
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+    <link rel="manifest" href="./site.webmanifest">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1429,6 +1429,25 @@
                 font-size: 14px;
             }
         }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .brand img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .brand img {
+                height: 32px;
+            }
+        }
     </style>
 </head>
 
@@ -1436,10 +1455,10 @@
 
     <header>
         <div class="container nav">
-            <img src="assets/images/brand/logo.png" alt="JORENOE" class="brand-logo">
-            <a href="#home" class="logo">
-                JORENOE<span>.</span>
+            <a href="/" class="brand">
+                <img src="./logo.png" alt="JORENOE">
             </a>
+
 
             <nav class="nav-links">
 
