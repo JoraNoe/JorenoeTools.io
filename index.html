@@ -1213,6 +1213,216 @@
                 transition: none;
             }
         }
+
+        /* ==============================
+   开发动态
+============================== */
+
+        .activity-section {
+            background:
+                radial-gradient(ellipse at 50% 0%, #738cff0c, transparent 65%),
+                #080b14;
+            border-top: 1px solid #182033;
+            border-bottom: 1px solid #182033;
+        }
+
+        .activity-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border: 1px solid #245b43;
+            border-radius: 20px;
+            background: #15372b;
+            color: #77d8a3;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .activity-live span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #77d8a3;
+            box-shadow: 0 0 10px #77d8a3;
+        }
+
+        .activity-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .activity-item {
+            position: relative;
+            display: grid;
+            grid-template-columns: 115px 25px 1fr;
+            gap: 15px;
+            padding-bottom: 30px;
+        }
+
+        .activity-date {
+            padding-top: 5px;
+            color: #68758e;
+            font-size: 12px;
+            text-align: right;
+        }
+
+        .activity-track {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .activity-track::after {
+            content: "";
+            position: absolute;
+            top: 16px;
+            bottom: -30px;
+            width: 1px;
+            background: #29364b;
+        }
+
+        .activity-item:last-child .activity-track::after {
+            display: none;
+        }
+
+        .activity-dot {
+            position: relative;
+            z-index: 1;
+            width: 11px;
+            height: 11px;
+            margin-top: 7px;
+            border-radius: 50%;
+            background: #738cff;
+            box-shadow: 0 0 12px #738cff66;
+        }
+
+        .activity-content {
+            padding: 19px 21px;
+            border: 1px solid #26334c;
+            border-radius: 12px;
+            background: #101624;
+            transition: .25s;
+        }
+
+        .activity-content:hover {
+            transform: translateY(-3px);
+            border-color: #52699e;
+            background: #151f32;
+        }
+
+        .activity-title {
+            color: #e8ecf5;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .activity-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 9px 0;
+        }
+
+        .activity-tag {
+            padding: 3px 8px;
+            border-radius: 5px;
+            background: #202d4c;
+            color: #9eafff;
+            font-size: 10px;
+        }
+
+        .activity-version {
+            color: #8993a9;
+            font-size: 11px;
+        }
+
+        .activity-description {
+            color: #8993a9;
+            font-size: 12px;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .activity-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            color: #9eafff;
+            font-size: 11px;
+        }
+
+        .activity-link:hover {
+            color: white;
+        }
+
+        .activity-link i {
+            width: 13px;
+            height: 13px;
+        }
+
+        .activity-empty,
+        .activity-loading {
+            padding: 45px 15px;
+            color: #8993a9;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .activity-loading i {
+            display: block;
+            margin: 0 auto 12px;
+            width: 24px;
+            height: 24px;
+        }
+
+        .activity-footer {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .activity-footer a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 17px;
+            border: 1px solid #34415b;
+            border-radius: 8px;
+            color: #aebcf5;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .activity-footer a:hover {
+            border-color: #738cff;
+            background: #151f32;
+        }
+
+        .activity-footer i {
+            width: 14px;
+            height: 14px;
+        }
+
+        @media(max-width:560px) {
+            .activity-item {
+                grid-template-columns: 18px 1fr;
+                gap: 10px;
+            }
+
+            .activity-date {
+                display: none;
+            }
+
+            .activity-content {
+                padding: 16px;
+            }
+
+            .activity-title {
+                font-size: 14px;
+            }
+        }
     </style>
 </head>
 
@@ -1235,6 +1445,11 @@
                 <a href="#tools">
                     <i data-lucide="wrench"></i>
                     工具集合
+                </a>
+
+                <a href="#activity">
+                    <i data-lucide="activity"></i>
+                    开发动态
                 </a>
 
                 <a href="#about">
@@ -1423,6 +1638,47 @@
                         <i data-lucide="loader-circle"></i>
                         正在获取 GitHub Release 数据...
                     </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 开发动态 -->
+
+        <section class="activity-section" id="activity">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>
+                            <i data-lucide="activity" style="display:inline-block;vertical-align:middle;color:#9eafff;">
+                            </i>
+                            开发动态
+                        </h2>
+                        <p>Development Activity · 记录项目更新与开发历程</p>
+                    </div>
+
+                    <span class="activity-live">
+                        <span></span>
+                        GITHUB SYNC
+                    </span>
+                </div>
+
+                <div class="activity-container" id="activityList">
+
+                    <div class="activity-loading">
+                        <i data-lucide="loader-circle"></i>
+                        正在加载开发动态...
+                    </div>
+
+                </div>
+
+                <div class="activity-footer">
+                    <a href="https://github.com/JoraNoe/JorenoeTools.io/releases" target="_blank"
+                        rel="noopener noreferrer">
+                        查看 GitHub 全部更新
+                        <i data-lucide="external-link"></i>
+                    </a>
                 </div>
 
             </div>
@@ -2309,6 +2565,9 @@
 
             updateStats();
             filterTools();
+
+            // 同步刷新开发动态
+            renderActivity();
         }
 
         /* =====================================================
@@ -2461,6 +2720,129 @@
             });
 
         });
+
+
+        /* =====================================================
+   开发动态 - 自动读取 GitHub Releases
+===================================================== */
+
+        function renderActivity() {
+
+            const container = document.getElementById("activityList");
+
+            if (!container) return;
+
+            container.replaceChildren();
+
+            // 只展示最近 8 条动态
+            const activities = allReleases.slice(0, 8);
+
+            if (activities.length === 0) {
+
+                container.appendChild(
+                    createElement("div", "activity-empty", "暂时还没有开发动态。")
+                );
+
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+
+            activities.forEach(item => {
+
+                const entry = createElement("div", "activity-item");
+
+                // 日期
+                const date = createElement("div", "activity-date");
+
+                date.textContent = item.date
+                    ? new Date(item.date).toLocaleDateString("zh-CN")
+                    : "未知时间";
+
+                // 时间轴
+                const track = createElement("div", "activity-track");
+
+                track.appendChild(
+                    createElement("div", "activity-dot")
+                );
+
+                // 内容卡片
+                const content = createElement("div", "activity-content");
+
+                content.appendChild(
+                    createElement("div", "activity-title", item.title)
+                );
+
+                const meta = createElement("div", "activity-meta");
+
+                meta.appendChild(
+                    createElement(
+                        "span",
+                        "activity-tag",
+                        CATEGORY_NAMES[item.category] || "其他"
+                    )
+                );
+
+                meta.appendChild(
+                    createElement(
+                        "span",
+                        "activity-version",
+                        "版本 " + item.version
+                    )
+                );
+
+                if (item.prerelease) {
+
+                    meta.appendChild(
+                        createElement(
+                            "span",
+                            "activity-tag",
+                            "预发布"
+                        )
+                    );
+                }
+
+                content.appendChild(meta);
+
+                content.appendChild(
+                    createElement(
+                        "div",
+                        "activity-description",
+                        item.description || "项目版本更新。"
+                    )
+                );
+
+                // GitHub Release 链接
+                const url = safeUrl(item.url);
+
+                if (url) {
+
+                    const link = createElement("a", "activity-link");
+
+                    link.href = url;
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+
+                    link.appendChild(createIcon("github"));
+
+                    link.appendChild(
+                        document.createTextNode("查看本次更新")
+                    );
+
+                    content.appendChild(link);
+                }
+
+                entry.appendChild(date);
+                entry.appendChild(track);
+                entry.appendChild(content);
+
+                fragment.appendChild(entry);
+            });
+
+            container.appendChild(fragment);
+
+            refreshIcons();
+        }
 
     </script>
 
