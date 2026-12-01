@@ -736,7 +736,7 @@
         .about {
             background: radial-gradient(ellipse at 50% 0%, #a8792412, transparent 65%),
                 #0b101c;
-            border-top: 1px solid #27334e;
+            /* border-top: 1px solid #27334e; */
             border-bottom: 1px solid #27334e;
         }
 
@@ -800,12 +800,12 @@
             background:
                 radial-gradient(ellipse at 50% 0%, #738cff12, transparent 65%),
                 #0b101c;
-            border-top: 1px solid #27334e;
+            /* border-top: 1px solid #27334e; */
             border-bottom: 1px solid #27334e;
         }
 
         .guestbook-container {
-            max-width: 950px;
+            max-width: 1200px;
             margin: auto;
         }
 
@@ -893,11 +893,11 @@
             background:
                 radial-gradient(ellipse at 50% 0%, #a8792412, transparent 65%),
                 #0b101c;
-            border-top: 1px solid #252c3b;
+            /* border-top: 1px solid #252c3b; */
         }
 
         .disclaimer-container {
-            max-width: 850px;
+            max-width: 1200px;
             margin: auto;
         }
 
@@ -907,16 +907,16 @@
         }
 
         .disclaimer-icon {
-            width: 58px;
+            /* width: 58px;
             height: 58px;
             display: grid;
             place-items: center;
             margin: 0 auto 18px;
             border-radius: 16px;
-            font-size: 27px;
+            font-size: 27px; */
             color: #f2c46f;
-            background: #382d1d;
-            border: 1px solid #66502d;
+            /* background: #382d1d;
+            border: 1px solid #66502d; */
         }
 
         .disclaimer-icon i {
@@ -2119,7 +2119,7 @@
                     <div>
                         <h2>
                             <i data-lucide="package-open"
-                                style="display:inline-block;vertical-align:middle;color:#9eafff;"></i>
+                                style="display:inline-block;vertical-align:middle;color:#9eafff;width:25px;height: 25px;"></i>
                             我的工具集合
                         </h2>
 
@@ -2211,7 +2211,8 @@
                 <div class="section-heading">
                     <div>
                         <h2>
-                            <i data-lucide="activity" style="display:inline-block;vertical-align:middle;color:#9eafff;">
+                            <i data-lucide="activity"
+                                style="display:inline-block;vertical-align:middle;color:#9eafff;width:25px;height: 25px;">
                             </i>
                             最新动态
                         </h2>
@@ -2269,10 +2270,15 @@
         <section class="about" id="about">
             <div class="container">
 
-                <div class="section-heading" style="justify-content:center;text-align:center;">
+                <div class="section-heading" style="justify-content:left;text-align:left;">
 
                     <div>
-                        <h2>About Me</h2>
+                        <h2>
+                            <i data-lucide="user-round"
+                                style="display:inline-block;vertical-align:middle;color:#299255;width:25px;height: 25px;">
+                            </i>
+                            About Me
+                        </h2>
                         <p>Independent Developer</p>
                     </div>
 
@@ -2378,13 +2384,17 @@
         <section class="guestbook-section" id="guestbook">
             <div class="container guestbook-container">
 
-                <div class="guestbook-header">
+                <div class="guestbook-header" style="text-align: left !important;">
 
-                    <span class="guestbook-icon">
-                        <i data-lucide="messages-square"></i>
-                    </span>
+                    <!-- <span class="guestbook-icon">
+                       
+                    </span> -->
 
-                    <h2>Developer Guestbook</h2>
+                    <h2>
+                        <i data-lucide="messages-square"
+                            style="display:inline-block;vertical-align:middle;color:#79db5c;width:25px;height: 25px;"></i>
+                        Developer Guestbook
+                    </h2>
 
                     <p>留言反馈 · 分享建议 · 交流技术</p>
 
@@ -2419,13 +2429,17 @@
         <section class="disclaimer-section" id="disclaimer">
             <div class="container disclaimer-container">
 
-                <div class="disclaimer-header">
+                <div class="disclaimer-header" style="text-align: left !important;">
 
-                    <span class="disclaimer-icon">
-                        <i data-lucide="shield-alert"></i>
-                    </span>
 
-                    <h2>免责声明与使用警告</h2>
+
+                    <h2>
+                        <span class="disclaimer-icon">
+                            <i data-lucide="shield-alert" style="display:inline-block;vertical-align:middle;color:#c0dd1b;width:25px;height: 25px;"></i>
+                        </span>
+
+                        免责声明与使用警告
+                    </h2>
 
                     <p>DISCLAIMER & USER NOTICE · 下载前请仔细阅读</p>
 
