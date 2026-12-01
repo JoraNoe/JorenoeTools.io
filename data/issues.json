@@ -1,0 +1,135 @@
+[
+    {
+        "id": 6723685128,
+        "number": 14,
+        "title": "⌨️ Windows Terminal —— 现代化命令行终端",
+        "body": "\n<div>\n  <h2>⌨️ Windows Terminal</h2>\n  <p>微软推出的现代化终端应用，适合开发者集中管理多个命令行环境。</p>\n  <h3>✨ 主要功能</h3>\n  <ul>\n    <li>多标签终端窗口</li>\n    <li>分屏操作</li>\n    <li>PowerShell / CMD / WSL</li>\n    <li>主题与字体自定义</li>\n  </ul>\n  <p>💡 推荐理由：让日常命令行操作更加高效，尤其适合 .NET 开发者。</p>\n  <p>🔗 <a href=\"https://github.com/microsoft/terminal\">GitHub 项目地址</a></p>\n  <p>⬇️ <a href=\"https://github.com/microsoft/terminal/releases\">官方下载</a></p>\n</div>\n  ",
+        "state": "open",
+        "stateReason": "",
+        "labels": [],
+        "author": {
+            "login": "JoraNoe",
+            "avatar": "https://avatars.githubusercontent.com/u/57209261?v=4",
+            "url": "https://github.com/JoraNoe"
+        },
+        "comments": 0,
+        "createdAt": "2026-12-01T15:12:26Z",
+        "updatedAt": "2026-12-01T15:12:26Z",
+        "closedAt": null,
+        "url": "https://github.com/JoraNoe/JorenoeTools.io/issues/14"
+    },
+    {
+        "id": 6723680318,
+        "number": 13,
+        "title": "🔍 Everything —— Windows 极速文件搜索",
+        "body": "\n<div>\n  <h2>🔍 Everything</h2>\n  <p>一款轻量级 Windows 文件搜索工具，通过文件名索引帮助用户快速定位本地文件。</p>\n  <h3>✨ 主要功能</h3>\n  <ul>\n    <li>快速搜索文件和文件夹</li>\n    <li>支持实时索引更新</li>\n    <li>支持关键词筛选</li>\n    <li>轻量级搜索界面</li>\n  </ul>\n  <p>💡 推荐理由：不用在多个文件夹中反复查找，输入名称即可快速定位。</p>\n  <p>🔗 <a href=\"https://github.com/voidtools/Everything\">项目地址</a></p>\n  <p>⬇️ <a href=\"https://www.voidtools.com/zh-cn/downloads/\">官方下载</a></p>\n</div>\n  ",
+        "state": "open",
+        "stateReason": "",
+        "labels": [],
+        "author": {
+            "login": "JoraNoe",
+            "avatar": "https://avatars.githubusercontent.com/u/57209261?v=4",
+            "url": "https://github.com/JoraNoe"
+        },
+        "comments": 0,
+        "createdAt": "2026-12-01T15:12:13Z",
+        "updatedAt": "2026-12-01T15:12:13Z",
+        "closedAt": null,
+        "url": "https://github.com/JoraNoe/JorenoeTools.io/issues/13"
+    },
+    {
+        "id": 6723676719,
+        "number": 12,
+        "title": "📸 ShareX —— 强大的截图与录屏工具",
+        "body": "\n<div>\n  <h2>📸 ShareX</h2>\n  <p>一款免费开源的截图和屏幕录制工具，适合制作教程、记录问题和分享内容。</p>\n  <h3>✨ 主要功能</h3>\n  <ul>\n    <li>区域截图与滚动截图</li>\n    <li>屏幕录制</li>\n    <li>图片标注与编辑</li>\n    <li>自定义上传工作流</li>\n  </ul>\n  <p>💡 推荐理由：截图、编辑和分享流程可以集中完成。</p>\n  <p>🔗 <a href=\"https://github.com/ShareX/ShareX\">GitHub 项目地址</a></p>\n  <p>⬇️ <a href=\"https://getsharex.com/\">官方下载</a></p>\n</div>\n  ",
+        "state": "open",
+        "stateReason": "",
+        "labels": [],
+        "author": {
+            "login": "JoraNoe",
+            "avatar": "https://avatars.githubusercontent.com/u/57209261?v=4",
+            "url": "https://github.com/JoraNoe"
+        },
+        "comments": 0,
+        "createdAt": "2026-12-01T15:12:03Z",
+        "updatedAt": "2026-12-01T15:12:03Z",
+        "closedAt": null,
+        "url": "https://github.com/JoraNoe/JorenoeTools.io/issues/12"
+    },
+    {
+        "id": 6723667243,
+        "number": 11,
+        "title": "🧰 Microsoft PowerToys —— Windows 效率增强工具集",
+        "body": "\n<div>\n  <h2>🧰 Microsoft PowerToys</h2>\n  <p>微软推出的免费 Windows 系统增强工具集，帮助用户提升日常操作效率。</p>\n  <h3>✨ 主要功能</h3>\n  <ul>\n    <li>FancyZones 窗口布局</li>\n    <li>PowerRename 批量重命名</li>\n    <li>Color Picker 颜色选择器</li>\n    <li>Text Extractor 屏幕文字提取</li>\n  </ul>\n  <p>💡 推荐理由：将多个实用系统工具整合在一起，适合日常办公和开发。</p>\n  <p>🔗 <a href=\"https://github.com/microsoft/PowerToys\">GitHub 项目地址</a></p>\n  <p>⬇️ <a href=\"https://github.com/microsoft/PowerToys/releases\">官方下载</a></p>\n</div>\n  ",
+        "state": "open",
+        "stateReason": "",
+        "labels": [],
+        "author": {
+            "login": "JoraNoe",
+            "avatar": "https://avatars.githubusercontent.com/u/57209261?v=4",
+            "url": "https://github.com/JoraNoe"
+        },
+        "comments": 0,
+        "createdAt": "2026-12-01T15:11:37Z",
+        "updatedAt": "2026-12-01T15:11:37Z",
+        "closedAt": null,
+        "url": "https://github.com/JoraNoe/JorenoeTools.io/issues/11"
+    },
+    {
+        "id": 6723597683,
+        "number": 10,
+        "title": "IP检测探针",
+        "body": "\n<div class=\"tool-update\">\n    <h2>🧰 IP 信息</h2>\n    <p>程序会先从多个不同的探针（包含 IPv4 和 IPv6）检查你的 IP 地址，然后通过你选择的 IP 解析数据源查询对应的地理数据</p>\n    <h3>📦 基本信息</h3>\n    <p>类型：开发工具</p>\n    <p>平台：Windows</p>\n    <h3>🔗 相关链接</h3>\n    <a href=\"https://ipcheck.ing/\" target=\"_blank\">官方网站</a>\n</div>\n",
+        "state": "open",
+        "stateReason": "",
+        "labels": [],
+        "author": {
+            "login": "JoraNoe",
+            "avatar": "https://avatars.githubusercontent.com/u/57209261?v=4",
+            "url": "https://github.com/JoraNoe"
+        },
+        "comments": 0,
+        "createdAt": "2026-12-01T15:08:31Z",
+        "updatedAt": "2026-12-01T15:16:49Z",
+        "closedAt": null,
+        "url": "https://github.com/JoraNoe/JorenoeTools.io/issues/10"
+    },
+    {
+        "id": 6723528380,
+        "number": 9,
+        "title": "CF穿越火线领取助手",
+        "body": "<a href=\"http://www.wyzhushou.com\">直通车</a>",
+        "state": "open",
+        "stateReason": "",
+        "labels": [],
+        "author": {
+            "login": "JoraNoe",
+            "avatar": "https://avatars.githubusercontent.com/u/57209261?v=4",
+            "url": "https://github.com/JoraNoe"
+        },
+        "comments": 0,
+        "createdAt": "2026-12-01T15:05:25Z",
+        "updatedAt": "2026-12-01T15:05:25Z",
+        "closedAt": null,
+        "url": "https://github.com/JoraNoe/JorenoeTools.io/issues/9"
+    },
+    {
+        "id": 6723479256,
+        "number": 8,
+        "title": "DevToys —— 开发者必备的效率工具箱",
+        "body": "<html>\n<body>\n<!--StartFragment--><html><head></head><body><h1><span>🧰 DevToys —— 开发者必备的效率工具箱</span></h1><p><strong><span>DevToys</span></strong><span> 是一款面向开发者的多功能工具集合，将日常开发中经常使用的小工具整合到一个桌面应用中。</span></p><p><span>无需打开多个在线网站，就可以快速完成数据转换、编码解码、文本处理等操作。</span></p><h2><span>✨ 主要功能</span></h2><ul><li><p><strong><span>数据转换</span></strong><span>：JSON、YAML、日期、数字进制转换</span></p></li><li><p><strong><span>编码解码</span></strong><span>：Base64、URL、HTML、JWT、GZip</span></p></li><li><p><strong><span>代码格式化</span></strong><span>：JSON、SQL、XML</span></p></li><li><p><strong><span>开发辅助</span></strong><span>：正则表达式、JSONPath、文本对比</span></p></li><li><p><strong><span>实用工具</span></strong><span>：Hash 生成、二维码、图片压缩</span></p></li></ul><h2><span>📦 基本信息</span></h2>\n项目 | 信息\n-- | --\n软件名称 | DevToys\n软件类型 | 开发者工具\n开发语言 | C#\n开源协议 | MIT\n支持平台 | Windows / macOS / Linux\n\n<h2><span>🔗 官方资源</span></h2><ul><li><p><span>官方网站：</span><a href=\"https://devtoys.app/\"><span>https://devtoys.app/</span></a></p></li><li><p><span>GitHub 仓库：</span><a href=\"https://github.com/DevToys-app/DevToys\"><span>https://github.com/DevToys-app/DevToys</span></a></p></li><li><p><span>下载地址：</span><a href=\"https://devtoys.app/download\"><span>https://devtoys.app/download</span></a></p></li><li><p><span>GitHub Releases：</span><a href=\"https://github.com/DevToys-app/DevToys/releases\"><span>https://github.com/DevToys-app/DevToys/releases</span></a></p></li></ul><h2><span>💡 推荐理由</span></h2><p><span>对于经常使用 .NET、C#、Web API 的开发者来说，DevToys 可以减少日常开发中频繁切换在线工具的麻烦。</span></p><p><span>将常用功能集中在一个桌面应用中，使用起来更加方便。</span></p><div><hr></div><p><em><span>本文由 Jorenoe Tools 整理分享，软件版权及相关权益归原作者所有。</span></em></p><p><strong><span>Jorenoe Tools · 发现实用工具，让开发更高效。</span></strong></p></body></html><!--EndFragment-->\n</body>\n</html>",
+        "state": "open",
+        "stateReason": "",
+        "labels": [],
+        "author": {
+            "login": "JoraNoe",
+            "avatar": "https://avatars.githubusercontent.com/u/57209261?v=4",
+            "url": "https://github.com/JoraNoe"
+        },
+        "comments": 0,
+        "createdAt": "2026-12-01T15:03:11Z",
+        "updatedAt": "2026-12-01T15:03:11Z",
+        "closedAt": null,
+        "url": "https://github.com/JoraNoe/JorenoeTools.io/issues/8"
+    }
+]
