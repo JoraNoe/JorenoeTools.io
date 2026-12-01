@@ -16,6 +16,9 @@
 
     <!-- Lucide 图标库 -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Markdown + HTML 安全过滤：支持在 GitHub Issue 正文中编写 Markdown / HTML -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
     <style>
         :root {
@@ -1430,6 +1433,374 @@
             }
         }
 
+        /* GitHub Issues 动态中心 */
+        .activity-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin: 0 0 28px 155px;
+            flex-wrap: wrap;
+        }
+
+        .activity-summary,
+        .activity-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .activity-count {
+            color: #dce4f7;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .activity-hint {
+            color: #68758e;
+            font-size: 11px;
+        }
+
+        .activity-search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: min(310px, 100%);
+            height: 40px;
+            border: 1px solid #26334c;
+            border-radius: 8px;
+            background: #101624;
+        }
+
+        .activity-search-box > i {
+            width: 15px;
+            height: 15px;
+            margin-left: 12px;
+            color: #8993a9;
+        }
+
+        .activity-search-box input {
+            width: 100%;
+            min-width: 0;
+            height: 100%;
+            padding: 0 36px 0 9px;
+            color: #e8ecf5;
+            background: transparent;
+            border: 0;
+            outline: 0;
+            font-size: 12px;
+        }
+
+        .activity-search-box input::placeholder {
+            color: #68758e;
+        }
+
+        .activity-search-box:focus-within {
+            border-color: #738cff;
+            box-shadow: 0 0 0 3px #738cff18;
+        }
+
+        .activity-search-box button {
+            position: absolute;
+            right: 7px;
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 0;
+            border-radius: 6px;
+            color: #aebcf5;
+            background: #26334c;
+            cursor: pointer;
+        }
+
+        .activity-refresh {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 40px;
+            padding: 0 13px;
+            border: 1px solid #34415b;
+            border-radius: 8px;
+            color: #aebcf5;
+            background: #101624;
+            font-size: 11px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .activity-refresh:hover {
+            border-color: #738cff;
+            background: #151f32;
+        }
+
+        .activity-refresh:disabled {
+            opacity: .55;
+            cursor: wait;
+        }
+
+        .activity-refresh i {
+            width: 14px;
+            height: 14px;
+        }
+
+        .activity-issue-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .activity-title-wrap {
+            min-width: 0;
+        }
+
+        .activity-issue-number {
+            margin-left: 7px;
+            color: #68758e;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .activity-state {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+            padding: 4px 8px;
+            border: 1px solid #245b43;
+            border-radius: 20px;
+            color: #77d8a3;
+            background: #15372b;
+            font-size: 10px;
+        }
+
+        .activity-state.closed {
+            border-color: #39445a;
+            color: #aab4c8;
+            background: #202a3b;
+        }
+
+        .activity-state i {
+            width: 12px;
+            height: 12px;
+        }
+
+        .activity-issue-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px 12px;
+            flex-wrap: wrap;
+            margin: 10px 0 13px;
+            color: #8993a9;
+            font-size: 11px;
+        }
+
+        .activity-issue-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .activity-issue-meta i {
+            width: 12px;
+            height: 12px;
+        }
+
+        .activity-labels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0 0 13px;
+        }
+
+        .activity-label {
+            display: inline-flex;
+            padding: 3px 8px;
+            border: 1px solid #34415b;
+            border-radius: 5px;
+            color: #aebcf5;
+            background: #202d4c;
+            font-size: 10px;
+        }
+
+        .activity-content-body {
+            color: #aeb8cc;
+            font-size: 13px;
+            line-height: 1.85;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-content-body > :first-child { margin-top: 0; }
+        .activity-content-body > :last-child { margin-bottom: 0; }
+        .activity-content-body p { margin: 9px 0; }
+        .activity-content-body h1,
+        .activity-content-body h2,
+        .activity-content-body h3,
+        .activity-content-body h4 {
+            margin: 18px 0 9px;
+            color: #e8ecf5;
+            line-height: 1.45;
+        }
+        .activity-content-body h1 { font-size: 20px; }
+        .activity-content-body h2 { font-size: 17px; }
+        .activity-content-body h3,
+        .activity-content-body h4 { font-size: 15px; }
+        .activity-content-body a {
+            color: #9eafff;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .activity-content-body a:hover { color: #fff; }
+        .activity-content-body ul,
+        .activity-content-body ol {
+            margin: 9px 0;
+            padding-left: 23px;
+        }
+        .activity-content-body li { margin: 4px 0; }
+        .activity-content-body blockquote {
+            margin: 12px 0;
+            padding: 9px 14px;
+            border-left: 3px solid #738cff;
+            border-radius: 0 7px 7px 0;
+            color: #9eabc2;
+            background: #0c1220;
+        }
+        .activity-content-body pre {
+            margin: 12px 0;
+            padding: 13px;
+            overflow-x: auto;
+            border: 1px solid #26334c;
+            border-radius: 8px;
+            background: #080d18;
+        }
+        .activity-content-body code {
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #b9c7ff;
+            background: #202d4c;
+            font-family: Consolas, monospace;
+            font-size: .92em;
+        }
+        .activity-content-body pre code {
+            padding: 0;
+            color: #c7d2e8;
+            background: transparent;
+        }
+        .activity-content-body img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 12px 0;
+            border: 1px solid #26334c;
+            border-radius: 9px;
+        }
+        .activity-content-body table {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            border-collapse: collapse;
+            margin: 12px 0;
+        }
+        .activity-content-body th,
+        .activity-content-body td {
+            padding: 8px 10px;
+            border: 1px solid #34415b;
+            text-align: left;
+        }
+        .activity-content-body th { color: #e8ecf5; background: #202d4c; }
+        .activity-content-body hr {
+            margin: 16px 0;
+            border: 0;
+            border-top: 1px solid #29364b;
+        }
+
+        .activity-issue-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #202b40;
+        }
+
+        .activity-issue-footer a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #9eafff;
+            font-size: 11px;
+        }
+
+        .activity-issue-footer a:hover { color: white; }
+        .activity-issue-footer i { width: 13px; height: 13px; }
+
+        .activity-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin: 8px 0 28px 155px;
+        }
+
+        .activity-page-btn {
+            min-width: 35px;
+            height: 35px;
+            padding: 0 10px;
+            border: 1px solid #29364b;
+            border-radius: 7px;
+            color: #aeb8cc;
+            background: #101624;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .activity-page-btn:hover,
+        .activity-page-btn.active {
+            border-color: #738cff;
+            color: #fff;
+            background: #27375e;
+        }
+
+        .activity-page-btn:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        .activity-page-info {
+            padding: 0 7px;
+            color: #68758e;
+            font-size: 11px;
+        }
+
+        @media(max-width:760px) {
+            .activity-toolbar,
+            .activity-pagination {
+                margin-left: 0;
+            }
+            .activity-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+            .activity-actions {
+                width: 100%;
+            }
+            .activity-search-box {
+                flex: 1;
+                width: auto;
+            }
+        }
+
+        @media(max-width:560px) {
+            .activity-issue-heading { gap: 8px; }
+            .activity-state { font-size: 9px; }
+            .activity-content-body { font-size: 12px; }
+            .activity-actions { gap: 8px; }
+            .activity-refresh { padding: 0 10px; }
+            .activity-pagination { gap: 5px; }
+        }
+
         .brand {
             display: flex;
             align-items: center;
@@ -1689,19 +2060,39 @@
                     </span>
                 </div>
 
-                <div class="activity-container" id="activityList">
-
-                    <div class="activity-loading">
-                        <i data-lucide="loader-circle"></i>
-                        正在加载开发动态...
+                <div class="activity-toolbar">
+                    <div class="activity-summary">
+                        <span class="activity-count" id="activityCount">正在同步内容...</span>
+                        <span class="activity-hint">内容来自 GitHub Issues</span>
                     </div>
 
+                    <div class="activity-actions">
+                        <label class="activity-search-box">
+                            <i data-lucide="search"></i>
+                            <input id="activitySearch" type="search" placeholder="搜索标题、正文、标签..." autocomplete="off">
+                            <button id="activitySearchClear" type="button" aria-label="清空搜索" title="清空搜索">×</button>
+                        </label>
+
+                        <button class="activity-refresh" id="activityRefresh" type="button">
+                            <i data-lucide="refresh-cw"></i>
+                            刷新动态
+                        </button>
+                    </div>
                 </div>
 
+                <div class="activity-container" id="activityList">
+                    <div class="activity-loading">
+                        <i data-lucide="loader-circle"></i>
+                        正在加载 GitHub Issues...
+                    </div>
+                </div>
+
+                <div class="activity-pagination" id="activityPagination"></div>
+
                 <div class="activity-footer">
-                    <a href="https://github.com/JoraNoe/JorenoeTools.io/releases" target="_blank"
+                    <a href="https://github.com/JoraNoe/JoreNoe.io/issues" target="_blank"
                         rel="noopener noreferrer">
-                        查看 GitHub 全部更新
+                        在 GitHub 发布新动态
                         <i data-lucide="external-link"></i>
                     </a>
                 </div>
@@ -2591,8 +2982,6 @@
             updateStats();
             filterTools();
 
-            // 同步刷新开发动态
-            renderActivity();
         }
 
         /* =====================================================
@@ -2748,127 +3137,387 @@
 
 
         /* =====================================================
-   开发动态 - 自动读取 GitHub Releases
-===================================================== */
+           开发动态 - GitHub Issues 内容中心
+           支持 Markdown / HTML、安全过滤、搜索和分页
+        ===================================================== */
 
-        function renderActivity() {
+        const ISSUE_OWNER = "JoraNoe";
+        const ISSUE_REPO = "JoreNoe.io";
+        const ISSUE_API = `https://api.github.com/repos/${ISSUE_OWNER}/${ISSUE_REPO}/issues`;
+        const ISSUE_REPO_URL = `https://github.com/${ISSUE_OWNER}/${ISSUE_REPO}`;
+        const ISSUE_CACHE_KEY = `jorenoe_issues_${ISSUE_OWNER}_${ISSUE_REPO}`;
+        const ISSUE_CACHE_DURATION = 5 * 60 * 1000;
+        const ISSUE_PAGE_SIZE = 5;
 
-            const container = document.getElementById("activityList");
+        const activityList = document.getElementById("activityList");
+        const activitySearch = document.getElementById("activitySearch");
+        const activitySearchClear = document.getElementById("activitySearchClear");
+        const activityPagination = document.getElementById("activityPagination");
+        const activityCount = document.getElementById("activityCount");
+        const activityRefresh = document.getElementById("activityRefresh");
 
-            if (!container) return;
+        let allIssues = [];
+        let currentIssuePage = 1;
 
-            container.replaceChildren();
+        function getIssueCache() {
+            try {
+                const value = JSON.parse(localStorage.getItem(ISSUE_CACHE_KEY) || "null");
+                return value && Array.isArray(value.data) ? value : null;
+            } catch {
+                return null;
+            }
+        }
 
-            // 只展示最近 8 条动态
-            const activities = allReleases.slice(0, 8);
+        function saveIssueCache(data) {
+            try {
+                localStorage.setItem(ISSUE_CACHE_KEY, JSON.stringify({
+                    timestamp: Date.now(),
+                    data
+                }));
+            } catch (error) {
+                console.warn("GitHub Issues 缓存写入失败：", error);
+            }
+        }
 
-            if (activities.length === 0) {
+        function formatIssueDate(value) {
+            if (!value) return "未知时间";
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return "未知时间";
+            return date.toLocaleString("zh-CN", {
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+        }
 
-                container.appendChild(
-                    createElement("div", "activity-empty", "暂时还没有开发动态。")
-                );
+        function renderIssueBody(body) {
+            const source = body || "这条动态暂时没有正文内容。";
+            let rendered;
 
+            if (window.marked && typeof window.marked.parse === "function") {
+                rendered = window.marked.parse(source, {
+                    gfm: true,
+                    breaks: true
+                });
+            } else {
+                const escaped = source.replace(/[&<>"']/g, char => ({
+                    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+                    '"': "&quot;", "'": "&#39;"
+                }[char]));
+                rendered = `<p>${escaped.replace(/\r?\n/g, "<br>")}</p>`;
+            }
+
+            if (window.DOMPurify) {
+                return window.DOMPurify.sanitize(rendered, {
+                    USE_PROFILES: { html: true },
+                    ADD_ATTR: ["target", "rel"],
+                    FORBID_TAGS: ["script", "style", "iframe", "object", "embed", "form"],
+                    FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover"]
+                });
+            }
+
+            // 没有安全过滤库时退回纯文本，绝不直接插入未经处理的 HTML。
+            const fallback = document.createElement("div");
+            fallback.textContent = source;
+            return `<p>${fallback.innerHTML.replace(/\r?\n/g, "<br>")}</p>`;
+        }
+
+        async function fetchAllIssues() {
+            const issues = [];
+            let page = 1;
+
+            while (page <= 10) {
+                const url = `${ISSUE_API}?state=all&per_page=100&page=${page}&sort=updated&direction=desc`;
+                const response = await fetch(url, {
+                    headers: {
+                        "Accept": "application/vnd.github+json",
+                        "X-GitHub-Api-Version": "2022-11-28"
+                    },
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    let message = `GitHub Issues 请求失败：${response.status}`;
+                    if (response.status === 403) {
+                        const remaining = response.headers.get("X-RateLimit-Remaining");
+                        message = remaining === "0"
+                            ? "GitHub API 请求次数已达到限制，请稍后重试。"
+                            : "GitHub API 暂时拒绝请求，请稍后重试。";
+                    } else if (response.status === 404) {
+                        message = "没有找到 Issues 仓库，请检查仓库名称及公开状态。";
+                    }
+                    throw new Error(message);
+                }
+
+                const data = await response.json();
+                if (!Array.isArray(data)) throw new Error("GitHub 返回的 Issues 数据格式不正确。");
+
+                // GitHub Issues API 同时会返回 PR，这里排除拉取请求。
+                issues.push(...data.filter(item => !item.pull_request));
+
+                if (data.length < 100) break;
+                page++;
+            }
+
+            return issues.sort((a, b) =>
+                new Date(b.updated_at || b.created_at) - new Date(a.updated_at || a.created_at)
+            );
+        }
+
+        function createIssueCard(issue) {
+            const entry = createElement("div", "activity-item");
+
+            const date = createElement("div", "activity-date");
+            date.textContent = formatIssueDate(issue.updated_at || issue.created_at);
+
+            const track = createElement("div", "activity-track");
+            track.appendChild(createElement("div", "activity-dot"));
+
+            const content = createElement("article", "activity-content");
+
+            const heading = createElement("div", "activity-issue-heading");
+            const titleWrap = createElement("div", "activity-title-wrap");
+            const title = createElement("div", "activity-title", issue.title || "未命名动态");
+            title.appendChild(createElement("span", "activity-issue-number", `#${issue.number}`));
+            titleWrap.appendChild(title);
+
+            const state = createElement(
+                "span",
+                issue.state === "open" ? "activity-state" : "activity-state closed"
+            );
+            state.appendChild(createIcon(issue.state === "open" ? "circle-dot" : "check-circle-2"));
+            state.appendChild(document.createTextNode(issue.state === "open" ? "进行中" : "已关闭"));
+
+            heading.appendChild(titleWrap);
+            heading.appendChild(state);
+            content.appendChild(heading);
+
+            const meta = createElement("div", "activity-issue-meta");
+
+            const author = createElement("span");
+            author.appendChild(createIcon("user-round"));
+            author.appendChild(document.createTextNode(issue.user?.login || "未知作者"));
+            meta.appendChild(author);
+
+            const created = createElement("span");
+            created.appendChild(createIcon("calendar-days"));
+            created.appendChild(document.createTextNode(`发布于 ${formatIssueDate(issue.created_at)}`));
+            meta.appendChild(created);
+
+            if (issue.comments > 0) {
+                const comments = createElement("span");
+                comments.appendChild(createIcon("message-circle"));
+                comments.appendChild(document.createTextNode(`${issue.comments} 条评论`));
+                meta.appendChild(comments);
+            }
+
+            content.appendChild(meta);
+
+            if (Array.isArray(issue.labels) && issue.labels.length) {
+                const labels = createElement("div", "activity-labels");
+                issue.labels.forEach(label => {
+                    const item = createElement("span", "activity-label", label.name);
+                    if (label.color) {
+                        item.style.borderColor = `#${label.color}88`;
+                    }
+                    labels.appendChild(item);
+                });
+                content.appendChild(labels);
+            }
+
+            const body = createElement("div", "activity-content-body");
+            body.innerHTML = renderIssueBody(issue.body);
+            body.querySelectorAll("a").forEach(link => {
+                const safe = safeUrl(link.getAttribute("href"));
+                if (!safe) {
+                    link.removeAttribute("href");
+                    return;
+                }
+                link.href = safe;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            });
+            body.querySelectorAll("img").forEach(img => {
+                const safe = safeUrl(img.getAttribute("src"));
+                if (!safe) img.remove();
+                else {
+                    img.src = safe;
+                    img.loading = "lazy";
+                    img.referrerPolicy = "no-referrer";
+                }
+            });
+            content.appendChild(body);
+
+            const footer = createElement("div", "activity-issue-footer");
+            const link = createElement("a");
+            link.href = safeUrl(issue.html_url) || `${ISSUE_REPO_URL}/issues/${issue.number}`;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.appendChild(createIcon("github"));
+            link.appendChild(document.createTextNode("查看 / 参与讨论"));
+            footer.appendChild(link);
+            content.appendChild(footer);
+
+            entry.appendChild(date);
+            entry.appendChild(track);
+            entry.appendChild(content);
+            return entry;
+        }
+
+        function getFilteredIssues() {
+            const keyword = (activitySearch?.value || "").trim().toLowerCase();
+            if (!keyword) return allIssues;
+
+            return allIssues.filter(issue => {
+                const labels = (issue.labels || []).map(label => label.name).join(" ");
+                return [
+                    issue.title,
+                    issue.body,
+                    issue.user?.login,
+                    labels,
+                    issue.state,
+                    issue.number
+                ].join(" ").toLowerCase().includes(keyword);
+            });
+        }
+
+        function renderIssuePagination(totalPages) {
+            activityPagination.replaceChildren();
+            if (totalPages <= 1) return;
+
+            const addButton = (label, page, disabled = false, active = false) => {
+                const button = createElement("button", active ? "activity-page-btn active" : "activity-page-btn", label);
+                button.type = "button";
+                button.disabled = disabled;
+                button.addEventListener("click", () => {
+                    currentIssuePage = page;
+                    renderIssues();
+                    document.getElementById("activity").scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+                activityPagination.appendChild(button);
+            };
+
+            addButton("上一页", currentIssuePage - 1, currentIssuePage === 1);
+
+            const pages = new Set([1, totalPages, currentIssuePage - 1, currentIssuePage, currentIssuePage + 1]);
+            const ordered = [...pages].filter(page => page >= 1 && page <= totalPages).sort((a, b) => a - b);
+            let previous = 0;
+
+            ordered.forEach(page => {
+                if (previous && page - previous > 1) {
+                    activityPagination.appendChild(createElement("span", "activity-page-info", "…"));
+                }
+                addButton(String(page), page, false, page === currentIssuePage);
+                previous = page;
+            });
+
+            addButton("下一页", currentIssuePage + 1, currentIssuePage === totalPages);
+
+            activityPagination.appendChild(
+                createElement("span", "activity-page-info", `${currentIssuePage} / ${totalPages} 页`)
+            );
+        }
+
+        function renderIssues() {
+            const filtered = getFilteredIssues();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / ISSUE_PAGE_SIZE));
+
+            if (currentIssuePage > totalPages) currentIssuePage = totalPages;
+
+            activityCount.textContent = `共 ${filtered.length} 条动态`;
+            activityList.replaceChildren();
+
+            if (!filtered.length) {
+                const empty = createElement("div", "activity-empty");
+                empty.appendChild(createIcon("search-x"));
+                empty.appendChild(document.createTextNode(
+                    allIssues.length ? "没有找到匹配的动态，换个关键词试试。" : "暂时还没有发布动态。"
+                ));
+                activityList.appendChild(empty);
+                activityPagination.replaceChildren();
+                refreshIcons();
                 return;
             }
 
+            const start = (currentIssuePage - 1) * ISSUE_PAGE_SIZE;
             const fragment = document.createDocumentFragment();
-
-            activities.forEach(item => {
-
-                const entry = createElement("div", "activity-item");
-
-                // 日期
-                const date = createElement("div", "activity-date");
-
-                date.textContent = item.date
-                    ? new Date(item.date).toLocaleDateString("zh-CN")
-                    : "未知时间";
-
-                // 时间轴
-                const track = createElement("div", "activity-track");
-
-                track.appendChild(
-                    createElement("div", "activity-dot")
-                );
-
-                // 内容卡片
-                const content = createElement("div", "activity-content");
-
-                content.appendChild(
-                    createElement("div", "activity-title", item.title)
-                );
-
-                const meta = createElement("div", "activity-meta");
-
-                meta.appendChild(
-                    createElement(
-                        "span",
-                        "activity-tag",
-                        CATEGORY_NAMES[item.category] || "其他"
-                    )
-                );
-
-                meta.appendChild(
-                    createElement(
-                        "span",
-                        "activity-version",
-                        "版本 " + item.version
-                    )
-                );
-
-                if (item.prerelease) {
-
-                    meta.appendChild(
-                        createElement(
-                            "span",
-                            "activity-tag",
-                            "预发布"
-                        )
-                    );
-                }
-
-                content.appendChild(meta);
-
-                content.appendChild(
-                    createElement(
-                        "div",
-                        "activity-description",
-                        item.description || "项目版本更新。"
-                    )
-                );
-
-                // GitHub Release 链接
-                const url = safeUrl(item.url);
-
-                if (url) {
-
-                    const link = createElement("a", "activity-link");
-
-                    link.href = url;
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
-
-                    link.appendChild(createIcon("github"));
-
-                    link.appendChild(
-                        document.createTextNode("查看本次更新")
-                    );
-
-                    content.appendChild(link);
-                }
-
-                entry.appendChild(date);
-                entry.appendChild(track);
-                entry.appendChild(content);
-
-                fragment.appendChild(entry);
+            filtered.slice(start, start + ISSUE_PAGE_SIZE).forEach(issue => {
+                fragment.appendChild(createIssueCard(issue));
             });
-
-            container.appendChild(fragment);
-
+            activityList.appendChild(fragment);
+            renderIssuePagination(totalPages);
             refreshIcons();
         }
 
+        async function loadIssues(forceRefresh = false) {
+            const cached = getIssueCache();
+
+            if (!forceRefresh && cached && Date.now() - cached.timestamp < ISSUE_CACHE_DURATION) {
+                allIssues = cached.data;
+                renderIssues();
+                activityCount.textContent = `共 ${allIssues.length} 条动态 · 缓存`;
+            }
+
+            activityRefresh.disabled = true;
+            activityRefresh.replaceChildren(createIcon("loader-circle"));
+            activityRefresh.appendChild(document.createTextNode("正在同步"));
+
+            if (!allIssues.length) {
+                activityList.replaceChildren(
+                    createElement("div", "activity-loading", "正在连接 GitHub Issues...")
+                );
+            }
+
+            try {
+                const data = await fetchAllIssues();
+                allIssues = data;
+                currentIssuePage = 1;
+                saveIssueCache(data);
+                renderIssues();
+                activityCount.textContent = `共 ${allIssues.length} 条动态 · 已同步`;
+            } catch (error) {
+                console.error("GitHub Issues 同步失败：", error);
+                if (!allIssues.length) {
+                    activityList.replaceChildren(
+                        createElement("div", "activity-empty", error.message)
+                    );
+                } else {
+                    activityCount.textContent = `同步失败 · 当前显示 ${allIssues.length} 条缓存`;
+                }
+            } finally {
+                activityRefresh.disabled = false;
+                activityRefresh.replaceChildren(createIcon("refresh-cw"));
+                activityRefresh.appendChild(document.createTextNode("刷新动态"));
+                refreshIcons();
+            }
+        }
+
+        if (activitySearch) {
+            activitySearch.addEventListener("input", () => {
+                currentIssuePage = 1;
+                activitySearchClear.style.display = activitySearch.value.trim() ? "block" : "none";
+                renderIssues();
+            });
+        }
+
+        if (activitySearchClear) {
+            activitySearchClear.addEventListener("click", () => {
+                activitySearch.value = "";
+                activitySearchClear.style.display = "none";
+                currentIssuePage = 1;
+                renderIssues();
+                activitySearch.focus();
+            });
+        }
+
+        if (activityRefresh) {
+            activityRefresh.addEventListener("click", () => loadIssues(true));
+        }
+
+        // 与 Release 工具列表并行加载，不影响原有工具同步功能。
+        loadIssues();
     </script>
 
 
@@ -2879,11 +3528,6 @@
         data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="dark_dimmed"
         data-lang="zh-CN" crossorigin="anonymous" async>
         </script>
-</body>
-
-</html>
-
-
 </body>
 
 </html>
