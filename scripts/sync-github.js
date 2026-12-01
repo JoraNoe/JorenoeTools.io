@@ -5,34 +5,66 @@ import { fileURLToPath } from "node:url";
 
 // ==================== 基础配置 ====================
 
-// 修改为你自己的 GitHub 用户名和仓库名
 const OWNER = "JoraNoe";
 const REPO = "JorenoeTools.io";
 
-// 可选：配置 GitHub Token，提高 API 请求额度
-// GitHub Actions 中可以通过环境变量 GITHUB_TOKEN 自动读取
+// GitHub Token
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 
-// 输出文件
+// 当前脚本目录
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const OUTPUT_FILE = path.resolve(__dirname, "../data/releases.json");
+
+// JSON 输出目录
+const DATA_DIR = path.resolve(__dirname, "../data");
+
+// 输出文件
+const OUTPUT_FILE = path.join(DATA_DIR, "releases.json");
+const ISSUES_OUTPUT_FILE = path.join(DATA_DIR, "issues.json");
 
 // 是否展示预发布版本
 const INCLUDE_PRERELEASE = true;
 
-// 分类默认图标
-const CATEGORY_ICONS = {
-    windows: "monitor",
-    developer: "code",
-    development: "code-2",
-    web: "globe",
-    tools: "wrench",
-    security: "shield-check",
-    personal: "folder-code",
-    other: "package"
-};
+// 是否包含已经关闭的 Issues
+const INCLUDE_CLOSED_ISSUES = true;
 
-// ==================== GitHub API ====================
+// ==================== GitHub API 配置 ====================
+
+const API_BASE_URL =
+    `https://api.github.com/repos/${OWNER}/${REPO}`;
+
+function getHeaders() {
+    const headers = {
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "JorenoeTools-Sync"
+    };
+
+    if (GITHUB_TOKEN) {
+        headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
+    }
+
+    return headers;
+}
+
+// ==================== 通用 API 请求 ====================
+
+async function requestGitHub(url) {
+    const response = await fetch(url, {
+        headers: getHeaders()
+    });
+
+    if (!response.ok) {
+        const message = await response.text();
+
+        throw new Error(
+            `GitHub API 请求失败：${response.status}\n${message}`
+        );
+    }
+
+    return response.json();
+}
+
+// ==================== 获取所有 Releases ====================
 
 async function getReleases() {
     const allReleases = [];
@@ -40,35 +72,20 @@ async function getReleases() {
 
     while (true) {
         const url =
-            `https://api.github.com/repos/${OWNER}/${REPO}/releases` +
+            `${API_BASE_URL}/releases` +
             `?per_page=100&page=${page}`;
 
-        const headers = {
-            Accept: "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "JorenoeTools-Sync"
-        };
+        console.log(`正在获取 Releases，第 ${page} 页...`);
 
-        if (GITHUB_TOKEN) {
-            headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
-        }
-
-        const response = await fetch(url, { headers });
-
-        if (!response.ok) {
-            const message = await response.text();
-            throw new Error(
-                `GitHub API 请求失败：${response.status}\n${message}`
-            );
-        }
-
-        const releases = await response.json();
+        const releases = await requestGitHub(url);
 
         if (!Array.isArray(releases) || releases.length === 0) {
             break;
         }
 
+        // 保留 GitHub 原始字段结构
         allReleases.push(...releases);
+
         page++;
 
         if (releases.length < 100) {
@@ -79,58 +96,34 @@ async function getReleases() {
     return allReleases;
 }
 
-
-// ==================== GitHub Issues ====================
-
-const ISSUES_OUTPUT_FILE = path.resolve(
-    __dirname,
-    "../data/issues.json"
-);
-
-// 是否包含已经关闭的 Issues
-const INCLUDE_CLOSED_ISSUES = true;
+// ==================== 获取所有 Issues ====================
 
 async function getIssues() {
     const allIssues = [];
     let page = 1;
 
-    while (true) {
-        const state = INCLUDE_CLOSED_ISSUES ? "all" : "open";
+    const state = INCLUDE_CLOSED_ISSUES ? "all" : "open";
 
+    while (true) {
         const url =
-            `https://api.github.com/repos/${OWNER}/${REPO}/issues` +
+            `${API_BASE_URL}/issues` +
             `?state=${state}&per_page=100&page=${page}`;
 
-        const headers = {
-            Accept: "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "JorenoeTools-Sync"
-        };
+        console.log(`正在获取 Issues，第 ${page} 页...`);
 
-        if (GITHUB_TOKEN) {
-            headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
-        }
-
-        const response = await fetch(url, { headers });
-
-        if (!response.ok) {
-            const message = await response.text();
-            throw new Error(
-                `GitHub Issues API 请求失败：${response.status}\n${message}`
-            );
-        }
-
-        const issues = await response.json();
+        const issues = await requestGitHub(url);
 
         if (!Array.isArray(issues) || issues.length === 0) {
             break;
         }
 
-        // GitHub Issues API 也会返回 Pull Requests，这里排除它们
+        // GitHub Issues API 也会返回 Pull Requests
+        // 前端同样会过滤，这里提前过滤一次
         const filteredIssues = issues.filter(
             issue => !issue.pull_request
         );
 
+        // 保留 GitHub 原始字段结构
         allIssues.push(...filteredIssues);
 
         page++;
@@ -143,242 +136,102 @@ async function getIssues() {
     return allIssues;
 }
 
-// ==================== Issues 数据转换 ====================
+// ==================== 保存 JSON 文件 ====================
 
-function transformIssue(issue) {
-    return {
-        id: issue.id,
-        number: issue.number,
+async function saveJson(filePath, data) {
+    await fs.mkdir(path.dirname(filePath), {
+        recursive: true
+    });
 
-        title: issue.title,
-        body: issue.body || "",
+    await fs.writeFile(
+        filePath,
+        JSON.stringify(data, null, 4),
+        "utf-8"
+    );
 
-        state: issue.state,
-        stateReason: issue.state_reason || "",
+    console.log(`文件已生成：${filePath}`);
+}
 
-        labels: (issue.labels || []).map(label => ({
-            name: label.name,
-            color: label.color,
-            description: label.description || ""
-        })),
+// ==================== 同步 Releases ====================
 
-        author: {
-            login: issue.user?.login || "unknown",
-            avatar: issue.user?.avatar_url || "",
-            url: issue.user?.html_url || ""
-        },
+async function syncReleases() {
+    console.log("\n[1/2] 正在同步 GitHub Releases...");
 
-        comments: issue.comments,
+    const releases = await getReleases();
 
-        createdAt: issue.created_at,
-        updatedAt: issue.updated_at,
-        closedAt: issue.closed_at,
+    // 过滤预发布版本
+    const result = releases
+        .filter(release => !release.draft)
+        .filter(release =>
+            INCLUDE_PRERELEASE || !release.prerelease
+        )
+        .sort((a, b) =>
+            new Date(b.published_at || 0) -
+            new Date(a.published_at || 0)
+        );
 
-        url: issue.html_url
-    };
+    // 直接保存 GitHub 原始 Release 数据
+    await saveJson(OUTPUT_FILE, result);
+
+    console.log(`Releases 同步完成：${result.length} 个`);
+
+    return result;
 }
 
 // ==================== 同步 Issues ====================
 
 async function syncIssues() {
-    console.log("正在同步 GitHub Issues...");
+    console.log("\n[2/2] 正在同步 GitHub Issues...");
 
     const issues = await getIssues();
 
-    const result = issues
-        .map(transformIssue)
-        .sort((a, b) =>
-            new Date(b.createdAt) - new Date(a.createdAt)
-        );
-
-    await fs.mkdir(path.dirname(ISSUES_OUTPUT_FILE), {
-        recursive: true
-    });
-
-    await fs.writeFile(
-        ISSUES_OUTPUT_FILE,
-        JSON.stringify(result, null, 4),
-        "utf-8"
+    // 按更新时间倒序排列
+    const result = issues.sort((a, b) =>
+        new Date(b.updated_at || b.created_at || 0) -
+        new Date(a.updated_at || a.created_at || 0)
     );
 
+    // 直接保存 GitHub 原始 Issues 数据
+    await saveJson(ISSUES_OUTPUT_FILE, result);
+
     console.log(`Issues 同步完成：${result.length} 条`);
-    console.log(`输出文件：${ISSUES_OUTPUT_FILE}`);
 
     return result;
 }
 
-
-
-// ==================== 解析 Release Metadata ====================
-
-// 支持 Release 描述开头的 YAML 格式元数据
-function parseMetadata(body = "") {
-    const match = body.match(/^---\s*\r?\n([\s\S]*?)\r?\n---/);
-
-    if (!match) {
-        return {
-            metadata: {},
-            content: body.trim()
-        };
-    }
-
-    const metadata = {};
-
-    for (const line of match[1].split(/\r?\n/)) {
-        const index = line.indexOf(":");
-
-        if (index === -1) continue;
-
-        const key = line.slice(0, index).trim();
-        let value = line.slice(index + 1).trim();
-
-        // 去掉简单的引号
-        value = value.replace(/^["']|["']$/g, "");
-
-        if (key) {
-            metadata[key] = value;
-        }
-    }
-
-    const content = body.slice(match[0].length).trim();
-
-    return { metadata, content };
-}
-
-// ==================== 分类处理 ====================
-
-function normalizeCategory(category = "other") {
-    const value = category.toLowerCase().trim();
-
-    return CATEGORY_ICONS[value] ? value : "other";
-}
-
-// ==================== 数据转换 ====================
-
-function transformRelease(release) {
-    const { metadata, content } = parseMetadata(release.body || "");
-
-    const category = normalizeCategory(metadata.category);
-
-    // 支持通过 hidden: true 隐藏某个 Release
-    if (metadata.hidden === "true") {
-        return null;
-    }
-
-    // 计算文件总大小
-    const totalSize = (release.assets || []).reduce(
-        (sum, asset) => sum + asset.size,
-        0
-    );
-
-    return {
-        id: release.id,
-
-        // 基础信息
-        product: metadata.product || release.name || release.tag_name,
-        title: metadata.title || release.name || release.tag_name,
-        description: metadata.description || content || "暂无软件介绍。",
-
-        // 分类和图标
-        category,
-        icon: metadata.icon || CATEGORY_ICONS[category],
-
-        // 技术信息
-        technology: metadata.technology || "",
-        platform: metadata.platform || "",
-
-        // 项目地址
-        website: metadata.website || "",
-        github: release.html_url,
-
-        // 版本信息
-        version: metadata.version || release.tag_name,
-        status: metadata.status || (
-            release.prerelease ? "beta" : "stable"
-        ),
-
-        // 发布时间
-        publishedAt: release.published_at,
-        updatedAt: release.updated_at,
-
-        // Release 信息
-        prerelease: release.prerelease,
-        draft: release.draft,
-        tagName: release.tag_name,
-
-        // 下载统计
-        downloadCount: (release.assets || []).reduce(
-            (sum, asset) => sum + asset.download_count,
-            0
-        ),
-
-        totalSize,
-
-        // 下载文件
-        assets: (release.assets || []).map(asset => ({
-            name: asset.name,
-            size: asset.size,
-            downloadCount: asset.download_count,
-            downloadUrl: asset.browser_download_url,
-            contentType: asset.content_type
-        })),
-
-        // 页面链接
-        releaseUrl: release.html_url
-    };
-}
-
 // ==================== 主程序 ====================
-
 
 async function main() {
     console.log("==================================");
     console.log(" Jorenoe Tools GitHub Sync");
     console.log("==================================");
 
-    console.log(`正在同步仓库：${OWNER}/${REPO}`);
+    console.log(`仓库：${OWNER}/${REPO}`);
+    console.log(`Token：${GITHUB_TOKEN ? "已配置" : "未配置"}`);
 
-    // 1. 同步 Releases
-    console.log("\n[1/2] 正在同步 Releases...");
-
-    const releases = await getReleases();
-
-    const releaseResult = releases
-        .filter(release => INCLUDE_PRERELEASE || !release.prerelease)
-        .map(transformRelease)
-        .filter(Boolean)
-        .sort((a, b) =>
-            new Date(b.publishedAt || 0) -
-            new Date(a.publishedAt || 0)
-        );
-
-    await fs.mkdir(path.dirname(OUTPUT_FILE), {
+    // 创建数据目录
+    await fs.mkdir(DATA_DIR, {
         recursive: true
     });
 
-    await fs.writeFile(
-        OUTPUT_FILE,
-        JSON.stringify(releaseResult, null, 4),
-        "utf-8"
-    );
+    // 同步 Releases
+    const releases = await syncReleases();
 
-    console.log(`Releases 同步完成：${releaseResult.length} 个`);
-
-    // 2. 同步 Issues
-    console.log("\n[2/2] 正在同步 Issues...");
-
+    // 同步 Issues
     const issues = await syncIssues();
 
     console.log("\n==================================");
     console.log(" Jorenoe Tools 同步完成");
     console.log("==================================");
-    console.log(`Releases：${releaseResult.length} 个`);
+    console.log(`Releases：${releases.length} 个`);
     console.log(`Issues：${issues.length} 条`);
+    console.log(`数据目录：${DATA_DIR}`);
     console.log("==================================");
 }
 
+// ==================== 执行 ====================
 
 main().catch(error => {
-    console.error("同步失败：", error);
+    console.error("\n同步失败：", error);
     process.exitCode = 1;
 });
