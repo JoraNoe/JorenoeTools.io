@@ -68,7 +68,7 @@
                 "state": "uploaded",
                 "size": 1365792,
                 "digest": "sha256:7b7f74c046c87a196ae99599ad193857c5780130628946004ab15453ac6426de",
-                "download_count": 0,
+                "download_count": 1,
                 "created_at": "2026-12-04T16:18:09Z",
                 "updated_at": "2026-12-04T16:18:11Z",
                 "browser_download_url": "https://github.com/JoraNoe/JorenoeTools.io/releases/download/Personal/default.zip"
@@ -147,7 +147,7 @@
                 "state": "uploaded",
                 "size": 122755490,
                 "digest": "sha256:77b948550a4c8a142bb3ca3d6075b4de44571abf6eab74cffc573898e747a063",
-                "download_count": 0,
+                "download_count": 1,
                 "created_at": "2026-12-04T16:09:29Z",
                 "updated_at": "2026-12-04T16:10:21Z",
                 "browser_download_url": "https://github.com/JoraNoe/JorenoeTools.io/releases/download/Navicat-v1.0.0/navicat_premium15pjb_downcc.com.zip"
@@ -226,7 +226,7 @@
                 "state": "uploaded",
                 "size": 196306973,
                 "digest": "sha256:3359a8603580b378830e33f0ce35f6a1290479657828ef1dc00f003d5d3ff1cf",
-                "download_count": 0,
+                "download_count": 1,
                 "created_at": "2026-12-04T16:09:37Z",
                 "updated_at": "2026-12-04T16:10:35Z",
                 "browser_download_url": "https://github.com/JoraNoe/JorenoeTools.io/releases/download/Navicat18-v1.0.0/18.zip"
@@ -305,7 +305,7 @@
                 "state": "uploaded",
                 "size": 101914865,
                 "digest": "sha256:18525b8b5192546dbdba826043fe3ac10bac4447995743388d3c9af85dfc5243",
-                "download_count": 0,
+                "download_count": 1,
                 "created_at": "2026-12-04T16:09:21Z",
                 "updated_at": "2026-12-04T16:09:50Z",
                 "browser_download_url": "https://github.com/JoraNoe/JorenoeTools.io/releases/download/Navicat16-v1.0.0/navicat16.3.zip"
