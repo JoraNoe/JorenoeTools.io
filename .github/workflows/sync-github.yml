@@ -1,9 +1,23 @@
+
 name: Sync GitHub Issues and Releases
 
 on:
-  # 每小时的第 17 分和第 47 分自动执行（错开整点与半点高峰期，避免被队列丢弃）
-  schedule:
-    - cron: "17,47 * * * *"
+  # Issue 增删改
+  issues:
+    types:
+      - opened
+      - edited
+      - closed
+      - reopened
+      - deleted
+
+  # Release 增删改
+  release:
+    types:
+      - published
+      - edited
+      - deleted
+      - unpublished
 
   # 支持在 GitHub Actions 页面手动点击执行
   workflow_dispatch:
@@ -18,6 +32,7 @@ on:
 
 permissions:
   contents: write
+  issues: read
 
 concurrency:
   group: github-data-sync
@@ -51,7 +66,7 @@ jobs:
       - name: Commit Updated Data
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add data/issues.json data/releases.json
 
