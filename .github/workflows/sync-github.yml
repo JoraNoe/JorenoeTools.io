@@ -58,7 +58,7 @@ jobs:
       # 3. 执行同步
       - name: Sync GitHub Data
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/sync-github.js
 
