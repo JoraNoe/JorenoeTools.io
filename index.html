@@ -2040,7 +2040,7 @@
             stroke-dashoffset: 163.4;
             transition: stroke-dashoffset .1s linear;
         }
-    
+
         /* ===============================
            网站访问统计
         ================================ */
@@ -2098,10 +2098,11 @@
                 font-size: 10px;
             }
         }
-
     </style>
 </head>
-
+<!-- 放在 </style> 后面，</head> 前面 -->
+<link rel="stylesheet" href="./styles/enhance.css">
+<script src="./scripts/enhance.js"></script>
 <body>
 
     <header>
@@ -2222,42 +2223,41 @@
                         <strong id="downloadCount">--</strong>
                         <span>累计下载</span>
                     </div> -->
-    <div class="stat">
-        <i data-lucide="package-check"></i>
-        <strong id="toolCount">--</strong>
-        <span>发布版本</span>
-    </div>
+                    <div class="stat">
+                        <i data-lucide="package-check"></i>
+                        <strong id="toolCount">--</strong>
+                        <span>发布版本</span>
+                    </div>
 
-    <div class="stat">
-        <i data-lucide="app-window"></i>
-        <strong id="productCount">--</strong>
-        <span>软件项目</span>
-    </div>
+                    <div class="stat">
+                        <i data-lucide="app-window"></i>
+                        <strong id="productCount">--</strong>
+                        <span>软件项目</span>
+                    </div>
 
-    <div class="stat">
-        <i data-lucide="download"></i>
-        <strong id="downloadCount">--</strong>
-        <span>累计下载</span>
-    </div>
+                    <div class="stat">
+                        <i data-lucide="download"></i>
+                        <strong id="downloadCount">--</strong>
+                        <span>累计下载</span>
+                    </div>
 
-    <div class="stat">
-        <i data-lucide="eye"></i>
-        <strong id="busuanzi_site_pv">加载中...</strong>
-        <span>累计访问</span>
-    </div>
+                    <div class="stat">
+                        <i data-lucide="eye"></i>
+                        <strong id="busuanzi_site_pv">加载中...</strong>
+                        <span>累计访问</span>
+                    </div>
 
-    <div class="stat">
-        <i data-lucide="users"></i>
-        <strong id="busuanzi_site_uv">加载中...</strong>
-        <span>累计访客</span>
-    </div>
+                    <div class="stat">
+                        <i data-lucide="users"></i>
+                        <strong id="busuanzi_site_uv">加载中...</strong>
+                        <span>累计访客</span>
+                    </div>
 
-    <div class="stat">
-        <i data-lucide="calendar-days"></i>
-        <strong id="busuanzi_today_pv">加载中...</strong>
-        <span>今日访问</span>
-    </div>
-                    
+                    <!-- <div class="stat">
+                        <i data-lucide="calendar-days"></i>
+                        <strong id="busuanzi_today_pv">加载中...</strong>
+                        <span>今日访问</span>
+                    </div> -->
 
                 </div>
             </div>
@@ -2370,7 +2370,7 @@
                             </i>
                             最新动态
                         </h2>
-                        <p>Latest Updates · 项目更新与开发记录</p>
+                        <p>Latest Updates · 记录内容</p>
                     </div>
 
                     <span class="activity-live">
@@ -2408,13 +2408,13 @@
 
                 <div class="activity-pagination" id="activityPagination"></div>
 
-                <div class="activity-footer">
+                <!-- <div class="activity-footer">
                     <a href="https://github.com/JoraNoe/JorenoeTools.io/issues" target="_blank"
                         rel="noopener noreferrer">
                         在 GitHub 发布新动态
                         <i data-lucide="external-link"></i>
                     </a>
-                </div>
+                </div> -->
 
             </div>
         </section>
@@ -3926,7 +3926,7 @@
         }, 10000);
     </script>
 
-    
+
 
 </body>
 
