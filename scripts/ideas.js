@@ -100,7 +100,7 @@
 
   /* 状态牌 + 许愿墙：用 Issue 标签 status / wish */
   const has = (issue, name) => (issue.labels || []).some(l => l.name === name);
-  $('#guestbook').insertAdjacentHTML('beforebegin', `<section id="wishes"><div class="container"><h2>许愿墙</h2><p>想要什么工具？<a style="color:var(--primary)" target="_blank" rel="noopener" href="${ISSUE_REPO_URL}/issues/new?title=${encodeURIComponent('[许愿] ')}">去许个愿 ↗</a></p><div></div></div></section>`);
+  // $('#guestbook').insertAdjacentHTML('beforebegin', `<section id="wishes"><div class="container"><h2>许愿墙</h2><p>想要什么工具？<a style="color:var(--primary)" target="_blank" rel="noopener" href="${ISSUE_REPO_URL}/issues/new?title=${encodeURIComponent('[许愿] ')}">去许个愿 ↗</a></p><div></div></div></section>`);
   const status = h('p', 'ix-note');
   $('.hero-description').after(status);
   const fetchIssues = window.fetchAllIssues;
