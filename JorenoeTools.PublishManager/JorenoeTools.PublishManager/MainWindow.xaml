@@ -1,0 +1,153 @@
+﻿<Window x:Class="JorenoeTools.PublishManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="JorenoeTools PublishManager"
+        Width="1400"
+        Height="850"
+        MinWidth="1100"
+        MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+
+        <Border Grid.Column="0"
+                Background="{StaticResource SidebarBrush}"
+                BorderBrush="#202A40"
+                BorderThickness="0,0,1,0">
+
+            <DockPanel Margin="18">
+
+                <StackPanel DockPanel.Dock="Top">
+
+                    <StackPanel Orientation="Horizontal"
+                                Margin="5,10,0,40">
+
+                        <Border Width="40"
+                                Height="40"
+                                CornerRadius="10"
+                                Background="#29234F">
+
+                            <TextBlock Text="J"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       Foreground="#A99AFF"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <StackPanel Margin="12,2,0,0">
+
+                            <TextBlock Text="JORENOETOOLS"
+                                       FontSize="14"
+                                       FontWeight="Bold"
+                                       Foreground="White"/>
+
+                            <TextBlock Text="PUBLISH MANAGER"
+                                       FontSize="10"
+                                       Foreground="{StaticResource MutedBrush}"/>
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <TextBlock Text="WORKSPACE"
+                               Foreground="{StaticResource MutedBrush}"
+                               FontSize="10"
+                               Margin="10,0,0,12"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="▦   Overview"
+                            Tag="Overview"
+                            Click="Navigate_Click"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="◈   Releases"
+                            Tag="Releases"
+                            Click="Navigate_Click"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="☷   Issues"
+                            Tag="Issues"
+                            Click="Navigate_Click"/>
+
+                    <TextBlock Text="CONFIGURATION"
+                               Foreground="{StaticResource MutedBrush}"
+                               FontSize="10"
+                               Margin="10,30,0,12"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="⚙   Settings"
+                            Tag="Settings"
+                            Click="Navigate_Click"/>
+
+                </StackPanel>
+
+                <Border DockPanel.Dock="Bottom"
+                        Background="{StaticResource PanelBrush}"
+                        CornerRadius="10"
+                        Padding="14">
+
+                    <StackPanel>
+
+                        <TextBlock Text="GITHUB CONNECTION"
+                                   FontSize="10"
+                                   Foreground="{StaticResource MutedBrush}"/>
+
+                        <TextBlock x:Name="ConnectionStatus"
+                                   Text="● Not Connected"
+                                   Foreground="#F0B45D"
+                                   Margin="0,10,0,0"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </DockPanel>
+
+        </Border>
+
+        <!-- Main -->
+
+        <Grid Grid.Column="1"
+              Margin="35,28,35,25">
+
+            <Grid.RowDefinitions>
+
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0"
+                        Margin="0,0,0,28">
+
+                <TextBlock x:Name="PageTitle"
+                           Text="发布管理中心"
+                           FontSize="27"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TextBrush}"/>
+
+                <TextBlock x:Name="PageDescription"
+                           Text="直接管理 GitHub Releases 与 Issues"
+                           Foreground="{StaticResource MutedBrush}"
+                           Margin="0,8,0,0"/>
+
+            </StackPanel>
+
+            <ContentControl x:Name="PageContent"
+                            Grid.Row="1"/>
+
+        </Grid>
+
+    </Grid>
+
+</Window>

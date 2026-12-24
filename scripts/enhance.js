@@ -45,7 +45,7 @@
     ['个人分享，不承诺任何东西。', 'Personal sharing — no promises of any kind.'], ['不保证兼容性、不保证更新、不保证答疑，', 'No guarantee of compatibility, updates or support;'], ['纯粹是个人常用工具拿出来分享而已。', 'just my everyday tools, shared.'],
     ['下载即视为你已阅读并同意以上内容。', 'By downloading, you confirm you have read and agree to the above.'], ['信不过、不会用、不放心——', "Don't trust it, can't use it, not comfortable —"], ['请直接划走，不必下载，也不必多言。', 'just move on; no need to download or comment.'], ['感谢理解。', 'Thanks for understanding.'],
     ['回到顶部', 'Back to top'],
-    ['下载排行', 'Top Downloads'], ['最受欢迎的工具榜单', 'Most popular tools'], ['查看工具', 'View tool'], ['次下载', 'downloads'], ['暂无下载数据。', 'No download data yet.'], ['最新', 'Newest'], ['下载最多', 'Most downloaded'], ['名称', 'Name'], ['切换主题', 'Toggle theme']
+    ['下载排行', 'Top Downloads'], ['最受欢迎的工具榜单', 'Most popular tools'], ['查看工具', 'View tool'], ['次下载', 'downloads'], ['暂无下载数据。', 'No download data yet.'], ['总榜', 'All time'], ['热度榜', 'Trending'], ['新发布', 'New'], ['次/天', '/day'], ['最新', 'Newest'], ['下载最多', 'Most downloaded'], ['名称', 'Name'], ['切换主题', 'Toggle theme']
   ];
   const RX = [
     [/共 (\d+) 条动态/, '$1 updates'],
@@ -62,7 +62,7 @@
   const sortLen = a => a.slice().sort((x, y) => y[0].length - x[0].length);
   const PS = sortLen(P), NS = sortLen(NAV.concat(P));
   const CJK = /[\u4e00-\u9fff]/;
-  const SKIP = 'script,style,pre,code,.activity-content-body,.tool-card p,.tool-card h3,.activity-title,.giscus';
+  const SKIP = 'script,style,pre,code,.activity-content-body,.tool-card p,.tool-card h3,.activity-title,.giscus,.rank-card h3,.rank-name b';
 
   function tr(str, nav) {
     const m = str.match(/^(\s*)([\s\S]*?)(\s*)$/);
@@ -145,16 +145,23 @@
   /* ---------- 下载排行 ---------- */
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e };
   const ico = n => { const i = document.createElement('i'); i.setAttribute('data-lucide', n); return i };
+  let rankMode = 'dl';
   function buildRank() {
     const t = document.getElementById('tools'); if (!t || document.getElementById('ranking')) return;
-    t.insertAdjacentHTML('beforebegin', '<section class="rank-section" id="ranking"><div class="container"><div class="section-heading"><div><h2><i data-lucide="trophy" style="display:inline-block;vertical-align:middle;color:#f5c451;width:25px;height:25px"></i> 下载排行</h2><p>Top Downloads · 最受欢迎的工具榜单</p></div></div><div id="rankBox"></div></div></section>');
+    t.insertAdjacentHTML('beforebegin', '<section class="rank-section" id="ranking"><div class="container"><div class="section-heading"><div><h2><i data-lucide="trophy" style="display:inline-block;vertical-align:middle;color:#f5c451;width:25px;height:25px"></i> 下载排行</h2><p>Top Downloads · 最受欢迎的工具榜单</p></div><div id="rankTabs" style="display:flex;gap:8px"></div></div><div id="rankBox"></div></div></section>');
+    [['dl', '总榜'], ['heat', '热度榜'], ['new', '新发布']].forEach(([m, name]) => {
+      const b = el('button', 'rank-tab', name); b.type = 'button'; b.dataset.mode = m;
+      b.style.cssText = 'padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);cursor:pointer;font-size:12px';
+      b.onclick = () => { rankMode = m; renderRank() };
+      document.getElementById('rankTabs').appendChild(b);
+    });
     const a = document.querySelector('.nav-links a[href="#tools"]');
     if (a) a.insertAdjacentHTML('beforebegin', '<a href="#ranking"><i data-lucide="trophy"></i>下载排行</a>');
   }
   function goTool(o) {
     const all = document.querySelector('.category[data-category="all"]'); if (all) all.click();
     const inp = document.getElementById('searchInput');
-    if (inp) { inp.value = o.title; inp.dispatchEvent(new Event('input', { bubbles: true })) }
+    if (inp) { inp.value = o.key; inp.dispatchEvent(new Event('input', { bubbles: true })) }
     const t = document.getElementById('tools'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function renderRank() {
@@ -163,28 +170,39 @@
     const g = new Map();
     list.forEach(r => {
       const k = r.product || r.title; let o = g.get(k);
-      if (!o) { o = { title: r.title, icon: r.icon, cat: r.category, ver: r.version, date: r.date, n: 0, dl: 0 }; g.set(k, o) }
+      if (!o) { o = { key: k, first: 0, title: r.title, icon: r.icon, cat: r.category, ver: r.version, date: r.date, n: 0, dl: 0 }; g.set(k, o) }
       o.n++; o.dl += r.downloadCount || 0;
+      const time = Date.parse(r.date) || 0; if (time && (!o.first || time < o.first)) o.first = time;
       if (new Date(r.date || 0) > new Date(o.date || 0)) { o.title = r.title; o.icon = r.icon; o.ver = r.version; o.date = r.date; o.cat = r.category }
     });
-    const all = [...g.values()].sort((a, b) => b.dl - a.dl || new Date(b.date || 0) - new Date(a.date || 0));
-    const arr = all.slice(0, 10), total = all.reduce((s, o) => s + o.dl, 0), max = arr.length ? arr[0].dl : 0;
+    // 热度 = 日均下载；天数最少按 7 天算，避免刚发布的版本虚高
+    const score = o => rankMode === 'new' ? Date.parse(o.date) || 0
+      : rankMode === 'heat' ? o.dl / Math.max(7, (Date.now() - (o.first || 0)) / 864e5) : o.dl;
+    const all = [...g.values()].sort((a, b) => score(b) - score(a) || b.dl - a.dl);
+    const arr = all.slice(0, 10), total = all.reduce((s, o) => s + o.dl, 0), max = arr.length ? score(arr[0]) : 0;
+    const main = o => rankMode === 'new' ? (o.date ? new Date(o.date).toLocaleDateString('zh-CN') : '未知时间')
+      : rankMode === 'heat' ? score(o).toFixed(1) : o.dl.toLocaleString();
+    const unit = rankMode === 'new' ? '' : rankMode === 'heat' ? '次/天' : '次下载';
+    document.querySelectorAll('.rank-tab').forEach(t => {
+      const on = t.dataset.mode === rankMode;
+      t.setAttribute('aria-pressed', on); t.style.borderColor = on ? 'var(--primary)' : 'var(--border)';
+    });
     box.replaceChildren();
     if (!arr.length) { box.appendChild(el('div', 'rank-empty', '暂无下载数据。')); if (lang === 'en') walk(box); return }
-    const pct = o => max ? Math.max(3, Math.round(o.dl / max * 100)) : 0;
+    const pct = o => rankMode !== 'new' && max ? Math.max(3, Math.round(score(o) / max * 100)) : 0;
     const share = o => total ? Math.round(o.dl / total * 100) : 0;
     const isNew = o => o.date && Date.now() - new Date(o.date) < 14 * 864e5;
     const top = el('div', 'rank-top');
     arr.slice(0, 3).forEach((o, i) => {
-      const c = el('article', 'rank-card r' + (i + 1) + ' reveal'); c.dataset.cat = o.cat;
+      const c = el('article', 'rank-card r' + (i + 1)); c.dataset.cat = o.cat;
       const medal = el('div', 'rank-medal'); if (i === 0) medal.appendChild(ico('crown')); else medal.textContent = String(i + 1);
       c.append(medal, el('div', 'rank-icon', o.icon || '📦'), el('h3', '', o.title));
       const meta = el('div', 'rank-meta'); meta.append(el('span', '', o.ver), el('span', '', o.n + ' 个版本'));
       if (isNew(o)) meta.appendChild(el('span', 'rank-new', 'NEW'));
       c.appendChild(meta);
-      const num = el('div', 'rank-num'); num.append(el('b', '', o.dl.toLocaleString()), el('span', '', '次下载')); c.appendChild(num);
+      const num = el('div', 'rank-num'); num.append(el('b', '', main(o)), el('span', '', unit)); c.appendChild(num);
       const bar = el('div', 'rank-bar'), f = el('i'); f.dataset.w = pct(o); bar.appendChild(f); c.appendChild(bar);
-      c.appendChild(el('div', 'rank-share', '占总下载 ' + share(o) + '%'));
+      if (rankMode === 'dl') c.appendChild(el('div', 'rank-share', '占总下载 ' + share(o) + '%'));
       const go = el('button', 'rank-go'); go.type = 'button'; go.append(document.createTextNode('查看工具'), ico('arrow-right')); go.onclick = () => goTool(o); c.appendChild(go);
       top.appendChild(c); reveal(c);
     });
@@ -192,10 +210,10 @@
     if (arr.length > 3) {
       const ul = el('div', 'rank-list');
       arr.slice(3).forEach((o, k) => {
-        const r = el('div', 'rank-row reveal'); r.dataset.cat = o.cat; r.tabIndex = 0;
+        const r = el('div', 'rank-row'); r.dataset.cat = o.cat; r.tabIndex = 0;
         const nm = el('div', 'rank-name'); nm.append(el('b', '', o.title), el('small', '', o.ver));
         const bar = el('div', 'rank-bar'), f = el('i'); f.dataset.w = pct(o); bar.appendChild(f);
-        r.append(el('span', 'rank-no', String(k + 4)), el('span', 'rank-ico', o.icon || '📦'), nm, bar, el('span', 'rank-dl', o.dl.toLocaleString() + ' 次下载'));
+        r.append(el('span', 'rank-no', String(k + 4)), el('span', 'rank-ico', o.icon || '📦'), nm, bar, el('span', 'rank-dl', unit ? main(o) + ' ' + unit : main(o)));
         if (isNew(o)) nm.appendChild(el('span', 'rank-new', 'NEW'));
         r.onclick = () => goTool(o); r.onkeydown = e => { if (e.key === 'Enter') goTool(o) };
         ul.appendChild(r); reveal(r);

@@ -1,0 +1,79 @@
+﻿<UserControl x:Class="JorenoeTools.PublishManager.Views.IssuesView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="{StaticResource PanelBrush}"
+                CornerRadius="12"
+                Padding="20"
+                Margin="0,0,0,16">
+
+            <StackPanel>
+
+                <TextBlock Text="创建 Issue"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,14"/>
+
+                <TextBlock Text="标题"
+                           Foreground="{StaticResource MutedBrush}"
+                           Margin="0,0,0,5"/>
+
+                <TextBox/>
+
+                <TextBlock Text="内容 Markdown"
+                           Foreground="{StaticResource MutedBrush}"
+                           Margin="0,12,0,5"/>
+
+                <TextBox Height="90"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"/>
+
+                <TextBlock Text="Labels（逗号分隔）"
+                           Foreground="{StaticResource MutedBrush}"
+                           Margin="0,12,0,5"/>
+
+                <TextBox/>
+
+                <Button Content="创建 Issue"
+                        IsEnabled="False"
+                        HorizontalAlignment="Left"
+                        Background="{StaticResource AccentBrush}"
+                        Margin="0,14,0,0"/>
+
+            </StackPanel>
+
+        </Border>
+
+        <Border Grid.Row="1"
+                Background="{StaticResource PanelBrush}"
+                CornerRadius="12"
+                Padding="20">
+
+            <StackPanel>
+
+                <TextBlock Text="Issue 列表"
+                           FontSize="17"
+                           FontWeight="SemiBold"/>
+
+                <TextBlock Text="Open / Closed / All"
+                           Foreground="{StaticResource MutedBrush}"
+                           Margin="0,12,0,0"/>
+
+                <TextBlock Text="连接 GitHub 后显示 Issue。"
+                           Foreground="{StaticResource MutedBrush}"
+                           Margin="0,20,0,0"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>
