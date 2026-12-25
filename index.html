@@ -2100,6 +2100,14 @@
         }
 
         /* ===== 本次优化 ===== */
+        .hot-list { margin-bottom: 20px; font-size: 13px; }
+        .hot-list[hidden] { display: none; }
+        .hot-list ol { display: flex; flex-wrap: wrap; gap: 6px 36px; margin-top: 6px; padding-left: 18px; color: var(--muted); }
+        .hot-list button, .share-btn { border: 0; background: none; color: #9eafff; cursor: pointer; font-size: 12px; }
+        .hot-list button:hover, .share-btn:hover { color: #fff; }
+        .new-badge { margin-left: auto; margin-right: 8px; font-size: 11px; color: var(--warning); }
+        .tool-card.resource-card { min-height: 0; }
+        .tool-card.highlight { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(115, 140, 255, .35); }
         .asset-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
         .asset-row .asset-link { align-self: stretch; }
         .tool-card .asset-link.asset-primary { background: #2b3c6d; border-color: #738cff; color: #fff; }
@@ -2323,13 +2331,20 @@
 
                 </div>
 
+                <div class="hot-list" id="hotList" hidden></div>
+
                 <div class="toolbar">
 
                     <div class="categories" id="categories">
 
                         <button class="category active" data-category="all">
                             <i data-lucide="layers"></i>
-                            全部工具
+                            全部软件
+                        </button>
+
+                        <button class="category" data-category="resource">
+                            <i data-lucide="book-open"></i>
+                            教程与资源
                         </button>
 
                         <button class="category" data-category="personal">
@@ -2882,6 +2897,7 @@
                 title: metadata.title || release.name || release.tag_name,
                 description: metadata.description || "暂无软件介绍。",
                 category,
+                type: (metadata.type || "").toLowerCase(),
                 icon: metadata.icon || CATEGORY_ICONS[category],
                 technology: metadata.technology || "",
                 platform: metadata.platform || "",
@@ -3016,6 +3032,8 @@
             const card = createElement("article", "tool-card");
 
             card.dataset.category = item.category;
+            card.dataset.key = item.key;
+            if (item.isResource) card.classList.add("resource-card");
 
             card.dataset.search = [
                 item.product,
@@ -3050,6 +3068,11 @@
                     item.prerelease ? "预发布版本" : "已发布"
                 )
             );
+
+            // 7 天内有发布
+            if (Date.now() - new Date(item.latestDate) < 7 * 24 * 60 * 60 * 1000) {
+                top.appendChild(createElement("span", "new-badge", "新发布"));
+            }
 
             top.appendChild(status);
 
@@ -3209,6 +3232,21 @@
                 links.appendChild(websiteA);
             }
 
+            const share = createElement("button", "share-btn", "复制链接");
+            share.type = "button";
+            share.addEventListener("click", async () => {
+                const url = new URL(location.pathname, location.origin);
+                url.searchParams.set("tool", item.key);
+                url.hash = "tools";
+                try {
+                    await navigator.clipboard.writeText(url.href);
+                    share.textContent = "已复制";
+                } catch {
+                    share.textContent = "复制失败";
+                }
+            });
+            links.appendChild(share);
+
             bottom.appendChild(links);
 
             card.appendChild(bottom);
@@ -3307,9 +3345,17 @@
                 if (!groups.has(key)) groups.set(key, []);
                 groups.get(key).push(item);
             });
-            return [...groups.values()].map(versions => {
+            return [...groups.entries()].map(([key, versions]) => {
                 const main = versions.find(v => !v.prerelease) || versions[0];
-                return { ...main, history: versions.filter(v => v !== main) };
+                return {
+                    ...main, key,
+                    history: versions.filter(v => v !== main),
+                    // 可在 JORENOE_META 里用 type: software / resource 手动指定
+                    isResource: main.type === "resource" ||
+                        (main.type !== "software" && versions.every(v => !v.assets.length)),
+                    totalDownloads: versions.reduce((sum, v) => sum + v.downloadCount, 0),
+                    latestDate: versions[0].date
+                };
             });
         }
 
@@ -3320,7 +3366,11 @@
         function getFilteredTools() {
             const keyword = searchInput.value.trim().toLowerCase();
             return groupReleases(allReleases).filter(item => {
-                const categoryMatch = currentCategory === "all" || item.category === currentCategory;
+                const categoryMatch = currentCategory === "resource"
+                    ? item.isResource
+                    : currentCategory === "all"
+                        ? (keyword !== "" || !item.isResource) // 搜索时连资源一起找
+                        : !item.isResource && item.category === currentCategory;
                 // 历史版本的内容也能搜到
                 const searchMatch = [item, ...item.history].map(v => [
                     v.product, v.title, v.description, v.version,
@@ -3361,6 +3411,12 @@
             toolPagination.appendChild(createElement("span", "tool-page-info", `${currentToolPage} / ${totalPages} 页 · 共 ${totalItems} 个工具`));
         }
 
+        function clearToolParam() {
+            const url = new URL(location.href);
+            url.searchParams.delete("tool");
+            history.replaceState(history.state, "", url);
+        }
+
         // 把搜索词和分类写进网址，方便分享
         function syncFilterUrl() {
             const url = new URL(location.href);
@@ -3398,6 +3454,46 @@
             toolGrid.appendChild(fragment);
             renderToolPagination(totalPages, items.length);
             refreshIcons();
+        }
+
+        /* =====================================================
+           定位单个工具 + 热门下载
+        ===================================================== */
+
+        function showTool(key) {
+            const target = groupReleases(allReleases).find(item => item.key === key);
+            if (!target) return;
+            currentCategory = target.isResource ? "resource" : "all";
+            searchInput.value = "";
+            searchClear.style.display = "none";
+            document.querySelectorAll(".category").forEach(item =>
+                item.classList.toggle("active", item.dataset.category === currentCategory));
+            const index = getFilteredTools().findIndex(item => item.key === key);
+            currentToolPage = Math.floor(index / TOOL_PAGE_SIZE) + 1;
+            renderCards(getFilteredTools());
+            const card = [...toolGrid.children].find(el => el.dataset.key === key);
+            card.classList.add("highlight");
+            card.scrollIntoView({ block: "center" });
+        }
+
+        function renderHotList() {
+            const hot = groupReleases(allReleases)
+                .filter(item => item.totalDownloads > 0 && !/破解|crack|navicat/i.test(`${item.title} ${item.product}`))
+                .sort((a, b) => b.totalDownloads - a.totalDownloads)
+                .slice(0, 5);
+            const box = document.getElementById("hotList");
+            box.hidden = !hot.length;
+            box.replaceChildren(createElement("strong", "", "热门下载"));
+            const list = createElement("ol");
+            hot.forEach(item => {
+                const li = createElement("li");
+                const button = createElement("button", "", `${item.title}（${item.totalDownloads.toLocaleString()} 次）`);
+                button.type = "button";
+                button.addEventListener("click", () => showTool(item.key));
+                li.appendChild(button);
+                list.appendChild(li);
+            });
+            box.appendChild(list);
         }
 
         /* =====================================================
@@ -3450,7 +3546,11 @@
                 );
 
             updateStats();
+            renderHotList();
             filterTools();
+
+            const shared = new URLSearchParams(location.search).get("tool");
+            if (shared) showTool(shared);
 
         }
 
@@ -3542,6 +3642,7 @@
                 button.classList.add("active");
 
                 currentCategory = button.dataset.category;
+                clearToolParam();
 
                 filterTools();
             });
@@ -3552,6 +3653,7 @@
         const searchClear = document.getElementById("searchClear");
 
         searchInput.addEventListener("input", () => {
+            clearToolParam();
             searchClear.style.display =
                 searchInput.value.trim() ? "flex" : "none";
 
@@ -3572,7 +3674,7 @@
         const params = new URLSearchParams(location.search);
         searchInput.value = params.get("q") || "";
         searchClear.style.display = searchInput.value ? "flex" : "none";
-        if (CATEGORY_NAMES[params.get("c")]) {
+        if (CATEGORY_NAMES[params.get("c")] || params.get("c") === "resource") {
             currentCategory = params.get("c");
             document.querySelectorAll(".category").forEach(item =>
                 item.classList.toggle("active", item.dataset.category === currentCategory));
