@@ -2100,6 +2100,16 @@
         }
 
         /* ===== 本次优化 ===== */
+        .asset-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+        .asset-row .asset-link { align-self: stretch; }
+        .tool-card .asset-link.asset-primary { background: #2b3c6d; border-color: #738cff; color: #fff; }
+        .asset-primary .asset-count { color: #c9d4ff; }
+        .asset-row .asset-name span { overflow-wrap: anywhere; }
+        .hash-btn { border: 0; background: none; color: var(--muted); font-size: 11px; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+        .hash-btn:hover { color: #fff; }
+        .more-assets summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+        .more-assets .asset-row { margin-top: 8px; }
+        .history-item { margin-top: 12px; font-size: 12px; color: #9eafff; }
         section { scroll-margin-top: 76px; }
         .about-list { list-style: none; margin-top: 10px; color: var(--muted); font-size: 13px; }
         .latest-release { display: block; width: fit-content; max-width: 100%; margin: -10px auto 24px; font-size: 13px; color: #9eafff; border-bottom: 1px dashed #526cbd; }
@@ -3098,46 +3108,24 @@
 
             /* 下载文件 */
 
-            if (item.assets.length > 0) {
+            appendDownloads(card, item);
 
-                const assetList = createElement("div", "asset-list");
+            /* 历史版本 */
 
-                item.assets.forEach(asset => {
-
-                    const url = safeUrl(asset.browser_download_url);
-
-                    if (!url) return;
-
-                    const link = createElement("a", "asset-link");
-
-                    link.href = url;
+            if (item.history && item.history.length) {
+                const box = createElement("details", "release-notes");
+                box.appendChild(createElement("summary", "", `历史版本（${item.history.length}）`));
+                item.history.forEach(old => {
+                    const row = createElement("div", "history-item");
+                    const link = createElement("a", "", `${old.version} · ${new Date(old.date).toLocaleDateString("zh-CN")}${old.prerelease ? " · 预发布" : ""}`);
+                    link.href = safeUrl(old.url) || REPO_URL;
                     link.target = "_blank";
                     link.rel = "noopener noreferrer";
-
-                    const name = createElement("span", "asset-name");
-
-                    name.appendChild(createIcon("download"));
-
-                    name.appendChild(
-                        createElement("span", "", asset.name)
-                    );
-
-                    link.appendChild(name);
-
-                    link.appendChild(
-                        createElement(
-                            "span",
-                            "asset-count",
-                            `${(asset.download_count || 0).toLocaleString()} 次下载`
-                        )
-                    );
-
-                    assetList.appendChild(link);
+                    row.appendChild(link);
+                    appendDownloads(row, old);
+                    box.appendChild(row);
                 });
-
-                if (assetList.children.length > 0) {
-                    card.appendChild(assetList);
-                }
+                card.appendChild(box);
             }
 
             /* 更新日志 */
@@ -3229,17 +3217,115 @@
         }
 
         /* =====================================================
+           下载区：主按钮、文件大小、SHA256
+        ===================================================== */
+
+        function formatSize(bytes) {
+            if (!bytes) return "";
+            if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+            return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+        }
+
+        // 按访客系统挑一个最合适的附件
+        function scoreAsset(asset) {
+            const name = asset.name.toLowerCase();
+            const ua = navigator.userAgent;
+            let score = 0;
+            if (/\.(sha256|md5|txt|sig|asc|pdb)$/.test(name)) score -= 100;
+            if (/Windows/.test(ua) && /\.(exe|msi)$/.test(name)) score += 10;
+            if (/Android/.test(ua) && name.endsWith(".apk")) score += 10;
+            if (/Macintosh/.test(ua) && /\.(dmg|pkg)$/.test(name)) score += 10;
+            if (/x64|amd64|win64/.test(name)) score += 3;
+            if (/arm64/.test(name)) score += /arm64|aarch64/i.test(ua) ? 5 : -3;
+            return score;
+        }
+
+        function createAssetRow(asset, primary) {
+            const row = createElement("div", "asset-row");
+            const link = createElement("a", primary ? "asset-link asset-primary" : "asset-link");
+            link.href = safeUrl(asset.browser_download_url);
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            const name = createElement("span", "asset-name");
+            name.appendChild(createIcon("download"));
+            name.appendChild(createElement("span", "", primary ? `下载 ${asset.name}` : asset.name));
+            link.appendChild(name);
+            link.appendChild(createElement("span", "asset-count",
+                [formatSize(asset.size), `${(asset.download_count || 0).toLocaleString()} 次`].filter(Boolean).join(" · ")));
+            row.appendChild(link);
+
+            const hash = /^sha256:([0-9a-f]{64})$/i.exec(asset.digest || "")?.[1];
+            if (hash) {
+                const copy = createElement("button", "hash-btn", `SHA256 ${hash.slice(0, 12)}… 复制`);
+                copy.type = "button";
+                copy.title = hash;
+                copy.addEventListener("click", async () => {
+                    try {
+                        await navigator.clipboard.writeText(hash);
+                        copy.textContent = "已复制完整 SHA256";
+                    } catch {
+                        copy.textContent = hash; // 复制失败时直接显示，方便手动选择
+                    }
+                });
+                row.appendChild(copy);
+            }
+            return row;
+        }
+
+        function appendDownloads(parent, item) {
+            const assets = item.assets.filter(asset => safeUrl(asset.browser_download_url));
+            if (!assets.length) return;
+
+            const list = createElement("div", "asset-list");
+
+            // 破解类条目不做主按钮和校验值推荐，只保留原来的普通链接
+            if (/破解|crack|navicat/i.test(`${item.title} ${item.product}`)) {
+                assets.forEach(asset => list.appendChild(createAssetRow({ ...asset, digest: "" }, false)));
+                parent.appendChild(list);
+                return;
+            }
+
+            const [main, ...rest] = [...assets].sort((a, b) => scoreAsset(b) - scoreAsset(a));
+            list.appendChild(createAssetRow(main, true));
+            if (rest.length) {
+                const more = createElement("details", "more-assets");
+                more.appendChild(createElement("summary", "", `其他文件（${rest.length}）`));
+                rest.forEach(asset => more.appendChild(createAssetRow(asset, false)));
+                list.appendChild(more);
+            }
+            parent.appendChild(list);
+        }
+
+        // 同一软件的多个版本合并；主卡片优先显示最新正式版
+        function groupReleases(items) {
+            const groups = new Map();
+            items.forEach(item => {
+                const key = String(item.product)
+                    .replace(/[\s_-]*v-?\d+(\.\d+)*(版本)?$/i, "")
+                    .trim().toLowerCase() || String(item.id);
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(item);
+            });
+            return [...groups.values()].map(versions => {
+                const main = versions.find(v => !v.prerelease) || versions[0];
+                return { ...main, history: versions.filter(v => v !== main) };
+            });
+        }
+
+        /* =====================================================
            搜索与分类
         ===================================================== */
 
         function getFilteredTools() {
             const keyword = searchInput.value.trim().toLowerCase();
-            return allReleases.filter(item => {
+            return groupReleases(allReleases).filter(item => {
                 const categoryMatch = currentCategory === "all" || item.category === currentCategory;
-                const searchMatch = [
-                    item.product, item.title, item.description, item.version,
-                    item.technology, item.platform, item.notes
-                ].join(" ").toLowerCase().includes(keyword);
+                // 历史版本的内容也能搜到
+                const searchMatch = [item, ...item.history].map(v => [
+                    v.product, v.title, v.description, v.version,
+                    v.technology, v.platform, v.notes
+                ].join(" ")).join(" ").toLowerCase().includes(keyword);
                 return categoryMatch && searchMatch;
             });
         }
