@@ -1,4 +1,4 @@
-/* 回访提示 · 状态牌 · 诞生故事 · 节日飘雪。放在 features.js 之后 */
+/* 回访提示 · 状态牌 · 诞生故事。放在 features.js 之后 */
 (() => {
   /* ===== 在这里改文字 ===== */
   const STATUS = '持续打磨 Jorenoe Tools';          // 状态牌默认文字
@@ -58,26 +58,4 @@
 
   loadReleases();
   loadIssues(true);
-
-  /* 节日飘雪：12/20 – 1/2。网址后加 ?snow 可强制显示 */
-  const now = new Date(), m = now.getMonth(), d = now.getDate();
-  const force = new URLSearchParams(location.search).has('snow');
-  const season = (m === 11 && d >= 20) || (m === 0 && d <= 2);
-  if (!force && (!season || store('jt-snow') === 'off' || matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
-  const c = h('canvas');
-  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200';
-  const off = h('button', '', '关闭飘雪');
-  off.type = 'button';
-  off.style.cssText = 'position:fixed;left:70px;bottom:20px;z-index:201;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);cursor:pointer';
-  off.onclick = () => { c.remove(); off.remove(); store('jt-snow', 'off') };
-  document.body.append(c, off);
-  const ctx = c.getContext('2d');
-  const flakes = Array.from({ length: 80 }, () => [Math.random(), Math.random(), 1.5 + Math.random() * 2]);
-  (function fall() {
-    if (!c.isConnected || !ctx) return;
-    if (c.width !== innerWidth || c.height !== innerHeight) { c.width = innerWidth; c.height = innerHeight }
-    ctx.clearRect(0, 0, c.width, c.height); ctx.fillStyle = '#e8efffcc';
-    flakes.forEach(f => { f[1] = (f[1] + f[2] / 2000) % 1; ctx.beginPath(); ctx.arc(f[0] * c.width, f[1] * c.height, f[2], 0, 7); ctx.fill() });
-    requestAnimationFrame(fall);
-  })();
 })();
