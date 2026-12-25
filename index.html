@@ -15,10 +15,10 @@
     <title>Jorenoe Tools - Developer Toolkit</title>
 
     <!-- Lucide 图标库 -->
-    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <!-- Markdown + HTML 安全过滤：支持在 GitHub Issue 正文中编写 Markdown / HTML -->
-    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
     <style>
         :root {
@@ -2140,7 +2140,7 @@
     </style>
 <!-- 放在 </style> 后面，</head> 前面 -->
 <link rel="stylesheet" href="./styles/enhance.css">
-<script src="./scripts/enhance.js"></script>
+<script defer src="./scripts/enhance.js"></script>
 </head>
 
 <body>
@@ -2919,9 +2919,8 @@
         ===================================================== */
 
         async function fetchAllReleases() {
-            const response = await fetch(RELEASE_DATA_URL, {
-                cache: "no-store"
-            });
+            // 使用浏览器 HTTP 缓存与条件请求，避免每次访问都强制重新下载。
+            const response = await fetch(RELEASE_DATA_URL);
 
             if (!response.ok) {
                 throw new Error(`读取 data/releases.json 失败：HTTP ${response.status}`);
@@ -3696,11 +3695,7 @@
            启动
         ===================================================== */
 
-        // 初始化静态图标
-        refreshIcons();
-
-        // 加载 GitHub Release
-        loadReleases();
+        // 图标与数据加载统一放到 DOMContentLoaded：确保 defer 脚本和扩展钩子已执行。
 
         // /* ===============================
         //     返回顶部功能
@@ -3820,9 +3815,8 @@
         }
 
         async function fetchAllIssues() {
-            const response = await fetch(ISSUE_DATA_URL, {
-                cache: "no-store"
-            });
+            // 使用浏览器 HTTP 缓存与条件请求，避免每次访问都强制重新下载。
+            const response = await fetch(ISSUE_DATA_URL);
 
             if (!response.ok) {
                 throw new Error(`读取 data/issues.json 失败：HTTP ${response.status}`);
@@ -4148,8 +4142,13 @@
         });
 
         handleScroll();
-        // 与 Release 工具列表并行加载，不影响原有工具同步功能。
-        loadIssues();
+
+        // 首屏先完成 HTML/CSS 绘制，再初始化图标并并行加载数据。
+        document.addEventListener("DOMContentLoaded", () => {
+            if (typeof refreshIcons === "function") refreshIcons();
+            if (typeof loadReleases === "function") loadReleases();
+            if (typeof loadIssues === "function") loadIssues();
+        }, { once: true });
     </script>
 
 
@@ -4181,9 +4180,9 @@
         };
     </script>
 
-<script src="./scripts/features.js"></script>
-<script src="./scripts/ideas.js"></script>
-<script src="./scripts/extra.js"></script>
+<script defer src="./scripts/features.js"></script>
+<script defer src="./scripts/ideas.js"></script>
+<script defer src="./scripts/extra.js"></script>
 
 </body>
 

@@ -13,7 +13,7 @@
     document.body.append(c);
     const ctx = c.getContext('2d');
     if (!ctx) return;
-    const flakes = Array.from({ length: 100 }, () => ({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 3 }));
+    const flakes = Array.from({ length: 45 }, () => ({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 3 }));
     (function fall() {
       if (c.width !== innerWidth || c.height !== innerHeight) { c.width = innerWidth; c.height = innerHeight }
       ctx.clearRect(0, 0, c.width, c.height);

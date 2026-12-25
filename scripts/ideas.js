@@ -56,6 +56,5 @@
     note.textContent = count ? `你离开后更新了 ${count} 个版本，卡片上带绿点` : '';
   };
 
-  loadReleases();
-  loadIssues(true);
+  // 数据加载由 index.html 统一启动，避免这里再次发起重复请求。
 })();
