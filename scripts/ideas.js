@@ -101,23 +101,33 @@
 
   /* 状态牌 + 许愿墙：用 Issue 标签 status / wish */
   const has = (issue, name) => (issue.labels || []).some(l => l.name === name);
-  $('#guestbook').insertAdjacentHTML('beforebegin', `<section id="wishes"><div class="container"><h2>许愿墙</h2><p>想要什么工具？<a style="color:var(--primary)" target="_blank" rel="noopener" href="${ISSUE_REPO_URL}/issues/new?title=${encodeURIComponent('[许愿] ')}">去许个愿 ↗</a></p><div></div></div></section>`);
+  const wishSection = h('section'), wishBox = h('div', 'container'), wishList = h('div');
+  wishSection.id = 'wishes';
+  const wishLink = h('a', '', '想要什么工具？去许个愿 ↗');
+  wishLink.style.color = 'var(--primary)'; wishLink.target = '_blank'; wishLink.rel = 'noopener';
+  wishLink.href = ISSUE_REPO_URL + '/issues/new?title=' + encodeURIComponent('[许愿] ');
+  wishBox.append(h('h2', '', '许愿墙'), wishLink, wishList);
+  wishSection.append(wishBox);
+  const guestbook = $('#guestbook');
+  if (guestbook) guestbook.before(wishSection); else ($('main') || document.body).append(wishSection);
   const status = h('p', 'ix-note');
   $('.hero-description').after(status);
   const fetchIssues = window.fetchAllIssues;
   window.fetchAllIssues = async () => {
     const all = await fetchIssues();
+    try {
     const s = all.find(i => has(i, 'status') && i.state === 'open');
     status.textContent = s ? '🛠 正在折腾：' + s.title : '';
     const votes = i => i.reactions?.['+1'] || 0;
     const wishes = all.filter(i => has(i, 'wish') && i.state_reason !== 'not_planned').sort((a, b) => votes(b) - votes(a));
-    $('#wishes .container > div').replaceChildren(...wishes.map(i => {
+    wishList.replaceChildren(...wishes.map(i => {
       const a = h('a', 'ix-wish');
       a.href = safeUrl(i.html_url) || ISSUE_REPO_URL; a.target = '_blank'; a.rel = 'noopener';
       a.append(h('span', '', i.title), h('span', '', i.state === 'closed' ? '✅ 已实现' : '👍 ' + votes(i)));
       return a;
     }));
-    if (!wishes.length) $('#wishes .container > div').append(h('p', '', '还没有愿望，来做第一个许愿的人吧。'));
+    if (!wishes.length) wishList.append(h('p', '', '还没有愿望，来做第一个许愿的人吧。'));
+    } catch (error) { console.warn('许愿墙渲染失败：', error) }
     return all.filter(i => !has(i, 'status') && !has(i, 'wish'));
   };
 
