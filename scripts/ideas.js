@@ -34,7 +34,7 @@
   const parse = window.parseRelease;
   window.parseRelease = release => ({
     ...parse(release),
-    story: /<!--\s*JORENOE_META[\s\S]*?^\s*story\s*:\s*(.+?)\s*(?:-->|$)/im.exec(release.body || '')?.[1]
+    story: /^\s*story\s*:\s*(.+?)\s*$/im.exec(/<!--\s*JORENOE_META([\s\S]*?)-->/i.exec(release.body || '')?.[1] || '')?.[1]
   });
   const makeCard = window.createReleaseCard;
   window.createReleaseCard = item => {
@@ -49,7 +49,8 @@
   document.body.append(box);
   $('.categories').append(button('🎁 工具盲盒', () => {
     if (!allReleases.length) return;
-    const r = allReleases[Math.floor(Math.random() * allReleases.length)];
+    const latest = allReleases.filter((x, i) => allReleases.findIndex(y => y.product === x.product) === i);
+    const r = latest[Math.floor(Math.random() * latest.length)];
     box.replaceChildren(h('h2', '', r.icon), h('h3', '', r.title), h('p', '', r.description),
       button('去看看', () => { box.close(); show(r.product) }), ' ', button('关闭', () => box.close()));
     box.showModal();
@@ -100,7 +101,7 @@
 
   /* 状态牌 + 许愿墙：用 Issue 标签 status / wish */
   const has = (issue, name) => (issue.labels || []).some(l => l.name === name);
-  // $('#guestbook').insertAdjacentHTML('beforebegin', `<section id="wishes"><div class="container"><h2>许愿墙</h2><p>想要什么工具？<a style="color:var(--primary)" target="_blank" rel="noopener" href="${ISSUE_REPO_URL}/issues/new?title=${encodeURIComponent('[许愿] ')}">去许个愿 ↗</a></p><div></div></div></section>`);
+  $('#guestbook').insertAdjacentHTML('beforebegin', `<section id="wishes"><div class="container"><h2>许愿墙</h2><p>想要什么工具？<a style="color:var(--primary)" target="_blank" rel="noopener" href="${ISSUE_REPO_URL}/issues/new?title=${encodeURIComponent('[许愿] ')}">去许个愿 ↗</a></p><div></div></div></section>`);
   const status = h('p', 'ix-note');
   $('.hero-description').after(status);
   const fetchIssues = window.fetchAllIssues;
@@ -116,6 +117,7 @@
       a.append(h('span', '', i.title), h('span', '', i.state === 'closed' ? '✅ 已实现' : '👍 ' + votes(i)));
       return a;
     }));
+    if (!wishes.length) $('#wishes .container > div').append(h('p', '', '还没有愿望，来做第一个许愿的人吧。'));
     return all.filter(i => !has(i, 'status') && !has(i, 'wish'));
   };
 
