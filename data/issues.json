@@ -1,5 +1,98 @@
 [
     {
+        "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/54",
+        "repository_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io",
+        "labels_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/54/labels{/name}",
+        "comments_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/54/comments",
+        "events_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/54/events",
+        "html_url": "https://github.com/JoraNoe/JorenoeTools.io/issues/54",
+        "id": 7273864934,
+        "node_id": "I_kwDOWAMzhs8AAAABsY5e5g",
+        "number": 54,
+        "title": "微信禁用WeChatAppEx（但是无法使用小程序和视频号，根据自己喜欢设置）",
+        "user": {
+            "login": "JoraNoe",
+            "id": 57209261,
+            "node_id": "MDQ6VXNlcjU3MjA5MjYx",
+            "avatar_url": "https://avatars.githubusercontent.com/u/57209261?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/JoraNoe",
+            "html_url": "https://github.com/JoraNoe",
+            "followers_url": "https://api.github.com/users/JoraNoe/followers",
+            "following_url": "https://api.github.com/users/JoraNoe/following{/other_user}",
+            "gists_url": "https://api.github.com/users/JoraNoe/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/JoraNoe/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/JoraNoe/subscriptions",
+            "organizations_url": "https://api.github.com/users/JoraNoe/orgs",
+            "repos_url": "https://api.github.com/users/JoraNoe/repos",
+            "events_url": "https://api.github.com/users/JoraNoe/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/JoraNoe/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
+        "labels": [
+            {
+                "id": 13627389623,
+                "node_id": "LA_kwDOWAMzhs8AAAADLEF2tw",
+                "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/labels/%E5%BE%AE%E4%BF%A1%EF%BC%8CWeChatAppEx",
+                "name": "微信，WeChatAppEx",
+                "color": "ededed",
+                "default": false,
+                "description": null,
+                "archived_at": null,
+                "archived_by": null
+            }
+        ],
+        "state": "open",
+        "locked": false,
+        "assignees": [],
+        "milestone": null,
+        "comments": 0,
+        "created_at": "2026-12-25T15:57:31Z",
+        "updated_at": "2026-12-25T15:57:31Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [],
+        "type": null,
+        "status": {
+            "id": 2,
+            "name": "Backlog",
+            "category": "backlog"
+        },
+        "active_lock_reason": null,
+        "sub_issues_summary": {
+            "total": 0,
+            "completed": 0,
+            "percent_completed": 0
+        },
+        "issue_dependencies_summary": {
+            "blocked_by": 0,
+            "total_blocked_by": 0,
+            "blocking": 0,
+            "total_blocking": 0
+        },
+        "body": "社区验证过的方法是删除文件夹后，在原位置新建一个同名的空文件并设为只读，让微信无法重新创建目录，从而阻止进程启动。\r\n\r\n操作步骤（Windows）：\r\n\r\n完全退出微信（包括托盘图标，确保后台无残留进程）。\r\n\r\n打开路径（根据你的微信版本，二选一）：\r\n\r\n旧版：C:\\Users\\你的用户名\\AppData\\Roaming\\Tencent\\WeChat\\XPlugin\\Plugins\\RadiumWMPF\r\n\r\n新版：C:\\Users\\你的用户名\\AppData\\Roaming\\Tencent\\xwechat\\xplugin\\Plugins\\RadiumW\r\nMPF\r\n\r\n删除 RadiumW\r\nMPF\r\n 这个文件夹。\r\n\r\n在 Plugins 目录下，新建一个空文件，命名为 RadiumWMPF（注意：不要带任何后缀，如果显示 .txt 要删掉）。\r\n\r\n然后打开新文件夹的属性 高级- 编辑-删除所有继承 \r\n测试：双击打开 此文件夹 提示：您当前无权限是否继续（成功，不要点继续，点取消 搞定 ）",
+        "closed_by": null,
+        "reactions": {
+            "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/54/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/54/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null,
+        "pinned_comment": null
+    },
+    {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/53",
         "repository_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io",
         "labels_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/53/labels{/name}",
