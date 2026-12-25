@@ -1,0 +1,122 @@
+using Microsoft.Win32;
+using System.Text;
+using System.Text.Json.Nodes;
+using System.Windows;
+using System.Windows.Controls;
+using JorenoeTools.PublishManager.Models;
+using JorenoeTools.PublishManager.Services;
+
+namespace JorenoeTools.PublishManager;
+
+public partial class MainWindow : Window
+{
+    private readonly SettingsService _settingsService = new();
+    private readonly GitHubService _github = new();
+    private AppSettings _settings;
+    private readonly List<string> _assets = new();
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        _settings = _settingsService.Load();
+        OwnerBox.Text = _settings.Owner;
+        RepoBox.Text = _settings.Repository;
+        BranchBox.Text = _settings.DefaultBranch;
+        TokenBox.Password = _settings.ProtectedToken;
+        TargetBox.Text = string.IsNullOrWhiteSpace(_settings.DefaultBranch) ? "main" : _settings.DefaultBranch;
+        if (!string.IsNullOrWhiteSpace(_settings.ProtectedToken)) Configure();
+    }
+
+    private void Configure()
+    {
+        if (string.IsNullOrWhiteSpace(_settings.Owner) || string.IsNullOrWhiteSpace(_settings.Repository) ||
+            string.IsNullOrWhiteSpace(_settings.ProtectedToken))
+            throw new InvalidOperationException("请先填写 Owner、Repository 和 Token。");
+        _github.Configure(_settings.Owner, _settings.Repository, _settings.ProtectedToken);
+    }
+    private void ReadSettings()
+    {
+        _settings.Owner = OwnerBox.Text.Trim();
+        _settings.Repository = RepoBox.Text.Trim();
+        _settings.DefaultBranch = string.IsNullOrWhiteSpace(BranchBox.Text) ? "main" : BranchBox.Text.Trim();
+        _settings.ProtectedToken = TokenBox.Password.Trim();
+        _settingsService.Save(_settings);
+        Configure();
+    }
+    private async Task Run(Func<Task> action)
+    {
+        try { StatusText.Text = "正在执行…"; await action(); }
+        catch (Exception ex) { StatusText.Text = "操作失败"; MessageBox.Show(ex.Message, "Publish Manager", MessageBoxButton.OK, MessageBoxImage.Error); }
+    }
+    private void SaveSettings_Click(object sender, RoutedEventArgs e) => Run(() => { ReadSettings(); StatusText.Text = "设置已保存（Token 使用当前 Windows 用户 DPAPI 加密）。"; return Task.CompletedTask; });
+    private void TestConnection_Click(object sender, RoutedEventArgs e) => Run(async () => { ReadSettings(); StatusText.Text = await _github.TestAsync(); });
+    private string BuildMeta() => $@"<!-- JORENOE_META
+product: {ProductBox.Text}
+title: {ReleaseTitleBox.Text}
+version: {TagBox.Text}
+category: {CategoryBox.Text}
+icon: {IconBox.Text}
+description: {DescriptionBox.Text}
+technology: {TechnologyBox.Text}
+platform: {PlatformBox.Text}
+website: {WebsiteBox.Text}
+-->
+
+{NotesBox.Text}";
+    private void PreviewMeta_Click(object sender, RoutedEventArgs e) => MetaPreviewBox.Text = BuildMeta();
+    private void ChooseAssets_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog { Multiselect = true, Filter = "Release assets|*.zip;*.exe;*.msi;*.7z;*.dll;*.pdf|All files|*.*" };
+        if (dialog.ShowDialog() == true) { _assets.Clear(); _assets.AddRange(dialog.FileNames); AssetCountText.Text = $"{_assets.Count} 个文件"; }
+    }
+    private async void PublishRelease_Click(object sender, RoutedEventArgs e) => await Run(async () =>
+    {
+        ReadSettings();
+        if (string.IsNullOrWhiteSpace(TagBox.Text)) throw new Exception("Version / Tag 不能为空。");
+        var title = string.IsNullOrWhiteSpace(ReleaseTitleBox.Text) ? TagBox.Text : ReleaseTitleBox.Text;
+        var release = await _github.CreateReleaseAsync(TagBox.Text.Trim(), title, BuildMeta(),
+            DraftCheck.IsChecked == true, PrereleaseCheck.IsChecked == true,
+            string.IsNullOrWhiteSpace(TargetBox.Text) ? _settings.DefaultBranch : TargetBox.Text.Trim());
+        if (release?["upload_url"] is not JsonNode uploadNode) throw new Exception("Release 已创建，但没有返回附件上传地址。");
+        var uploadUrl = uploadNode.GetValue<string>();
+        foreach (var file in _assets) await _github.UploadAssetAsync(uploadUrl, file);
+        StatusText.Text = $"Release 发布完成：{release["html_url"]}";
+        MessageBox.Show($"Release 创建成功，上传附件 {_assets.Count} 个。\n{release["html_url"]}", "完成");
+    });
+    private async void CreateIssue_Click(object sender, RoutedEventArgs e) => await Run(async () =>
+    {
+        ReadSettings();
+        var result = await _github.CreateIssueAsync(IssueTitleBox.Text.Trim(), IssueBodyBox.Text, LabelsBox.Text);
+        StatusText.Text = $"Issue 创建成功：{result?["html_url"]}";
+        await LoadIssues();
+    });
+    private int IssueNumber() => int.TryParse(IssueNumberBox.Text, out var n) && n > 0 ? n : throw new Exception("请输入有效的 Issue Number。");
+    private async void EditIssue_Click(object sender, RoutedEventArgs e) => await Run(async () => { ReadSettings(); var r = await _github.UpdateIssueAsync(IssueNumber(), IssueTitleBox.Text.Trim(), IssueBodyBox.Text); StatusText.Text = $"Issue 已更新：{r?["html_url"]}"; await LoadIssues(); });
+    private async void CommentIssue_Click(object sender, RoutedEventArgs e) => await Run(async () => { ReadSettings(); await _github.CommentIssueAsync(IssueNumber(), IssueBodyBox.Text); StatusText.Text = "评论已发送。"; });
+    private async void CloseIssue_Click(object sender, RoutedEventArgs e) => await Run(async () => { ReadSettings(); await _github.SetIssueStateAsync(IssueNumber(), true); StatusText.Text = "Issue 已关闭。"; await LoadIssues(); });
+    private async void ReopenIssue_Click(object sender, RoutedEventArgs e) => await Run(async () => { ReadSettings(); await _github.SetIssueStateAsync(IssueNumber(), false); StatusText.Text = "Issue 已重新打开。"; await LoadIssues(); });
+    private async void RefreshIssues_Click(object sender, RoutedEventArgs e) => await Run(async () => { ReadSettings(); await LoadIssues(); });
+    private async Task LoadIssues()
+    {
+        var issues = await _github.GetIssuesAsync("all");
+        IssuesList.Items.Clear();
+        foreach (var item in issues)
+            if (item?["pull_request"] == null)
+                IssuesList.Items.Add($"{item?["number"]}  [{item?["state"]}]  {item?["title"]}");
+        StatusText.Text = $"已加载 {IssuesList.Items.Count} 条 Issues。";
+    }
+    private void IssuesList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (IssuesList.SelectedItem is not string s) return;
+        var first = s.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+        if (int.TryParse(first, out var n)) IssueNumberBox.Text = n.ToString();
+    }
+    private async void RefreshReleases_Click(object sender, RoutedEventArgs e) => await Run(async () =>
+    {
+        ReadSettings();
+        var releases = await _github.GetReleasesAsync();
+        ReleasesList.Items.Clear();
+        foreach (var r in releases) ReleasesList.Items.Add($"{r?["tag_name"]}  |  {r?["name"]}  |  {(r?["draft"]?.GetValue<bool>() == true ? "Draft" : "Published")}");
+        StatusText.Text = $"已加载 {ReleasesList.Items.Count} 条 Releases。";
+    });
+}
