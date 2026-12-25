@@ -15,9 +15,9 @@
     <title>Jorenoe Tools - Developer Toolkit</title>
 
     <!-- Lucide 图标库 -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <!-- Markdown + HTML 安全过滤：支持在 GitHub Issue 正文中编写 Markdown / HTML -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
     <style>
@@ -2098,11 +2098,32 @@
                 font-size: 10px;
             }
         }
+
+        /* ===== 本次优化 ===== */
+        section { scroll-margin-top: 76px; }
+        .about-list { list-style: none; margin-top: 10px; color: var(--muted); font-size: 13px; }
+        .latest-release { display: block; width: fit-content; max-width: 100%; margin: -10px auto 24px; font-size: 13px; color: #9eafff; border-bottom: 1px dashed #526cbd; }
+        .latest-release[hidden] { display: none; }
+        .latest-release:hover { color: #fff; }
+        :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+        .menu-btn { display: none; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); cursor: pointer; }
+
+        @media(max-width:650px) {
+            .menu-btn { display: block; }
+            header .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 14px; padding: 18px 5%; background: var(--bg); border-bottom: 1px solid var(--border); }
+            header .nav-links.open { display: flex; }
+            header .nav-links.open a:not(.github-link) { display: inline-flex; }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
     </style>
-</head>
 <!-- 放在 </style> 后面，</head> 前面 -->
 <link rel="stylesheet" href="./styles/enhance.css">
 <script src="./scripts/enhance.js"></script>
+</head>
 
 <body>
 
@@ -2113,7 +2134,9 @@
             </a>
 
 
-            <nav class="nav-links">
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+
+            <nav class="nav-links" id="navLinks">
 
                 <a href="#home">
                     <i data-lucide="house"></i>
@@ -2185,6 +2208,8 @@
                     这里汇集了个人开发的实用软件、技术工具和有趣的项目。
                     持续探索，持续创造，让技术真正服务于生活。
                 </p>
+
+                <a class="latest-release" id="latestRelease" target="_blank" rel="noopener noreferrer" hidden></a>
 
                 <div class="hero-actions">
 
@@ -2449,22 +2474,15 @@
 
                         <h3>Jorenoe</h3>
 
-                        <p>
-                            一名热爱技术的独立开发者。
-                            专注于 .NET、C#、ASP.NET Core
-                            及 Windows 桌面应用开发。
-                            💻 热衷于 .NET / C# 技术生态
-
-                            ⚙️ 专注于 ASP.NET Core、后端开发与系统架构
-
-                            🖥️ 喜欢 Windows 桌面应用及系统工具开发
-
-                            🧰 喜欢开发实用工具，对就是喜欢 乱整
-
-                            🚀 崇尚简洁、实用、高效的开发理念
-
-                            🔍 对新技术保持好奇，喜欢研究，也喜欢折腾
-                        </p>
+                        <p>一名热爱技术的独立开发者。</p>
+                        <ul class="about-list">
+                            <li>💻 热衷于 .NET / C# 技术生态</li>
+                            <li>⚙️ 专注于 ASP.NET Core、后端开发与系统架构</li>
+                            <li>🖥️ 喜欢 Windows 桌面应用及系统工具开发</li>
+                            <li>🧰 喜欢开发实用工具，对就是喜欢乱整</li>
+                            <li>🚀 崇尚简洁、实用、高效的开发理念</li>
+                            <li>🔍 对新技术保持好奇，喜欢研究，也喜欢折腾</li>
+                        </ul>
 
                         <!-- <p>
                             —— Jorenoe
@@ -2472,7 +2490,7 @@
 
                         <div class="about-links">
 
-                            <a id="heroGithub" href="https://github.com/JoraNoe" target="_blank"
+                            <a href="https://github.com/JoraNoe" target="_blank"
                                 rel="noopener noreferrer" class="btn btn-outline">
 
                                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -2484,7 +2502,7 @@
                                 <i data-lucide="external-link"></i>
                             </a>
 
-                            <a id="heroGithub" href="https://jorenoe.gitbook.io/jorenoe-docs" target="_blank"
+                            <a href="https://jorenoe.gitbook.io/jorenoe-docs" target="_blank"
                                 rel="noopener noreferrer" class="btn btn-outline">
 
                                 <i data-lucide="globe"></i>
@@ -2521,7 +2539,7 @@
                             <a href="https://joranoe.github.io/JoreNoe.io" target="_blank" rel="noopener noreferrer"
                                 class="btn btn-outline nuget-btn">
 
-                                <i data-lucide="house-arrow-left"></i>
+                                <i data-lucide="house"></i>
                                 个人网站
                                 <i data-lucide="external-link"></i>
                             </a>
@@ -2789,7 +2807,6 @@
         /* GitHub 链接 */
 
         document.getElementById("githubLink").href = REPO_URL;
-        document.getElementById("heroGithub").href = REPO_URL;
 
         /* =====================================================
            Lucide 图标刷新
@@ -3258,8 +3275,18 @@
             toolPagination.appendChild(createElement("span", "tool-page-info", `${currentToolPage} / ${totalPages} 页 · 共 ${totalItems} 个工具`));
         }
 
+        // 把搜索词和分类写进网址，方便分享
+        function syncFilterUrl() {
+            const url = new URL(location.href);
+            const q = searchInput.value.trim();
+            q ? url.searchParams.set("q", q) : url.searchParams.delete("q");
+            currentCategory === "all" ? url.searchParams.delete("c") : url.searchParams.set("c", currentCategory);
+            history.replaceState(history.state, "", url);
+        }
+
         function filterTools() {
             currentToolPage = 1;
+            syncFilterUrl();
             renderCards(getFilteredTools());
         }
 
@@ -3310,6 +3337,17 @@
 
             document.getElementById("downloadCount").textContent =
                 downloads.toLocaleString();
+
+            // 首屏显示最近一次发布
+            const latest = allReleases[0];
+            const link = document.getElementById("latestRelease");
+            const url = latest && safeUrl(latest.url);
+            link.hidden = !url;
+            if (url) {
+                link.href = url;
+                const when = latest.date ? new Date(latest.date).toLocaleDateString("zh-CN") : "";
+                link.textContent = `最近发布：${latest.title} ${latest.version}${latest.prerelease ? "（预发布）" : ""} ${when}`;
+            }
         }
 
         /* =====================================================
@@ -3443,6 +3481,28 @@
 
         document.getElementById("refreshBtn")
             .addEventListener("click", () => loadReleases(true));
+
+        // 从网址恢复筛选条件
+        const params = new URLSearchParams(location.search);
+        searchInput.value = params.get("q") || "";
+        searchClear.style.display = searchInput.value ? "flex" : "none";
+        if (CATEGORY_NAMES[params.get("c")]) {
+            currentCategory = params.get("c");
+            document.querySelectorAll(".category").forEach(item =>
+                item.classList.toggle("active", item.dataset.category === currentCategory));
+        }
+
+        // 手机菜单
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+        function setMenu(open) {
+            navLinks.classList.toggle("open", open);
+            menuBtn.setAttribute("aria-expanded", open);
+            menuBtn.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+        }
+        menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+        navLinks.addEventListener("click", event => event.target.closest("a") && setMenu(false));
+        document.addEventListener("keydown", event => event.key === "Escape" && setMenu(false));
 
         /* =====================================================
            启动
