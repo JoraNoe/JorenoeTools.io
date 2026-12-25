@@ -2103,6 +2103,7 @@
 <!-- 放在 </style> 后面，</head> 前面 -->
 <link rel="stylesheet" href="./styles/enhance.css">
 <script src="./scripts/enhance.js"></script>
+
 <body>
 
     <header>
@@ -3239,7 +3240,7 @@
                 button.addEventListener("click", () => {
                     currentToolPage = page;
                     renderCards(getFilteredTools());
-                    document.getElementById("tools").scrollIntoView({behavior: "smooth", block: "start"});
+                    document.getElementById("tools").scrollIntoView({ behavior: "smooth", block: "start" });
                 });
                 toolPagination.appendChild(button);
             };
@@ -3557,7 +3558,7 @@
 
             if (window.DOMPurify) {
                 return window.DOMPurify.sanitize(rendered, {
-                    USE_PROFILES: {html: true},
+                    USE_PROFILES: { html: true },
                     ADD_ATTR: ["target", "rel"],
                     FORBID_TAGS: ["script", "style", "iframe", "object", "embed", "form"],
                     FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover"]
@@ -3722,7 +3723,7 @@
                 button.addEventListener("click", () => {
                     currentIssuePage = page;
                     renderIssues();
-                    document.getElementById("activity").scrollIntoView({behavior: "smooth", block: "start"});
+                    document.getElementById("activity").scrollIntoView({ behavior: "smooth", block: "start" });
                 });
                 activityPagination.appendChild(button);
             };
@@ -3870,7 +3871,7 @@
                 circumference * (1 - progress);
         }
 
-        window.addEventListener("scroll", handleScroll, {passive: true});
+        window.addEventListener("scroll", handleScroll, { passive: true });
 
         backTop.addEventListener("click", () => {
             window.scrollTo({
@@ -3926,12 +3927,17 @@
         }, 10000);
     </script>
 
+    <script>
+        const STORIES = {
+            'JorenoeTools': '当时每天都要手动做这件事，实在烦了。',
+        };
+    </script>
 
- <!-- 分享，下载SHA ，小彩蛋  -->
-<script src="./scripts/features.js"></script>
+    <!-- 分享，下载SHA ，小彩蛋  -->
+    <script src="./scripts/features.js"></script>
 
- <!-- 回访提示 · 盲盒 · 星图 · 状态牌 · 诞生故事 · 许愿墙 · 飘雪 -->
-<script src="./scripts/ideas.js"></script>
+    <!-- 回访提示 · 盲盒 · 星图 · 状态牌 · 诞生故事 · 许愿墙 · 飘雪 -->
+    <script src="./scripts/ideas.js"></script>
 
 </body>
 
