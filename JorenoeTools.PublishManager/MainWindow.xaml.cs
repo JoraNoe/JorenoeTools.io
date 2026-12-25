@@ -5,7 +5,8 @@ using System.Windows;
 using System.Windows.Controls;
 using JorenoeTools.PublishManager.Models;
 using JorenoeTools.PublishManager.Services;
-
+using System.IO;
+using System.Runtime.InteropServices;
 namespace JorenoeTools.PublishManager;
 
 public partial class MainWindow : Window
@@ -26,7 +27,33 @@ public partial class MainWindow : Window
         TargetBox.Text = string.IsNullOrWhiteSpace(_settings.DefaultBranch) ? "main" : _settings.DefaultBranch;
         if (!string.IsNullOrWhiteSpace(_settings.ProtectedToken)) Configure();
     }
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(
+    IntPtr hwnd,
+    int dwAttribute,
+    ref int pvAttribute,
+    int cbAttribute);
 
+    private void MainWindow_Loaded(object sender, RoutedEventArgs e)
+    {
+        var hwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+
+        // 启用深色标题栏
+        int darkMode = 1;
+        DwmSetWindowAttribute(hwnd, 20, ref darkMode, sizeof(int));
+
+        // 标题栏背景颜色：#090E1A
+        int captionColor = 0x001A0E09;
+        DwmSetWindowAttribute(hwnd, 35, ref captionColor, sizeof(int));
+
+        // 标题文字颜色：白色
+        int textColor = 0x00FFFFFF;
+        DwmSetWindowAttribute(hwnd, 36, ref textColor, sizeof(int));
+
+        // 标题栏边框颜色
+        int borderColor = 0x001A0E09;
+        DwmSetWindowAttribute(hwnd, 34, ref borderColor, sizeof(int));
+    }
     private void Configure()
     {
         if (string.IsNullOrWhiteSpace(_settings.Owner) || string.IsNullOrWhiteSpace(_settings.Repository) ||
@@ -50,6 +77,19 @@ public partial class MainWindow : Window
     }
     private void SaveSettings_Click(object sender, RoutedEventArgs e) => Run(() => { ReadSettings(); StatusText.Text = "设置已保存（Token 使用当前 Windows 用户 DPAPI 加密）。"; return Task.CompletedTask; });
     private void TestConnection_Click(object sender, RoutedEventArgs e) => Run(async () => { ReadSettings(); StatusText.Text = await _github.TestAsync(); });
+    private static string FormatBytes(long bytes)
+    {
+        string[] units = ["B", "KB", "MB", "GB", "TB"];
+        double size = bytes;
+        var unit = 0;
+        while (size >= 1024 && unit < units.Length - 1)
+        {
+            size /= 1024;
+            unit++;
+        }
+        return $"{size:0.##} {units[unit]}";
+    }
+
     private string BuildMeta() => $@"<!-- JORENOE_META
 product: {ProductBox.Text}
 title: {ReleaseTitleBox.Text}
@@ -67,7 +107,18 @@ website: {WebsiteBox.Text}
     private void ChooseAssets_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new OpenFileDialog { Multiselect = true, Filter = "Release assets|*.zip;*.exe;*.msi;*.7z;*.dll;*.pdf|All files|*.*" };
-        if (dialog.ShowDialog() == true) { _assets.Clear(); _assets.AddRange(dialog.FileNames); AssetCountText.Text = $"{_assets.Count} 个文件"; }
+        if (dialog.ShowDialog() == true)
+        {
+            _assets.Clear();
+            _assets.AddRange(dialog.FileNames);
+
+            var totalBytes = _assets.Sum(path => new FileInfo(path).Length);
+            AssetCountText.Text = $"{_assets.Count} 个文件";
+            AssetSizeText.Text = $"共 {FormatBytes(totalBytes)}";
+            UploadProgressBar.Value = 0;
+            UploadProgressBar.Visibility = Visibility.Collapsed;
+            UploadProgressText.Text = "附件已就绪，发布时将逐个上传。";
+        }
     }
     private async void PublishRelease_Click(object sender, RoutedEventArgs e) => await Run(async () =>
     {
@@ -79,9 +130,34 @@ website: {WebsiteBox.Text}
             string.IsNullOrWhiteSpace(TargetBox.Text) ? _settings.DefaultBranch : TargetBox.Text.Trim());
         if (release?["upload_url"] is not JsonNode uploadNode) throw new Exception("Release 已创建，但没有返回附件上传地址。");
         var uploadUrl = uploadNode.GetValue<string>();
-        foreach (var file in _assets) await _github.UploadAssetAsync(uploadUrl, file);
+        var totalBytes = _assets.Sum(path => new FileInfo(path).Length);
+        long completedBytes = 0;
+        UploadProgressBar.Visibility = _assets.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+        UploadProgressBar.Value = 0;
+
+        for (var i = 0; i < _assets.Count; i++)
+        {
+            var file = _assets[i];
+            var fileLength = new FileInfo(file).Length;
+            UploadProgressText.Text = $"正在上传 {i + 1}/{_assets.Count}：{Path.GetFileName(file)}";
+            StatusText.Text = $"正在上传附件 {i + 1}/{_assets.Count}…";
+
+            var progress = new Progress<long>(sent =>
+            {
+                var current = Math.Min(sent, fileLength);
+                var percent = totalBytes == 0 ? 100 : (completedBytes + current) * 100d / totalBytes;
+                UploadProgressBar.Value = percent;
+                UploadProgressText.Text = $"上传中：{Path.GetFileName(file)}  ·  {FormatBytes(current)} / {FormatBytes(fileLength)}  ·  {percent:F1}%";
+            });
+
+            await _github.UploadAssetAsync(uploadUrl, file, progress);
+            completedBytes += fileLength;
+            UploadProgressBar.Value = totalBytes == 0 ? 100 : completedBytes * 100d / totalBytes;
+        }
+
+        UploadProgressText.Text = $"上传完成：{_assets.Count} 个附件，共 {FormatBytes(totalBytes)}";
         StatusText.Text = $"Release 发布完成：{release["html_url"]}";
-        MessageBox.Show($"Release 创建成功，上传附件 {_assets.Count} 个。\n{release["html_url"]}", "完成");
+        MessageBox.Show($"Release 创建成功，上传附件 {_assets.Count} 个。\\n{release["html_url"]}", "完成");
     });
     private async void CreateIssue_Click(object sender, RoutedEventArgs e) => await Run(async () =>
     {
