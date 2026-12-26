@@ -34,7 +34,7 @@
         "immutable": false,
         "prerelease": false,
         "created_at": "2026-12-26T14:56:12Z",
-        "updated_at": "2026-12-26T15:04:35Z",
+        "updated_at": "2026-12-26T16:43:45Z",
         "published_at": "2026-12-26T14:57:22Z",
         "assets": [
             {
@@ -76,7 +76,7 @@
         ],
         "tarball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/tarball/JorenoeToolsPublishMG-v1.0.2",
         "zipball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/zipball/JorenoeToolsPublishMG-v1.0.2",
-        "body": "<!-- JORENOE_META\r\nproduct: 管理Github仓库\r\ntitle: 管理Github仓库\r\nversion: JorenoeToolsPublishMG-v1.0.2\r\ncategory: utility\r\nicon: 💻\r\ndescription: 设置自己的Github>Token 测试链接  即可管理 Release （支持附件上传） 和 Issues （CRUD）\r\ntechnology: .NET 10 / WPF\r\nplatform: Windows x64\r\nwebsite: https://joranoe.github.io/JorenoeTools.io/#tools\r\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261226-225611-c581f9.png\r\n-->\r\n\r\n## 更新内容\r\n一些bug 的修复 \r\n增加 Release 和 Issues 的 图片上传功能 "
+        "body": "<!-- JORENOE_META\r\nproduct: 管理Github仓库\r\ntitle: 管理Github仓库\r\nversion: JorenoeToolsPublishMG-v1.0.2\r\ncategory: personal\r\nicon: 💻\r\ndescription: 设置自己的Github>Token 测试链接  即可管理 Release （支持附件上传） 和 Issues （CRUD）\r\ntechnology: .NET 10 / WPF\r\nplatform: Windows x64\r\nwebsite: https://joranoe.github.io/JorenoeTools.io/#tools\r\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261226-225611-c581f9.png\r\n-->\r\n\r\n## 更新内容\r\n一些bug 的修复 \r\n增加 Release 和 Issues 的 图片上传功能 "
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/releases/498185302",
@@ -113,7 +113,7 @@
         "immutable": false,
         "prerelease": false,
         "created_at": "2026-12-26T14:56:12Z",
-        "updated_at": "2026-12-26T15:06:38Z",
+        "updated_at": "2026-12-26T16:44:06Z",
         "published_at": "2026-12-26T08:11:18Z",
         "assets": [
             {
@@ -155,7 +155,7 @@
         ],
         "tarball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/tarball/JorenoeToolsPublishMG-v1.0.0",
         "zipball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/zipball/JorenoeToolsPublishMG-v1.0.0",
-        "body": "<!-- JORENOE_META\r\nproduct: 管理Github仓库\r\ntitle: 管理Github仓库工具\r\nversion: JorenoeToolsPublishMG-v1.0.0\r\ncategory: utility\r\nicon: 💻\r\ndescription: 设置自己的Github>Token 测试链接  即可管理 Release （支持附件上传） 和 Issues （CRUD）\r\ntechnology: .NET 10 / WPF\r\nplatform: Windows x64\r\nwebsite: https://joranoe.github.io/JorenoeTools.io/#tools\r\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261226-225611-c581f9.png\r\n-->\r\n\r\n\r\n## 更新内容\r\n"
+        "body": "<!-- JORENOE_META\r\nproduct: 管理Github仓库\r\ntitle: 管理Github仓库工具\r\nversion: JorenoeToolsPublishMG-v1.0.0\r\ncategory: personal\r\nicon: 💻\r\ndescription: 设置自己的Github>Token 测试链接  即可管理 Release （支持附件上传） 和 Issues （CRUD）\r\ntechnology: .NET 10 / WPF\r\nplatform: Windows x64\r\nwebsite: https://joranoe.github.io/JorenoeTools.io/#tools\r\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261226-225611-c581f9.png\r\n-->\r\n\r\n\r\n## 更新内容\r\n"
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/releases/498161057",
@@ -271,7 +271,7 @@
         "immutable": false,
         "prerelease": false,
         "created_at": "2026-12-26T14:56:12Z",
-        "updated_at": "2026-12-26T15:05:49Z",
+        "updated_at": "2026-12-26T16:43:55Z",
         "published_at": "2026-12-26T06:52:12Z",
         "assets": [
             {
@@ -313,7 +313,7 @@
         ],
         "tarball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/tarball/JorenoeToolsPublishMG-v1.0.1",
         "zipball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/zipball/JorenoeToolsPublishMG-v1.0.1",
-        "body": "<!-- JORENOE_META\r\nproduct: 管理Github仓库\r\ntitle: 管理Github仓库工具\r\nversion: JorenoeToolsPublishMG-v1.0.1\r\ncategory: utility\r\nicon: 💻\r\ndescription: 设置自己的Github>Token 测试链接  即可管理 Release （支持附件上传） 和 Issues （CRUD）\r\ntechnology: .NET 10 / WPF\r\nplatform: Windows x64\r\nwebsite: https://joranoe.github.io/JorenoeTools.io/#tools\r\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261226-225611-c581f9.png\r\n-->\r\n\r\n## 更新内容\r\n一些bug 的修复 \r\n附件问题超时修复"
+        "body": "<!-- JORENOE_META\r\nproduct: 管理Github仓库\r\ntitle: 管理Github仓库工具\r\nversion: JorenoeToolsPublishMG-v1.0.1\r\ncategory: personal\r\nicon: 💻\r\ndescription: 设置自己的Github>Token 测试链接  即可管理 Release （支持附件上传） 和 Issues （CRUD）\r\ntechnology: .NET 10 / WPF\r\nplatform: Windows x64\r\nwebsite: https://joranoe.github.io/JorenoeTools.io/#tools\r\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261226-225611-c581f9.png\r\n-->\r\n\r\n## 更新内容\r\n一些bug 的修复 \r\n附件问题超时修复"
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/releases/494681275",
@@ -587,7 +587,7 @@
         "immutable": false,
         "prerelease": false,
         "created_at": "2026-12-19T11:59:41Z",
-        "updated_at": "2026-12-20T04:20:55Z",
+        "updated_at": "2026-12-26T16:44:28Z",
         "published_at": "2026-12-20T04:20:55Z",
         "assets": [
             {
@@ -629,7 +629,7 @@
         ],
         "tarball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/tarball/局域网通信",
         "zipball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/zipball/局域网通信",
-        "body": "<!-- JORENOE_META\r\nproduct: 局域网通信\r\ntitle: 局域网通信\r\nversion: v1.0.0\r\ncategory: developer\r\nicon: 🤣\r\ndescription: 局域网通信。\r\ntechnology: WIN 局域网通信\r\nplatform: Windows x64\r\nwebsite: #\r\n-->\r\n\r\n## 看MD 文件 \r\n\r\n- 局域网通信"
+        "body": "<!-- JORENOE_META\r\nproduct: 局域网通信\r\ntitle: 局域网通信\r\nversion: v1.0.0\r\ncategory: personal\r\nicon: 🤣\r\ndescription: 局域网通信。\r\ntechnology: WIN 局域网通信\r\nplatform: Windows x64\r\nwebsite: #\r\n-->\r\n\r\n## 看MD 文件 \r\n\r\n- 局域网通信"
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/releases/474918876",
