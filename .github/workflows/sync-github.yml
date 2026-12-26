@@ -1,28 +1,11 @@
-
 name: Sync GitHub Issues and Releases
 
 on:
-  # Issue 增删改
   issues:
-    types:
-      - opened
-      - edited
-      - closed
-      - reopened
-      - deleted
-
-  # Release 增删改
+    types: [opened, edited, closed, reopened, deleted]
   release:
-    types:
-      - published
-      - edited
-      - deleted
-      - unpublished
-
-  # 支持在 GitHub Actions 页面手动点击执行
+    types: [published, edited, deleted, unpublished]
   workflow_dispatch:
-
-  # 修改工作流或同步脚本后自动执行
   push:
     branches:
       - main
@@ -43,26 +26,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. 拉取仓库
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          ref: main          # 固定检出 main 分支
+          fetch-depth: 0
 
-      # 2. 安装 Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      # 3. 执行同步
       - name: Sync GitHub Data
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/sync-github.js
 
-      # 4. 提交 JSON 数据
       - name: Commit Updated Data
         run: |
           git config user.name "github-actions[bot]"
@@ -72,7 +53,8 @@ jobs:
 
           if ! git diff --cached --quiet; then
             git commit -m "chore: sync GitHub issues and releases"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           else
             echo "No data changes."
           fi
