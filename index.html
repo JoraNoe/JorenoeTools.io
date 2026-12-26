@@ -2137,9 +2137,10 @@
             html { scroll-behavior: auto; }
             *, *::before, *::after { transition: none !important; animation: none !important; }
         }
-      .tool-cover{position:relative;display:flex;flex-shrink:0;align-items:center;justify-content:center;aspect-ratio:16/9;margin-bottom:16px;border-radius:12px;overflow:hidden;font-size:42px;background:linear-gradient(135deg,#384e9655,#b18af833)}
+      .tool-cover{position:relative;display:block;flex-shrink:0;aspect-ratio:16/9;margin:auto 0 14px;border-radius:12px;overflow:hidden}
         .tool-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
-        .tool-cover[href]:hover img{transform:scale(1.04)}
+        .tool-cover:hover img{transform:scale(1.04)}
+        .tool-card .tool-cover + .tool-bottom{margin-top:0}
     </style>
 <!-- 放在 </style> 后面，</head> 前面 -->
 <link rel="stylesheet" href="./styles/enhance.css">
@@ -3054,22 +3055,6 @@
 
             /* 顶部 */
 
-            /* 软件图片：没有图片或加载失败时显示默认封面 */
-            const cover = createElement("a", "tool-cover");
-            cover.appendChild(createElement("span", "", item.icon));
-            if (/^(https:\/\/|\.\/)/.test(item.image)) {
-                const img = document.createElement("img");
-                img.src = item.image;
-                img.alt = `${item.title} 截图`;
-                img.loading = "lazy";
-                img.onerror = () => { img.remove(); cover.removeAttribute("href"); };
-                cover.appendChild(img);
-                cover.href = item.image;
-                cover.target = "_blank";
-                cover.rel = "noopener noreferrer";
-            }
-            card.appendChild(cover);
-
             const top = createElement("div", "tool-top");
 
             top.appendChild(
@@ -3197,6 +3182,21 @@
             }
 
             /* 底部 */
+
+            /* 软件图片：有图才显示，位于日期上方 */
+            if (/^(https:\/\/|\.\/)/.test(item.image)) {
+                const cover = createElement("a", "tool-cover");
+                cover.href = item.image;
+                cover.target = "_blank";
+                cover.rel = "noopener noreferrer";
+                const img = document.createElement("img");
+                img.src = item.image;
+                img.alt = `${item.title} 截图`;
+                img.loading = "lazy";
+                img.onerror = () => cover.remove();
+                cover.appendChild(img);
+                card.appendChild(cover);
+            }
 
             const bottom = createElement("div", "tool-bottom");
 
