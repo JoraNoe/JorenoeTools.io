@@ -377,7 +377,7 @@ function createReleaseCard(item) {
         summary.appendChild(createIcon("file-text"));
 
         summary.appendChild(
-            document.createTextNode("查看更新日志")
+            document.createTextNode("详细描述 不过一般我懒得写👇")
         );
 
         details.appendChild(summary);
