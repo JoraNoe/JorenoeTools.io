@@ -1,4 +1,4 @@
-
+/* 页脚摸鱼角：跑来跑去的小猫、程序员语录、投喂按钮、新年倒计时 */
 (() => {
   const footer = document.querySelector('footer');
   if (!footer) return;
@@ -6,19 +6,14 @@
   const style = document.createElement('style');
   style.textContent = `
     .fun{max-width:720px;margin:0 auto 24px;padding:0 16px;text-align:center}
-    .fun-track{position:relative;height:58px;overflow:hidden;border-bottom:2px dashed #738cff66}
-    .fun-cat{position:absolute;bottom:0;left:0;font-size:28px;animation:fun-run 16s linear infinite}
-    .fun-cat span{display:inline-block;animation:fun-turn 16s steps(1) infinite}
-    .fun-dog{position:absolute;bottom:0;left:0;font-size:28px;text-align:center;animation:fun-run 16s linear -15s infinite}
-    .fun-dog span{display:block;animation:fun-turn 16s steps(1) -15s infinite}
-    .fun-dog b{display:block;font-size:12px;line-height:1.4;white-space:nowrap}
-    @keyframes fun-run{50%{left:calc(100% - 36px)}}
-    @keyframes fun-turn{0%{transform:scaleX(-1)}50%{transform:scaleX(1)}}
+    .fun-track{position:relative;height:72px;overflow:hidden;border-bottom:2px dashed #738cff66}
+    .fun-cat,.fun-dog{position:absolute;bottom:2px;left:0;width:40px;font-size:28px;line-height:1.2;text-align:center}
+    .fun-cat span,.fun-dog span{display:block}
+    .fun-dog b{display:block;margin-bottom:4px;font-size:12px;line-height:16px;white-space:nowrap}
     .fun p{margin:12px 0;min-height:1.6em}
     .fun button{margin:4px;padding:8px 16px;border:1px solid #738cff;border-radius:20px;background:transparent;color:inherit;cursor:pointer}
     .fun button:active{transform:scale(.94)}
     .fun small{display:block;margin-top:8px;opacity:.7}
-    @media(prefers-reduced-motion:reduce){.fun-cat,.fun-cat span,.fun-dog,.fun-dog span{animation:none}.fun-dog{left:44px}}
   `;
   document.head.appendChild(style);
 
@@ -66,4 +61,19 @@
       `距离 ${next.getFullYear()} 年还有 ${Math.ceil((next - now) / 86400000)} 天，今年的坑填完了吗？`;
   };
   days();
+
+  // 小猫在前，狗蛋在后面追，两者保持距离
+  const track = box.querySelector('.fun-track');
+  const pets = [['.fun-cat', 0], ['.fun-dog', 90]].map(([sel, gap]) => ({ el: box.querySelector(sel), gap }));
+  const run = now => {
+    const max = Math.max(1, track.clientWidth - 40);
+    for (const { el, gap } of pets) {
+      const p = ((now * 0.09 - gap) % (max * 2) + max * 2) % (max * 2);
+      const back = p > max;
+      el.style.transform = `translateX(${back ? max * 2 - p : p}px)`;
+      el.querySelector('span').style.transform = back ? 'none' : 'scaleX(-1)';
+    }
+    requestAnimationFrame(run);
+  };
+  requestAnimationFrame(run);
 })();

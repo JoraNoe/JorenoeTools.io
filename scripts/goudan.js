@@ -2,13 +2,13 @@
 (() => {
   const style = document.createElement('style');
   style.textContent = `
-    #goudan{position:fixed;left:0;bottom:8px;width:76px;z-index:900;border:0;padding:0;background:none;cursor:pointer}
+    #goudan{position:fixed;left:0;top:0;width:76px;z-index:900;border:0;padding:0;background:none;cursor:pointer}
     #goudan svg{display:block;width:100%;overflow:visible}
     #goudan.run .body{animation:gd-hop .42s ease-in-out infinite}
     #goudan .tail{transform-origin:24px 40px;animation:gd-wag .3s ease-in-out infinite alternate}
     @keyframes gd-hop{50%{transform:translateY(-14px)}}
     @keyframes gd-wag{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
-    #goudan-say{position:fixed;bottom:88px;z-index:901;padding:6px 12px;border-radius:14px;background:#ffe27a;color:#3a2a10;font-size:13px;white-space:nowrap;pointer-events:none}
+    #goudan-say{position:fixed;z-index:901;padding:6px 12px;border-radius:14px;background:#ffe27a;color:#3a2a10;font-size:13px;white-space:nowrap;pointer-events:none}
     @media(prefers-reduced-motion:reduce){#goudan .body,#goudan .tail{animation:none!important}}
   `;
   document.head.appendChild(style);
@@ -32,10 +32,11 @@
 
   const lines = ['汪！我叫狗蛋 🐶', '狗蛋在此，谁敢不点赞！', '给狗蛋一根骨头吧 🦴', '别点啦，狗蛋害羞了', '作者呢？又在偷懒吧', '汪汪！欢迎来玩'];
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let x = 20, target = 200, speed = 120, rest = 0, last = performance.now(), say, timer, n = 0;
+  let x = 20, y = innerHeight - 80, tx = 200, ty = 200, speed = 120, rest = 0, last = performance.now(), say, timer, n = 0;
 
   const pick = () => {
-    target = Math.random() * Math.max(0, innerWidth - 90);
+    tx = Math.random() * Math.max(0, innerWidth - 90);
+    ty = 20 + Math.random() * Math.max(0, innerHeight - 100);
     speed = 80 + Math.random() * 220; // 忽快忽慢
   };
 
@@ -46,17 +47,19 @@
       rest -= dt;
       dog.classList.remove('run');
     } else {
-      const d = target - x;
-      if (Math.abs(d) < 4) {
+      const dx = tx - x, dy = ty - y, dist = Math.hypot(dx, dy);
+      if (dist < 4) {
         rest = Math.random() < .5 ? Math.random() * 1.5 : 0;
         pick();
       } else {
-        x += Math.sign(d) * Math.min(Math.abs(d), speed * dt);
+        const step = Math.min(dist, speed * dt);
+        x += dx / dist * step;
+        y += dy / dist * step;
         dog.classList.add('run');
-        dog.firstElementChild.style.transform = d < 0 ? 'scaleX(-1)' : '';
+        dog.firstElementChild.style.transform = dx < 0 ? 'scaleX(-1)' : '';
       }
     }
-    dog.style.transform = `translateX(${x}px)`;
+    dog.style.transform = `translate(${x}px, ${y}px)`;
     requestAnimationFrame(tick);
   };
 
@@ -70,11 +73,12 @@
     say.textContent = lines[n++ % lines.length];
     say.hidden = false;
     say.style.left = Math.max(8, Math.min(x - 20, innerWidth - say.offsetWidth - 8)) + 'px';
+    say.style.top = Math.max(8, y - 36) + 'px';
     rest = 2.2; // 停下来让你看清
     clearTimeout(timer);
     timer = setTimeout(() => say.hidden = true, 2200);
   });
 
-  if (calm) dog.style.transform = `translateX(${x}px)`;
+  if (calm) dog.style.transform = `translate(${x}px, ${y}px)`;
   else { pick(); requestAnimationFrame(tick); }
 })();
