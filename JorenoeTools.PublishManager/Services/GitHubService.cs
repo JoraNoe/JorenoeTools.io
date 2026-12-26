@@ -31,7 +31,23 @@ public sealed class GitHubService
         if (body != null) req.Content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
         using var res = await _http.SendAsync(req);
         var content = await res.Content.ReadAsStringAsync();
-        if (!res.IsSuccessStatusCode) throw new Exception($"GitHub API {(int)res.StatusCode}: {content}");
+        if (!res.IsSuccessStatusCode)
+        {
+            string detail = content;
+            try
+            {
+                var error = JsonNode.Parse(content);
+                var message = error?["message"]?.GetValue<string>();
+                var errors = error?["errors"] is JsonArray items
+                    ? string.Join("；", items.Select(x =>
+                        $"{x?["resource"]?.ToString()} / {x?["field"]?.ToString()}: {x?["code"]?.ToString()}"))
+                    : string.Empty;
+                detail = string.IsNullOrWhiteSpace(errors) ? message ?? content : $"{message}（{errors}）";
+            }
+            catch { }
+
+            throw new GitHubApiException((int)res.StatusCode, detail);
+        }
         return string.IsNullOrWhiteSpace(content) ? null : JsonNode.Parse(content);
     }
     public async Task<string> TestAsync()
@@ -44,10 +60,43 @@ public sealed class GitHubService
     public async Task<JsonArray> GetIssuesAsync(string state = "open") =>
         (await Send(HttpMethod.Get, Base + $"/issues?state={state}&per_page=100")) as JsonArray ?? new();
 
-    public async Task<JsonNode?> CreateReleaseAsync(string tag, string title, string body, bool draft, bool prerelease, string target)
+    public async Task<JsonNode?> GetReleaseByTagAsync(string tag)
+    {
+        try
+        {
+            return await Send(HttpMethod.Get, Base + "/releases/tags/" + Uri.EscapeDataString(tag));
+        }
+        catch (GitHubApiException ex) when (ex.StatusCode == 404)
+        {
+            return null;
+        }
+    }
+
+    public async Task<JsonNode?> CreateReleaseAsync(string tag, string title, string body, bool draft, bool prerelease, string target, bool makeLatest)
         => await Send(HttpMethod.Post, Base + "/releases", new {
-            tag_name = tag, name = title, body, draft, prerelease, target_commitish = target
+            tag_name = tag, name = title, body, draft, prerelease, target_commitish = target,
+            make_latest = makeLatest ? "true" : "false"
         });
+
+    public async Task<JsonNode?> UpdateReleaseAsync(long releaseId, string tag, string title, string body, bool draft, bool prerelease, bool makeLatest)
+        => await Send(HttpMethod.Patch, Base + "/releases/" + releaseId, new {
+            tag_name = tag, name = title, body, draft, prerelease,
+            make_latest = makeLatest ? "true" : "false"
+        });
+
+    public async Task DeleteAssetByNameAsync(JsonNode? release, string fileName)
+    {
+        if (release?["assets"] is not JsonArray assets) return;
+        foreach (var asset in assets.Where(a => string.Equals(
+                     a?["name"]?.GetValue<string>(), fileName, StringComparison.OrdinalIgnoreCase)).ToList())
+        {
+            if (long.TryParse(asset?["id"]?.ToString(), out var id))
+            {
+                try { await Send(HttpMethod.Delete, Base + "/releases/assets/" + id); }
+                catch (GitHubApiException ex) when (ex.StatusCode == 404) { }
+            }
+        }
+    }
 
     public async Task UploadAssetAsync(
         string uploadUrl,
@@ -133,6 +182,13 @@ public sealed class GitHubService
         await Send(HttpMethod.Patch, Base + $"/issues/{number}", new { state = closed ? "closed" : "open" });
 }
 
+
+public sealed class GitHubApiException : Exception
+{
+    public int StatusCode { get; }
+    public GitHubApiException(int statusCode, string message)
+        : base($"GitHub API {statusCode}: {message}") => StatusCode = statusCode;
+}
 
 /// <summary>
 /// 以固定缓冲区流式上传附件，并报告实际发送进度；不会将整个附件载入内存。

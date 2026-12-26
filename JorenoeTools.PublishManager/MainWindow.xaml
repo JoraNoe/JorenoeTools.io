@@ -1,348 +1,226 @@
 <Window x:Class="JorenoeTools.PublishManager.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="JorenoeTools Publish Manager"
-        Height="920" Width="1460" MinHeight="780" MinWidth="1120"
-        WindowStartupLocation="CenterScreen"
-        Background="#090E1A"
+        Title="Jorenoe Tools · Publish Manager" Height="940" Width="1480"
+        MinHeight="780" MinWidth="1120" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PageBrush}" Foreground="{StaticResource TextBrush}"
         FontFamily="Segoe UI" Loaded="MainWindow_Loaded">
 
     <Window.Resources>
-        <SolidColorBrush x:Key="PageBrush" Color="#090E1A"/>
-        <SolidColorBrush x:Key="PanelBrush" Color="#111A2B"/>
-        <SolidColorBrush x:Key="PanelAltBrush" Color="#172238"/>
-        <SolidColorBrush x:Key="BorderBrush" Color="#293750"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#8878FF"/>
-        <SolidColorBrush x:Key="TextBrush" Color="#EDF1FF"/>
-        <SolidColorBrush x:Key="MutedBrush" Color="#91A0BA"/>
+        <!-- Palette: charcoal + violet -->
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#171622"/>
+        <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#242033"/>
+        <SolidColorBrush x:Key="InputBrush" Color="#111019"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#9B7BFF"/>
+        <SolidColorBrush x:Key="AccentHoverBrush" Color="#B29BFF"/>
+        <SolidColorBrush x:Key="ControlBorderBrush" Color="#393447"/>
 
-        <!-- TextBlock -->
-        <Style TargetType="{x:Type TextBlock}">
-            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-            <Setter Property="Margin" Value="2,5,2,5"/>
-            <Setter Property="TextWrapping" Value="Wrap"/>
-        </Style>
-
-        <!-- TextBox -->
         <Style TargetType="{x:Type TextBox}">
-            <Setter Property="Foreground" Value="#F4F6FF"/>
-            <Setter Property="Background" Value="#0B1322"/>
-            <Setter Property="BorderBrush" Value="#34435F"/>
+            <Setter Property="Background" Value="{StaticResource InputBrush}"/>
+            <Setter Property="Foreground" Value="#F4F1FF"/>
+            <Setter Property="CaretBrush" Value="#B49CFF"/>
+            <Setter Property="BorderBrush" Value="{StaticResource ControlBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="11,9"/>
-            <Setter Property="Margin" Value="3,5,3,10"/>
+            <Setter Property="Padding" Value="11,8"/>
+            <Setter Property="Margin" Value="0,5,0,13"/>
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="CaretBrush" Value="White"/>
-            <Setter Property="SelectionBrush" Value="#6558D3"/>
+            <Setter Property="SelectionBrush" Value="#6546A5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
 
-        <!-- PasswordBox -->
         <Style TargetType="{x:Type PasswordBox}">
-            <Setter Property="Foreground" Value="#F4F6FF"/>
-            <Setter Property="Background" Value="#0B1322"/>
-            <Setter Property="BorderBrush" Value="#34435F"/>
+            <Setter Property="Background" Value="{StaticResource InputBrush}"/>
+            <Setter Property="Foreground" Value="#F4F1FF"/>
+            <Setter Property="CaretBrush" Value="#B49CFF"/>
+            <Setter Property="BorderBrush" Value="{StaticResource ControlBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="11,9"/>
-            <Setter Property="Margin" Value="3,5,3,10"/>
+            <Setter Property="Padding" Value="11,8"/>
+            <Setter Property="Margin" Value="0,5,0,13"/>
             <Setter Property="FontSize" Value="13"/>
         </Style>
-
-        <!-- ComboBoxItem -->
-        <Style x:Key="DarkComboBoxItemStyle"
-               TargetType="{x:Type ComboBoxItem}">
-            <Setter Property="Foreground" Value="#E8ECF7"/>
-            <Setter Property="Background" Value="#111A2B"/>
-            <Setter Property="Padding" Value="12,9"/>
-            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ComboBoxItem}">
-                        <Border x:Name="ItemBorder"
-                                Background="{TemplateBinding Background}"
-                                Padding="{TemplateBinding Padding}"
-                                CornerRadius="5">
-                            <ContentPresenter
-                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsHighlighted" Value="True">
-                                <Setter TargetName="ItemBorder"
-                                        Property="Background"
-                                        Value="#293653"/>
-                                <Setter Property="Foreground" Value="White"/>
-                            </Trigger>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="ItemBorder"
-                                        Property="Background"
-                                        Value="#39316F"/>
-                                <Setter Property="Foreground" Value="White"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Opacity" Value="0.45"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- ComboBox -->
-        <Style TargetType="{x:Type ComboBox}">
-            <Setter Property="Foreground" Value="#F4F6FF"/>
-            <Setter Property="Background" Value="#0B1322"/>
-            <Setter Property="BorderBrush" Value="#34435F"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="8,6"/>
-            <Setter Property="Margin" Value="3,5,3,10"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="MinHeight" Value="36"/>
-            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="ItemContainerStyle"
-                    Value="{StaticResource DarkComboBoxItemStyle}"/>
-            <Setter Property="ScrollViewer.VerticalScrollBarVisibility"
-                    Value="Auto"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ComboBox}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="34"/>
-                            </Grid.ColumnDefinitions>
-
-                            <!-- Main background -->
-                            <Border x:Name="ComboBorder"
-                                    Grid.ColumnSpan="2"
-                                    Background="{TemplateBinding Background}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="7"/>
-
-                            <!-- Selected item display -->
-                            <ContentPresenter
-                                x:Name="PART_SelectionBoxItem"
-                                Grid.Column="0"
-                                Margin="{TemplateBinding Padding}"
-                                Content="{TemplateBinding SelectionBoxItem}"
-                                ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
-                                ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
-                                VerticalAlignment="Center"
-                                HorizontalAlignment="Left"
-                                IsHitTestVisible="False"/>
-
-                            <!-- Editable input -->
-                            <TextBox x:Name="PART_EditableTextBox"
-                                     Grid.Column="0"
-                                     Margin="4,2,0,2"
-                                     Padding="5,3"
-                                     Background="Transparent"
-                                     Foreground="{TemplateBinding Foreground}"
-                                     BorderThickness="0"
-                                     CaretBrush="White"
-                                     SelectionBrush="#6558D3"
-                                     VerticalContentAlignment="Center"
-                                     HorizontalAlignment="Stretch"
-                                     Visibility="Hidden"/>
-
-                            <!-- Dropdown arrow -->
-                            <ToggleButton x:Name="DropDownToggle"
-                                          Grid.Column="1"
-                                          Focusable="False"
-                                          ClickMode="Press"
-                                          IsChecked="{Binding IsDropDownOpen,
-                                              Mode=TwoWay,
-                                              RelativeSource={RelativeSource TemplatedParent}}">
-                                <ToggleButton.Template>
-                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
-                                        <Border x:Name="ArrowBorder"
-                                                Background="Transparent"
-                                                CornerRadius="0,7,7,0">
-                                            <Path x:Name="ArrowPath"
-                                                  Data="M 0 0 L 5 5 L 10 0"
-                                                  Stroke="#AAB7D0"
-                                                  StrokeThickness="1.7"
-                                                  StrokeStartLineCap="Round"
-                                                  StrokeEndLineCap="Round"
-                                                  HorizontalAlignment="Center"
-                                                  VerticalAlignment="Center"/>
-                                        </Border>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="ArrowBorder"
-                                                        Property="Background"
-                                                        Value="#202B45"/>
-                                                <Setter TargetName="ArrowPath"
-                                                        Property="Stroke"
-                                                        Value="White"/>
-                                            </Trigger>
-                                            <Trigger Property="IsChecked" Value="True">
-                                                <Setter TargetName="ArrowPath"
-                                                        Property="Data"
-                                                        Value="M 0 5 L 5 0 L 10 5"/>
-                                                <Setter TargetName="ArrowPath"
-                                                        Property="Stroke"
-                                                        Value="#B9B0FF"/>
-                                            </Trigger>
-                                            <Trigger Property="IsEnabled" Value="False">
-                                                <Setter TargetName="ArrowPath"
-                                                        Property="Opacity"
-                                                        Value="0.35"/>
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </ToggleButton.Template>
-                            </ToggleButton>
-
-                            <!-- Dropdown popup -->
-                            <Popup x:Name="PART_Popup"
-                                   Placement="Bottom"
-                                   AllowsTransparency="True"
-                                   Focusable="False"
-                                   PopupAnimation="Fade"
-                                   IsOpen="{Binding IsDropDownOpen,
-                                       RelativeSource={RelativeSource TemplatedParent}}">
-                                <Border
-                                    MinWidth="{Binding ActualWidth,
-                                        RelativeSource={RelativeSource TemplatedParent}}"
-                                    MaxHeight="300"
-                                    Margin="0,5,0,0"
-                                    Background="#111A2B"
-                                    BorderBrush="#3A4968"
-                                    BorderThickness="1"
-                                    CornerRadius="8"
-                                    Padding="5">
-                                    <ScrollViewer
-                                        CanContentScroll="True"
-                                        VerticalScrollBarVisibility="Auto"
-                                        HorizontalScrollBarVisibility="Disabled">
-                                        <ItemsPresenter
-                                            KeyboardNavigation.DirectionalNavigation="Contained"/>
-                                    </ScrollViewer>
-                                </Border>
-                            </Popup>
-                        </Grid>
-
-                        <ControlTemplate.Triggers>
-                            <!-- Editable mode -->
-                            <Trigger Property="IsEditable" Value="True">
-                                <Setter TargetName="PART_EditableTextBox"
-                                        Property="Visibility"
-                                        Value="Visible"/>
-                                <Setter TargetName="PART_SelectionBoxItem"
-                                        Property="Visibility"
-                                        Value="Hidden"/>
-                            </Trigger>
-
-                            <!-- Mouse over -->
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="ComboBorder"
-                                        Property="BorderBrush"
-                                        Value="#6558D3"/>
-                            </Trigger>
-
-                            <!-- Focus -->
-                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                                <Setter TargetName="ComboBorder"
-                                        Property="BorderBrush"
-                                        Value="#8878FF"/>
-                            </Trigger>
-
-                            <!-- Dropdown open -->
-                            <Trigger Property="IsDropDownOpen" Value="True">
-                                <Setter TargetName="ComboBorder"
-                                        Property="BorderBrush"
-                                        Value="#8878FF"/>
-                            </Trigger>
-
-                            <!-- Disabled -->
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="ComboBorder"
-                                        Property="Opacity"
-                                        Value="0.45"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <!-- TabItem -->
-        <Style TargetType="{x:Type TabItem}">
-            <Setter Property="Foreground" Value="#AAB7D0"/>
-            <Setter Property="Background" Value="#111A2B"/>
-            <Setter Property="Padding" Value="20,12"/>
-            <Setter Property="Margin" Value="2,0,5,0"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type TabItem}">
-                        <Border x:Name="TabBorder"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="#293750"
-                                BorderThickness="1,1,1,0"
-                                CornerRadius="8,8,0,0"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter ContentSource="Header"
-                                              HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="TabBorder"
-                                        Property="Background"
-                                        Value="#202B45"/>
-                                <Setter TargetName="TabBorder"
-                                        Property="BorderBrush"
-                                        Value="#8175F0"/>
-                                <Setter Property="Foreground" Value="White"/>
-                            </Trigger>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="TabBorder"
-                                        Property="Background"
-                                        Value="#1B2740"/>
-                                <Setter Property="Foreground" Value="White"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
 
         <Style TargetType="{x:Type Button}">
-            <Setter Property="Foreground" Value="#F7F7FF"/>
-            <Setter Property="Background" Value="#6558D3"/>
-            <Setter Property="BorderBrush" Value="#8174F0"/>
+            <Setter Property="Background" Value="#7654D6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#8F70F0"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="14,9"/>
-            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Margin" Value="0,5,8,5"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
-                        <Border x:Name="ButtonBorder"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="7"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                RecognizesAccessKey="True"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.88"/>
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#8B6BE8"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#B29BFF"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.72"/>
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#5E43B2"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.4"/>
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ComboBox: fully custom dark template. This also skins the Popup and editable TextBox. -->
+        <Style TargetType="{x:Type ComboBox}">
+            <Setter Property="Background" Value="#171421"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#393247"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="0,5,0,13"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="{x:Type ComboBoxItem}">
+                        <Setter Property="Background" Value="#171421"/>
+                        <Setter Property="Foreground" Value="#F4F1FF"/>
+                        <Setter Property="Padding" Value="11,8"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#302447"/>
+                                <Setter Property="Foreground" Value="#D5C7FF"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#51358A"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="#777184"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ComboBox}">
+                        <Grid>
+                            <Border x:Name="OuterBorder"
+                      Background="{TemplateBinding Background}"
+                      BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="{TemplateBinding BorderThickness}"
+                      CornerRadius="7"/>
+
+                            <Grid Margin="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="34"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Display for non-editable mode -->
+                                <ContentPresenter x:Name="SelectionPresenter"
+                                  Grid.Column="0"
+                                  Margin="{TemplateBinding Padding}"
+                                  VerticalAlignment="Center"
+                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  Content="{TemplateBinding SelectionBoxItem}"
+                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                  ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                  RecognizesAccessKey="True"
+                                  IsHitTestVisible="False"/>
+
+                                <!-- Required part for IsEditable=True -->
+                                <TextBox x:Name="PART_EditableTextBox"
+                         Grid.Column="0"
+                         Margin="{TemplateBinding Padding}"
+                         Padding="0"
+                         Background="Transparent"
+                         Foreground="#FFFFFF"
+                         CaretBrush="#B49CFF"
+                         BorderThickness="0"
+                         VerticalContentAlignment="Center"
+                         HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                         IsReadOnly="{TemplateBinding IsReadOnly}"
+                         Visibility="Hidden"/>
+
+                                <ToggleButton x:Name="DropDownToggle"
+                              Grid.Column="1"
+                              Focusable="False"
+                              ClickMode="Press"
+                              IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                              Background="Transparent"
+                              BorderThickness="0">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border Background="Transparent" CornerRadius="0,6,6,0">
+                                                <Path x:Name="Arrow" Data="M 0 0 L 4 4 L 8 0"
+                              Stroke="#B9A4FF" StrokeThickness="1.7"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="#302447"/>
+                                                </Trigger>
+                                                <Trigger Property="IsChecked" Value="True">
+                                                    <Setter TargetName="Arrow" Property="Stroke" Value="#FFFFFF"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                            </Grid>
+
+                            <Popup x:Name="PART_Popup"
+                     Placement="Bottom"
+                     IsOpen="{TemplateBinding IsDropDownOpen}"
+                     AllowsTransparency="True"
+                     Focusable="False"
+                     PopupAnimation="Fade">
+                                <Border x:Name="DropDownBorder"
+                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                        MaxHeight="300"
+                        Margin="0,5,0,0"
+                        Background="#171421"
+                        BorderBrush="#59427F"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="4">
+                                    <ScrollViewer CanContentScroll="True"
+                                HorizontalScrollBarVisibility="Disabled"
+                                VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEditable" Value="True">
+                                <Setter TargetName="SelectionPresenter" Property="Visibility" Value="Hidden"/>
+                                <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsDropDownOpen" Value="True">
+                                <Setter TargetName="OuterBorder" Property="BorderBrush" Value="#9B7BFF"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="OuterBorder" Property="BorderBrush" Value="#9B7BFF"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="OuterBorder" Property="BorderBrush" Value="#7654D6"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="OuterBorder" Property="Opacity" Value="0.5"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -351,253 +229,217 @@
         </Style>
 
         <Style TargetType="{x:Type CheckBox}">
-            <Setter Property="Foreground" Value="#DCE4F5"/>
-            <Setter Property="Margin" Value="10,6,10,6"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="#F4F1FF"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
         </Style>
 
         <Style TargetType="{x:Type ListBox}">
-            <Setter Property="Foreground" Value="#E8ECF7"/>
-            <Setter Property="Background" Value="#0B1322"/>
-            <Setter Property="BorderBrush" Value="#293750"/>
+            <Setter Property="Background" Value="#111019"/>
+            <Setter Property="Foreground" Value="#F4F1FF"/>
+            <Setter Property="BorderBrush" Value="#302B3D"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+        </Style>
+
+        <Style TargetType="{x:Type ListBoxItem}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#F4F1FF"/>
+            <Setter Property="Padding" Value="10,9"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#242033"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#39285D"/>
+                    <Setter Property="Foreground" Value="#D8CAFF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="{x:Type ProgressBar}">
+            <Setter Property="Foreground" Value="#9B7BFF"/>
+            <Setter Property="Background" Value="#292536"/>
+            <Setter Property="BorderThickness" Value="0"/>
         </Style>
 
         <Style TargetType="{x:Type TabControl}">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
         </Style>
-    </Window.Resources>
 
+        <Style TargetType="{x:Type TabItem}">
+            <Setter Property="Foreground" Value="#AAA4BB"/>
+            <Setter Property="Background" Value="#171622"/>
+            <Setter Property="Padding" Value="18,11"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TabItem}">
+                        <Border x:Name="TabBorder" Background="{TemplateBinding Background}"
+                    BorderBrush="#302B3D" BorderThickness="1" CornerRadius="8,8,0,0"
+                    Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="#302447"/>
+                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="#7654D6"/>
+                                <Setter Property="Foreground" Value="#D8CAFF"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="#242033"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-
         <!-- Header -->
-        <Grid Grid.Row="0" Margin="2,0,2,18">
+        <Grid Grid.Row="0" Margin="2,0,2,20">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Border Width="42" Height="42"
-                        CornerRadius="12"
-                        Background="#29234F"
-                        Margin="0,0,12,0">
-                    <TextBlock Text="J"
-                               FontSize="25"
-                               FontWeight="Bold"
-                               Foreground="#B9B0FF"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center"
-                               Margin="0"/>
+                <Border Width="44" Height="44" CornerRadius="13" Background="#282044" BorderBrush="#514078" BorderThickness="1" Margin="0,0,14,0">
+                    <TextBlock Text="J" FontSize="25" FontWeight="Bold" Foreground="#B9A4FF" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0"/>
                 </Border>
-                <StackPanel>
-                    <TextBlock Text="JORENOE TOOLS"
-                               FontSize="19"
-                               FontWeight="Bold"
-                               Foreground="#B8AEFF"
-                               Margin="0"/>
-                    <TextBlock Text="Publish Manager  /  GitHub Release &amp; Issues"
-                               FontSize="11"
-                               Foreground="#8492AD"
-                               Margin="0"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Jorenoe Tools" FontSize="21" FontWeight="Bold" Margin="0"/>
+                    <TextBlock Text="PUBLISH MANAGER  /  GITHUB WORKSPACE" FontSize="10" Foreground="#8E8B9F" Margin="0,4,0,0"/>
                 </StackPanel>
             </StackPanel>
-
-            <Border Grid.Column="1"
-                    Background="#111A2B"
-                    BorderBrush="#293750"
-                    BorderThickness="1"
-                    CornerRadius="9"
-                    Padding="12,8"
-                    VerticalAlignment="Center">
-                <TextBlock Text="●  GITHUB PUBLISH WORKSPACE"
-                           FontSize="10"
-                           Foreground="#AFA6FF"
-                           FontWeight="SemiBold"
-                           Margin="0"/>
+            <Border Grid.Column="1" Background="#14151F" BorderBrush="#292B3B" BorderThickness="1" CornerRadius="20" Padding="13,8" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="7" Height="7" Fill="#8BDBB1" Margin="0,0,8,0"/>
+                    <TextBlock Text="LOCAL WORKSPACE" FontSize="10" Foreground="#B9B7C8"/>
+                </StackPanel>
             </Border>
         </Grid>
-
         <TabControl Grid.Row="1">
-
-            <!-- GitHub Settings -->
-            <TabItem Header="GitHub 设置">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <Grid Margin="20">
+            <!-- Settings -->
+            <TabItem Header="连接设置">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Grid Margin="2,18,2,8">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="2*"/>
-                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="18"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-
-                        <Border Grid.Column="0"
-                                Background="{StaticResource PanelBrush}"
-                                BorderBrush="{StaticResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="12"
-                                Padding="22">
+                        <Border Grid.Column="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="24">
                             <StackPanel>
-                                <TextBlock Text="Repository Settings"
-                                           FontSize="20"
-                                           FontWeight="Bold"/>
-                                <TextBlock Text="配置 GitHub 仓库连接信息。"
-                                           Foreground="{StaticResource MutedBrush}"
-                                           Margin="2,0,2,18"/>
-
-                                <TextBlock Text="Owner"/>
+                                <TextBlock Text="Repository connection" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock Text="连接你的 GitHub 仓库，管理 Release 与 Issues。" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,0,0,20"/>
+                                <TextBlock Text="OWNER" FontSize="10" Foreground="#A7A4B7"/>
                                 <TextBox x:Name="OwnerBox"/>
-
-                                <TextBlock Text="Repository"/>
+                                <TextBlock Text="REPOSITORY" FontSize="10" Foreground="#A7A4B7"/>
                                 <TextBox x:Name="RepoBox"/>
-
-                                <TextBlock Text="Default Branch"/>
+                                <TextBlock Text="DEFAULT BRANCH" FontSize="10" Foreground="#A7A4B7"/>
                                 <TextBox x:Name="BranchBox"/>
-
-                                <TextBlock Text="Personal Access Token (PAT)"/>
+                                <TextBlock Text="PERSONAL ACCESS TOKEN" FontSize="10" Foreground="#A7A4B7"/>
                                 <PasswordBox x:Name="TokenBox"/>
-
-                                <WrapPanel Margin="-4,8,0,0">
-                                    <Button Content="保存设置"
-                                            Click="SaveSettings_Click"/>
-                                    <Button Content="测试连接"
-                                            Background="#263955"
-                                            BorderBrush="#405779"
-                                            Click="TestConnection_Click"/>
+                                <WrapPanel Margin="0,8,0,0">
+                                    <Button Content="保存设置" Click="SaveSettings_Click"/>
+                                    <Button Content="测试连接" Click="TestConnection_Click" Background="#242238" BorderBrush="#39324F"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
-
-                        <Border Grid.Column="2"
-                                Background="{StaticResource PanelBrush}"
-                                BorderBrush="{StaticResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="12"
-                                Padding="18">
+                        <Border Grid.Column="2" Background="#12141D" BorderBrush="#292B3B" BorderThickness="1" CornerRadius="14" Padding="22">
                             <StackPanel>
-                                <TextBlock Text="Token 权限要求"
-                                           FontSize="16"
-                                           FontWeight="Bold"/>
-                                <TextBlock Text="请为目标仓库授予以下 Fine-grained PAT 权限："
-                                           Foreground="{StaticResource MutedBrush}"
-                                           Margin="2,4,2,14"/>
-                                <TextBlock Text="✓  Metadata — Read-only"
-                                           Foreground="#8FE0B0"/>
-                                <TextBlock Text="✓  Contents — Read and write"
-                                           Foreground="#8FE0B0"/>
-                                <TextBlock Text="✓  Issues — Read and write"
-                                           Foreground="#8FE0B0"/>
-
-                                <Border Background="#0B1322"
-                                        CornerRadius="8"
-                                        Padding="12"
-                                        Margin="0,18,0,0">
-                                    <TextBlock Text="Token 将使用 Windows DPAPI 在本机加密保存。只有当前 Windows 用户可以解密。"
-                                               FontSize="12"
-                                               Foreground="{StaticResource MutedBrush}"/>
+                                <Border Width="38" Height="38" Background="#292044" CornerRadius="11" HorizontalAlignment="Left">
+                                    <TextBlock Text="⌘" FontSize="21" Foreground="#B9A4FF" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0"/>
+                                </Border>
+                                <TextBlock Text="Required permissions" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,6"/>
+                                <TextBlock Text="Fine-grained Personal Access Token" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,16"/>
+                                <TextBlock Text="●  Metadata  ·  Read-only" Foreground="#A8DCC2" Margin="0,4"/>
+                                <TextBlock Text="●  Contents  ·  Read and write" Foreground="#A8DCC2" Margin="0,4"/>
+                                <TextBlock Text="●  Issues  ·  Read and write" Foreground="#A8DCC2" Margin="0,4"/>
+                                <Border Background="#1A1B29" CornerRadius="10" Padding="13" Margin="0,22,0,0">
+                                    <TextBlock Text="Token is encrypted locally with Windows DPAPI and can only be decrypted by the current Windows user." FontSize="11" Foreground="#A6A4B5"/>
                                 </Border>
                             </StackPanel>
                         </Border>
                     </Grid>
                 </ScrollViewer>
             </TabItem>
-
-            <!-- Release Publish -->
+            <!-- Release -->
             <TabItem Header="Release 发布">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="20">
-
-                        <Grid Margin="2,0,2,14">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="2,18,2,12">
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="创建 GitHub Release"
-                                           FontSize="21"
-                                           FontWeight="Bold"
-                                           Margin="0"/>
-                                <TextBlock Text="填写版本信息，自动生成 META 和更新说明，再一键发布附件。"
-                                           Foreground="{StaticResource MutedBrush}"
-                                           Margin="0,4,0,0"/>
+                                <TextBlock Text="Create a release" FontSize="21" FontWeight="SemiBold" Margin="0"/>
+                                <TextBlock Text="整理版本信息、更新说明与附件，一次完成 GitHub Release 发布。" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,5,0,0"/>
                             </StackPanel>
+                            <Border Grid.Column="1" Background="#211B34" BorderBrush="#46366D" BorderThickness="1" CornerRadius="9" Padding="12,7" VerticalAlignment="Center">
+                                <TextBlock Text="RELEASE WORKFLOW" Foreground="#C6B5FF" FontSize="10"/>
+                            </Border>
                         </Grid>
-
-                        <Border Background="{StaticResource PanelBrush}"
-                                BorderBrush="{StaticResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="12"
-                                Padding="18"
-                                Margin="0,0,0,14">
+                        <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="20" Margin="0,0,0,14">
                             <StackPanel>
-                                <TextBlock Text="基本信息"
-                                           FontSize="15"
-                                           FontWeight="Bold"
-                                           Margin="2,0,2,12"/>
-
+                                <TextBlock Text="01  ·  BASIC INFORMATION" FontSize="11" FontWeight="Bold" Foreground="#B49CFF" Margin="0,0,0,14"/>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition/>
                                         <ColumnDefinition Width="18"/>
                                         <ColumnDefinition/>
                                     </Grid.ColumnDefinitions>
-
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
                                     </Grid.RowDefinitions>
-
                                     <StackPanel Grid.Row="0" Grid.Column="0">
                                         <TextBlock Text="Product"/>
-                                        <TextBox x:Name="ProductBox"
-                                                 Text="JorenoeTools"/>
+                                        <TextBox x:Name="ProductBox" Text="JorenoeTools"/>
                                     </StackPanel>
-
                                     <StackPanel Grid.Row="0" Grid.Column="2">
-                                        <TextBlock Text="Title"/>
+                                        <TextBlock Text="Release title"/>
                                         <TextBox x:Name="ReleaseTitleBox"/>
                                     </StackPanel>
-
                                     <StackPanel Grid.Row="1" Grid.Column="0">
                                         <TextBlock Text="Version / Tag"/>
-                                        <TextBox x:Name="TagBox"
-                                                 Text="v1.0.0"/>
+                                        <TextBox x:Name="TagBox" Text="v1.0.0"/>
                                     </StackPanel>
-
                                     <StackPanel Grid.Row="1" Grid.Column="2">
-                                        <TextBlock Text="Target Branch"/>
-                                        <TextBox x:Name="TargetBox"
-                                                 Text="main"/>
+                                        <TextBlock Text="Target branch"/>
+                                        <TextBox x:Name="TargetBox" Text="main"/>
                                     </StackPanel>
-
                                     <StackPanel Grid.Row="2" Grid.Column="0">
-                                        <TextBlock Text="Category  ·  可选择，也可直接输入"/>
-                                        <ComboBox x:Name="CategoryBox"
-                                                  IsEditable="True"
-                                                  IsTextSearchEnabled="True"
-                                                  Text="developer">
-                                            <ComboBoxItem Content="developer"/>
-                                            <ComboBoxItem Content="personal"/>
+                                        <TextBlock Text="Category"/>
+                                        <ComboBox x:Name="CategoryBox" IsEditable="True" IsTextSearchEnabled="True" Text="tools">
                                             <ComboBoxItem Content="tools"/>
-                                            <ComboBoxItem Content="utility"/>
+                                            <ComboBoxItem Content="personal"/>
+                                            <ComboBoxItem Content="developer"/>
+                                            <ComboBoxItem Content="system"/>
+                                            <ComboBoxItem Content="network"/>
                                             <ComboBoxItem Content="security"/>
                                             <ComboBoxItem Content="productivity"/>
-                                            <ComboBoxItem Content="system"/>
-                                            <ComboBoxItem Content="library"/>
                                             <ComboBoxItem Content="other"/>
                                         </ComboBox>
                                     </StackPanel>
-
                                     <StackPanel Grid.Row="2" Grid.Column="2">
-                                        <TextBlock Text="Icon  ·  选择图标，也可自定义输入"/>
-                                        <ComboBox x:Name="IconBox"
-                                                  IsEditable="True"
-                                                  IsTextSearchEnabled="True"
-                                                  Text="🧰">
+                                        <TextBlock Text="Icon"/>
+                                        <ComboBox x:Name="IconBox" IsEditable="True" IsTextSearchEnabled="True" Text="🧰">
                                             <ComboBoxItem Content="🧰  工具箱"/>
                                             <ComboBoxItem Content="💻  开发"/>
                                             <ComboBoxItem Content="⚙️  设置"/>
@@ -618,244 +460,157 @@
 
                                     <StackPanel Grid.Row="3" Grid.Column="0">
                                         <TextBlock Text="Technology"/>
-                                        <TextBox x:Name="TechnologyBox"
-                                                 Text=".NET 10 / WPF"/>
+                                        <TextBox x:Name="TechnologyBox" Text=".NET 10 / WPF"/>
                                     </StackPanel>
-
                                     <StackPanel Grid.Row="3" Grid.Column="2">
                                         <TextBlock Text="Platform"/>
-                                        <TextBox x:Name="PlatformBox"
-                                                 Text="Windows x64"/>
+                                        <TextBox x:Name="PlatformBox" Text="Windows x64"/>
                                     </StackPanel>
                                 </Grid>
-
                                 <TextBlock Text="Website"/>
-                                <TextBox x:Name="WebsiteBox"
-                                         Text="https://jorenoe.top"/>
-
+                                <TextBox x:Name="WebsiteBox" Text="https://jorenoe.top"/>
                                 <TextBlock Text="Description"/>
-                                <TextBox x:Name="DescriptionBox"
-                                         Height="66"
-                                         AcceptsReturn="True"
-                                         TextWrapping="Wrap"
-                                         VerticalScrollBarVisibility="Auto"/>
+                                <TextBox x:Name="DescriptionBox" Height="68" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
                             </StackPanel>
                         </Border>
-
-                        <Border Background="{StaticResource PanelBrush}"
-                                BorderBrush="{StaticResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="12"
-                                Padding="18"
-                                Margin="0,0,0,14">
+                        <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="20" Margin="0,0,0,14">
                             <StackPanel>
-                                <TextBlock Text="Release 内容与附件"
-                                           FontSize="15"
-                                           FontWeight="Bold"
-                                           Margin="2,0,2,12"/>
-
-                                <TextBlock Text="Release Notes（Markdown）"/>
-                                <TextBox x:Name="NotesBox"
-                                         Height="170"
-                                         AcceptsReturn="True"
-                                         TextWrapping="Wrap"
-                                         VerticalScrollBarVisibility="Auto"
-                                         AcceptsTab="True"/>
-
-                                <WrapPanel VerticalAlignment="Center">
-                                    <Button Content="选择附件"
-                                            Click="ChooseAssets_Click"
-                                            Background="#263955"
-                                            BorderBrush="#405779"/>
-                                    <TextBlock x:Name="AssetCountText"
-                                               VerticalAlignment="Center"
-                                               Foreground="{StaticResource MutedBrush}"
-                                               Margin="10,0"/>
-                                    <TextBlock x:Name="AssetSizeText"
-                                               VerticalAlignment="Center"
-                                               Foreground="{StaticResource MutedBrush}"
-                                               Margin="4,0,12,0"/>
-                                    <CheckBox x:Name="DraftCheck"
-                                              Content="Draft"/>
-                                    <CheckBox x:Name="PrereleaseCheck"
-                                              Content="Pre-release"/>
+                                <TextBlock Text="02  ·  RELEASE CONTENT &amp; ASSETS" FontSize="11" FontWeight="Bold" Foreground="#B49CFF" Margin="0,0,0,14"/>
+                                <TextBlock Text="Release notes  ·  Markdown"/>
+                                <TextBox x:Name="NotesBox" Height="150" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AcceptsTab="True"/>
+                                <TextBlock Text="Release type" FontSize="12" FontWeight="SemiBold" Margin="0,8,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="12"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="12"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="#171923" BorderBrush="#303244" BorderThickness="1" CornerRadius="10" Padding="14">
+                                        <StackPanel>
+                                            <CheckBox x:Name="DraftCheck" Content="Draft" Checked="ReleaseOption_Changed" Unchecked="ReleaseOption_Changed"/>
+                                            <TextBlock Text="Save privately as a draft" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,7,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="2" Background="#171923" BorderBrush="#303244" BorderThickness="1" CornerRadius="10" Padding="14">
+                                        <StackPanel>
+                                            <CheckBox x:Name="PrereleaseCheck" Content="Pre-release" Checked="ReleaseOption_Changed" Unchecked="ReleaseOption_Changed"/>
+                                            <TextBlock Text="Preview or beta version" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,7,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="4" Background="#211B34" BorderBrush="#6E55A8" BorderThickness="1" CornerRadius="10" Padding="14">
+                                        <StackPanel>
+                                            <CheckBox x:Name="LatestCheck" Content="Latest" IsChecked="True" Checked="ReleaseOption_Changed" Unchecked="ReleaseOption_Changed" ToolTip="Set as the latest stable release."/>
+                                            <TextBlock Text="Mark as latest stable release" FontSize="10" Foreground="#BEB0E5" Margin="0,7,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                                <WrapPanel Margin="0,12,0,0" VerticalAlignment="Center">
+                                    <Button Content="＋  选择附件" Click="ChooseAssets_Click" Background="#242238" BorderBrush="#39324F"/>
+                                    <TextBlock x:Name="AssetCountText" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="8,0"/>
+                                    <TextBlock x:Name="AssetSizeText" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="4,0"/>
                                 </WrapPanel>
-
-                                <ProgressBar x:Name="UploadProgressBar"
-                                             Height="7"
-                                             Minimum="0"
-                                             Maximum="100"
-                                             Value="0"
-                                             Visibility="Collapsed"
-                                             Margin="4,12,4,4"
-                                             Background="#26334B"
-                                             Foreground="#8878FF"
-                                             BorderThickness="0"/>
-                                <TextBlock x:Name="UploadProgressText"
-                                           Text="选择附件后可查看文件总大小和上传进度。"
-                                           Foreground="{StaticResource MutedBrush}"
-                                           FontSize="11"
-                                           Margin="4,2,4,0"/>
+                                <ProgressBar x:Name="UploadProgressBar" Height="6" Minimum="0" Maximum="100" Value="0" Visibility="Collapsed" Margin="0,12,0,4"/>
+                                <TextBlock x:Name="UploadProgressText" Text="选择附件后可查看文件总大小和上传进度。" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0"/>
                             </StackPanel>
                         </Border>
-
-                        <WrapPanel Margin="-4,0,0,10">
-                            <Button Content="预览 META"
-                                    Click="PreviewMeta_Click"
-                                    Background="#263955"
-                                    BorderBrush="#405779"/>
-                            <Button Content="发布 Release 并上传附件"
-                                    Click="PublishRelease_Click"
-                                    Padding="20,11"/>
+                        <WrapPanel Margin="0,0,0,10">
+                            <Button Content="预览 META" Click="PreviewMeta_Click" Background="#242238" BorderBrush="#39324F"/>
+                            <Button Content="发布 Release 并上传附件  →" Click="PublishRelease_Click" Padding="20,10"/>
                         </WrapPanel>
-
-                        <TextBlock Text="META 预览"
-                                   FontWeight="SemiBold"/>
-                        <TextBox x:Name="MetaPreviewBox"
-                                 Height="155"
-                                 IsReadOnly="True"
-                                 AcceptsReturn="True"
-                                 TextWrapping="Wrap"
-                                 VerticalScrollBarVisibility="Auto"
-                                 FontFamily="Consolas"/>
+                        <TextBlock Text="META PREVIEW" FontSize="10" FontWeight="Bold" Foreground="#AFA0D8" Margin="0,4,0,6"/>
+                        <TextBox x:Name="MetaPreviewBox" Height="130" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
-
             <!-- Issues -->
-            <TabItem Header="Issues 推送">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <Grid Margin="20">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="18"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Border Grid.Column="0"
-                                Background="{StaticResource PanelBrush}"
-                                BorderBrush="{StaticResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="12"
-                                Padding="18">
+            <TabItem Header="Issues 管理">
+                <Grid Margin="2,18,2,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.05*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="0.95*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="20">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                             <StackPanel>
-                                <TextBlock Text="创建 / 管理 GitHub Issue"
-                                           FontSize="20"
-                                           FontWeight="Bold"/>
-
-                                <TextBlock Text="Issue Number（编辑、评论、关闭或重新打开时填写）"
-                                           Foreground="{StaticResource MutedBrush}"/>
+                                <TextBlock Text="Issue editor" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                                <TextBlock Text="创建、编辑、评论或更新 Issue 状态。" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,14"/>
+                                <TextBlock Text="ISSUE NUMBER" FontSize="10" Foreground="#A7A4B7"/>
                                 <TextBox x:Name="IssueNumberBox"/>
-
-                                <TextBlock Text="Title"/>
+                                <TextBlock Text="TITLE" FontSize="10" Foreground="#A7A4B7"/>
                                 <TextBox x:Name="IssueTitleBox"/>
-
-                                <TextBlock Text="Labels（逗号分隔）"/>
+                                <TextBlock Text="LABELS  ·  COMMA SEPARATED" FontSize="10" Foreground="#A7A4B7"/>
                                 <TextBox x:Name="LabelsBox"/>
-
-                                <TextBlock Text="正文 / 评论 Markdown"/>
-                                <TextBox x:Name="IssueBodyBox"
-                                         Height="230"
-                                         AcceptsReturn="True"
-                                         TextWrapping="Wrap"
-                                         VerticalScrollBarVisibility="Auto"
-                                         AcceptsTab="True"/>
-
+                                <TextBlock Text="BODY / COMMENT  ·  MARKDOWN" FontSize="10" Foreground="#A7A4B7"/>
+                                <TextBox x:Name="IssueBodyBox" Height="210" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AcceptsTab="True"/>
                                 <WrapPanel>
-                                    <Button Content="创建 Issue"
-                                            Click="CreateIssue_Click"/>
-                                    <Button Content="编辑 Issue"
-                                            Click="EditIssue_Click"
-                                            Background="#263955"
-                                            BorderBrush="#405779"/>
-                                    <Button Content="发送评论"
-                                            Click="CommentIssue_Click"
-                                            Background="#263955"
-                                            BorderBrush="#405779"/>
+                                    <Button Content="创建 Issue" Click="CreateIssue_Click"/>
+                                    <Button Content="编辑" Click="EditIssue_Click" Background="#242238" BorderBrush="#39324F"/>
+                                    <Button Content="发送评论" Click="CommentIssue_Click" Background="#242238" BorderBrush="#39324F"/>
                                 </WrapPanel>
-
                                 <WrapPanel>
-                                    <Button Content="关闭 Issue"
-                                            Click="CloseIssue_Click"
-                                            Background="#8D4355"
-                                            BorderBrush="#B75B70"/>
-                                    <Button Content="重新打开 Issue"
-                                            Click="ReopenIssue_Click"
-                                            Background="#246A55"
-                                            BorderBrush="#368C70"/>
+                                    <Button Content="关闭 Issue" Click="CloseIssue_Click" Background="#3A2638" BorderBrush="#69405E"/>
+                                    <Button Content="重新打开" Click="ReopenIssue_Click" Background="#242238" BorderBrush="#39324F"/>
                                 </WrapPanel>
                             </StackPanel>
-                        </Border>
-
-                        <Border Grid.Column="2"
-                                Background="{StaticResource PanelBrush}"
-                                BorderBrush="{StaticResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="12"
-                                Padding="18">
-                            <DockPanel>
-                                <StackPanel DockPanel.Dock="Top">
-                                    <TextBlock Text="仓库 Issues"
-                                               FontSize="18"
-                                               FontWeight="Bold"/>
-                                    <TextBlock Text="选择列表中的 Issue 可自动填入编号。"
-                                               Foreground="{StaticResource MutedBrush}"/>
-                                    <Button Content="刷新 Issues"
-                                            Click="RefreshIssues_Click"
-                                            HorizontalAlignment="Left"
-                                            Background="#263955"
-                                            BorderBrush="#405779"
-                                            Margin="0,8,0,12"/>
-                                </StackPanel>
-                                <ListBox x:Name="IssuesList"
-                                         SelectionChanged="IssuesList_SelectionChanged"/>
-                            </DockPanel>
-                        </Border>
-                    </Grid>
-                </ScrollViewer>
+                        </ScrollViewer>
+                    </Border>
+                    <Border Grid.Column="2" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="18">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Repository issues" FontSize="18" FontWeight="SemiBold" Margin="0"/>
+                                        <TextBlock Text="选择列表项目自动填入 Issue Number。" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,10"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="↻ 刷新" Click="RefreshIssues_Click" VerticalAlignment="Top" Background="#242238" BorderBrush="#39324F"/>
+                                </Grid>
+                            </StackPanel>
+                            <ListBox x:Name="IssuesList" SelectionChanged="IssuesList_SelectionChanged"/>
+                        </DockPanel>
+                    </Border>
+                </Grid>
             </TabItem>
-
-            <!-- Release List -->
+            <!-- Release list -->
             <TabItem Header="Release 列表">
-                <Border Margin="20"
-                        Background="{StaticResource PanelBrush}"
-                        BorderBrush="{StaticResource BorderBrush}"
-                        BorderThickness="1"
-                        CornerRadius="12"
-                        Padding="18">
+                <Border Margin="2,18,2,8" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="20">
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Top">
-                            <TextBlock Text="已发布版本"
-                                       FontSize="20"
-                                       FontWeight="Bold"/>
-                            <TextBlock Text="从当前 GitHub 仓库读取 Release 记录。"
-                                       Foreground="{StaticResource MutedBrush}"/>
-                            <Button Content="刷新 Releases"
-                                    HorizontalAlignment="Left"
-                                    Click="RefreshReleases_Click"
-                                    Background="#263955"
-                                    BorderBrush="#405779"
-                                    Margin="0,8,0,12"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Published releases" FontSize="19" FontWeight="SemiBold" Margin="0"/>
+                                    <TextBlock Text="查看当前仓库的版本发布记录。" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,4,0,12"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="↻ 刷新 Releases" Click="RefreshReleases_Click" VerticalAlignment="Top" Background="#242238" BorderBrush="#39324F"/>
+                            </Grid>
                         </StackPanel>
                         <ListBox x:Name="ReleasesList"/>
                     </DockPanel>
                 </Border>
             </TabItem>
         </TabControl>
-
-        <!-- Bottom Status -->
-        <Border Grid.Row="2"
-                Background="#111A2B"
-                BorderBrush="#293750"
-                BorderThickness="1"
-                CornerRadius="8"
-                Padding="10,7"
-                Margin="0,12,0,0">
-            <TextBlock x:Name="StatusText"
-                       Text="就绪。请先在 GitHub 设置中填写仓库和 Token。"
-                       Foreground="#AAB5CE"
-                       FontSize="11"
-                       Margin="2"/>
+        <Border Grid.Row="2" Background="#11131B" BorderBrush="#292B3B" BorderThickness="1" CornerRadius="9" Padding="12,8" Margin="0,14,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="7" Height="7" Fill="#9B7BFF" Margin="0,0,9,0"/>
+                    <TextBlock Text="STATUS" FontSize="10" Foreground="#B9A4FF" FontWeight="Bold"/>
+                </StackPanel>
+                <TextBlock x:Name="StatusText" Grid.Column="1" Text="就绪。请先在 GitHub 设置中填写仓库和 Token。" Foreground="#A4A3B3" FontSize="11" Margin="12,0,0,0"/>
+            </Grid>
         </Border>
     </Grid>
 </Window>

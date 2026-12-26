@@ -1,0 +1,7 @@
+UI redesign
+- Rebuilt the WPF visual layer with a modern near-black interface and restrained violet accents.
+- Added clearer page hierarchy, compact navigation tabs, consistent cards, form fields, buttons, lists and status footer.
+- Preserved existing control names, event handlers, GitHub API logic, release flags (Draft / Pre-release / Latest), settings persistence and issue workflows.
+- No new NuGet dependencies.
+
+Validation: App.xaml and MainWindow.xaml were parsed as well-formed XML. Windows WPF compilation/runtime validation was not available in this environment; please build on Windows.

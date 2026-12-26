@@ -1,0 +1,11 @@
+Build fix (2026-12-26)
+
+Fixed XDG001 in MainWindow.xaml by removing the unsupported WPF TextBlock.CharacterSpacing property.
+The CS0103 errors for WebsiteBox, UploadProgressText and UploadProgressBar were cascading errors because the XAML markup compilation failed before WPF generated the named control fields. The x:Name declarations are present and have been retained.
+
+Validation performed:
+- App.xaml and MainWindow.xaml parse as well-formed XML.
+- XAML event handler names were checked against MainWindow.xaml.cs.
+- The three reported control names are present in MainWindow.xaml.
+
+A Windows WPF build was not run in this environment. Open the solution on Windows and run Clean + Rebuild.

@@ -15,6 +15,7 @@ public partial class MainWindow : Window
     private readonly GitHubService _github = new();
     private AppSettings _settings;
     private readonly List<string> _assets = new();
+    private bool _updatingReleaseOptions;
 
     public MainWindow()
     {
@@ -120,15 +121,68 @@ website: {WebsiteBox.Text}
             UploadProgressText.Text = "附件已就绪，发布时将逐个上传。";
         }
     }
+    private void ReleaseOption_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_updatingReleaseOptions || LatestCheck == null) return;
+        try
+        {
+            _updatingReleaseOptions = true;
+            var isDraftOrPrerelease = DraftCheck.IsChecked == true || PrereleaseCheck.IsChecked == true;
+            if (sender == LatestCheck && LatestCheck.IsChecked == true)
+            {
+                DraftCheck.IsChecked = false;
+                PrereleaseCheck.IsChecked = false;
+            }
+            else if (sender == DraftCheck || sender == PrereleaseCheck)
+            {
+                if (isDraftOrPrerelease) LatestCheck.IsChecked = false;
+            }
+            LatestCheck.IsEnabled = !isDraftOrPrerelease;
+            if (isDraftOrPrerelease) LatestCheck.IsChecked = false;
+        }
+        finally { _updatingReleaseOptions = false; }
+    }
+
     private async void PublishRelease_Click(object sender, RoutedEventArgs e) => await Run(async () =>
     {
         ReadSettings();
         if (string.IsNullOrWhiteSpace(TagBox.Text)) throw new Exception("Version / Tag 不能为空。");
-        var title = string.IsNullOrWhiteSpace(ReleaseTitleBox.Text) ? TagBox.Text : ReleaseTitleBox.Text;
-        var release = await _github.CreateReleaseAsync(TagBox.Text.Trim(), title, BuildMeta(),
-            DraftCheck.IsChecked == true, PrereleaseCheck.IsChecked == true,
-            string.IsNullOrWhiteSpace(TargetBox.Text) ? _settings.DefaultBranch : TargetBox.Text.Trim());
-        if (release?["upload_url"] is not JsonNode uploadNode) throw new Exception("Release 已创建，但没有返回附件上传地址。");
+        var tag = TagBox.Text.Trim();
+        var title = string.IsNullOrWhiteSpace(ReleaseTitleBox.Text) ? tag : ReleaseTitleBox.Text.Trim();
+        var body = BuildMeta();
+        var draft = DraftCheck.IsChecked == true;
+        var prerelease = PrereleaseCheck.IsChecked == true;
+        var makeLatest = LatestCheck.IsChecked == true && !draft && !prerelease;
+        var target = string.IsNullOrWhiteSpace(TargetBox.Text) ? _settings.DefaultBranch : TargetBox.Text.Trim();
+
+        // 相同 Tag 已存在时更新原 Release，避免 GitHub 返回 422 already_exists。
+        StatusText.Text = "正在检查相同 Tag 的 Release…";
+        var release = await _github.GetReleaseByTagAsync(tag);
+        var isUpdate = release != null;
+        if (isUpdate)
+        {
+            var releaseId = release?["id"]?.GetValue<long>()
+                ?? throw new Exception("已找到同 Tag 的 Release，但无法读取 Release ID。");
+            release = await _github.UpdateReleaseAsync(releaseId, tag, title, body, draft, prerelease, makeLatest);
+        }
+        else
+        {
+            try
+            {
+                release = await _github.CreateReleaseAsync(tag, title, body, draft, prerelease, target, makeLatest);
+            }
+            catch (GitHubApiException ex) when (ex.StatusCode == 422)
+            {
+                release = await _github.GetReleaseByTagAsync(tag);
+                if (release == null) throw new Exception($"GitHub 拒绝创建 Release：{ex.Message}", ex);
+                var releaseId = release["id"]?.GetValue<long>()
+                    ?? throw new Exception("已找到同 Tag 的 Release，但无法读取 Release ID。");
+                release = await _github.UpdateReleaseAsync(releaseId, tag, title, body, draft, prerelease, makeLatest);
+                isUpdate = true;
+            }
+        }
+
+        if (release?["upload_url"] is not JsonNode uploadNode) throw new Exception("Release 已保存，但没有返回附件上传地址。");
         var uploadUrl = uploadNode.GetValue<string>();
         var totalBytes = _assets.Sum(path => new FileInfo(path).Length);
         long completedBytes = 0;
@@ -138,8 +192,12 @@ website: {WebsiteBox.Text}
         for (var i = 0; i < _assets.Count; i++)
         {
             var file = _assets[i];
+            var fileName = Path.GetFileName(file);
             var fileLength = new FileInfo(file).Length;
-            UploadProgressText.Text = $"正在上传 {i + 1}/{_assets.Count}：{Path.GetFileName(file)}";
+            UploadProgressText.Text = $"正在准备附件 {i + 1}/{_assets.Count}：{fileName}";
+            // 同名附件不能重复存在；更新 Release 时先删除旧文件再上传新文件。
+            if (isUpdate)
+                await _github.DeleteAssetByNameAsync(release, fileName);
             StatusText.Text = $"正在上传附件 {i + 1}/{_assets.Count}…";
 
             var progress = new Progress<long>(sent =>
@@ -156,8 +214,9 @@ website: {WebsiteBox.Text}
         }
 
         UploadProgressText.Text = $"上传完成：{_assets.Count} 个附件，共 {FormatBytes(totalBytes)}";
-        StatusText.Text = $"Release 发布完成：{release["html_url"]}";
-        MessageBox.Show($"Release 创建成功，上传附件 {_assets.Count} 个。\\n{release["html_url"]}", "完成");
+        StatusText.Text = isUpdate ? $"Release 更新完成：{release?["html_url"]}" : $"Release 发布完成：{release?["html_url"]}";
+        var actionText = isUpdate ? "更新" : "创建";
+        MessageBox.Show($"Release {actionText}成功，上传附件 {_assets.Count} 个。\n{release?["html_url"]}", "完成");
     });
     private async void CreateIssue_Click(object sender, RoutedEventArgs e) => await Run(async () =>
     {

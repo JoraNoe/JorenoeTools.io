@@ -1,0 +1,7 @@
+Purple theme update
+- Reworked the dark palette to a more visible violet/purple color scheme.
+- Updated buttons, tabs, fields, dropdowns, borders and panel backgrounds.
+- Improved Issues and Releases list cards with more spacing and purple hover/selection states.
+- Added a purple scrollbar style for long lists and panels.
+
+No publishing or GitHub API behavior was intentionally changed.

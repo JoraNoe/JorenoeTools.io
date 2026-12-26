@@ -1,0 +1,13 @@
+JorenoeTools.PublishManager - UI and Release options update
+
+Changes:
+- Reworked Release type controls into three equally sized option cards.
+- Added Latest option and selected it by default.
+- Latest is automatically disabled when Draft or Pre-release is selected.
+- Selecting Latest clears Draft and Pre-release; selecting Draft or Pre-release clears Latest.
+- Sends GitHub REST API make_latest="true"/"false" for both create and update Release requests.
+- Refined the violet palette, spacing, borders, and checkbox visuals.
+
+Notes:
+- GitHub does not allow Draft or Pre-release releases to be Latest. The UI enforces this.
+- Build and test on Windows with .NET 10 SDK.
