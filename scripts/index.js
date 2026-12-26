@@ -392,20 +392,14 @@ function createReleaseCard(item) {
     /* 底部 */
 
     /* 软件图片：没有图片或加载失败时显示默认图 */
-    const DEFAULT_IMAGE = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" font-family="sans-serif" text-anchor="middle">
-        <rect width="640" height="360" fill="#141b30"/>
-        <text x="320" y="170" font-size="72">😴</text>
-        <text x="320" y="245" fill="#e8ecff" font-size="28">作者比较懒，忘了加图了</text>
-    </svg>`
-    );
+    const DEFAULT_IMAGE = "./assets/no-image.svg";
 
     const cover = createElement("a", "tool-cover");
     const img = document.createElement("img");
     const hasImage = /^(https:\/\/|\.\/)/.test(item.image || "");
 
     img.src = hasImage ? item.image : DEFAULT_IMAGE;
-    img.alt = hasImage ? `${item.title} 截图` : "作者比较懒，忘了加图了";
+    img.alt = hasImage ? `${item.title} 截图` : "作者比较懒，忘了加图了😁";
     img.loading = "lazy";
     img.onerror = () => {
         img.onerror = null;
