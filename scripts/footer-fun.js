@@ -9,8 +9,8 @@
     .fun-track{position:relative;height:72px;overflow:hidden;border-bottom:2px dashed #738cff66}
     .fun-cat,.fun-dog{position:absolute;bottom:2px;left:0;width:40px;font-size:28px;line-height:1.2;text-align:center}
     .fun-cat span,.fun-dog span{display:block}
-    .fun .leg{transform-box:fill-box;transform-origin:50% 0;animation:fun-step .22s ease-in-out infinite alternate}
-    .fun .leg.b{animation-delay:-.22s}
+    .fun .leg{transform-box:fill-box;transform-origin:50% 0;animation:fun-step .22s ease-in-out infinite alternate!important}
+    .fun .leg.b{animation-delay:-.22s!important}
     @keyframes fun-step{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
     .fun-cat b,.fun-dog b{display:block;margin-bottom:4px;font-size:12px;line-height:16px;white-space:nowrap}
     .fun p{margin:12px 0;min-height:1.6em}

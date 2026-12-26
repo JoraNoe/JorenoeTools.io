@@ -4,16 +4,15 @@
   style.textContent = `
     #goudan{position:fixed;left:0;top:0;width:76px;z-index:900;border:0;padding:0;background:none;cursor:pointer}
     #goudan svg{display:block;width:100%;overflow:visible}
-    #goudan.run .body{animation:gd-hop .42s ease-in-out infinite}
-    #goudan .tail{transform-origin:24px 40px;animation:gd-wag .3s ease-in-out infinite alternate}
+    #goudan.run .body{animation:gd-hop .42s ease-in-out infinite!important}
+    #goudan .tail{transform-origin:24px 40px;animation:gd-wag .3s ease-in-out infinite alternate!important}
     #goudan .leg{transform-box:fill-box;transform-origin:50% 0}
-    #goudan.run .leg{animation:gd-step .2s ease-in-out infinite alternate}
-    #goudan.run .leg.b{animation-delay:-.2s}
+    #goudan.run .leg{animation:gd-step .2s ease-in-out infinite alternate!important}
+    #goudan.run .leg.b{animation-delay:-.2s!important}
     @keyframes gd-step{from{transform:rotate(35deg)}to{transform:rotate(-35deg)}}
     @keyframes gd-hop{50%{transform:translateY(-14px)}}
     @keyframes gd-wag{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
     #goudan-say{position:fixed;z-index:901;padding:6px 12px;border-radius:14px;background:#ffe27a;color:#3a2a10;font-size:13px;white-space:nowrap;pointer-events:none}
-    @media(prefers-reduced-motion:reduce){#goudan .body,#goudan .tail,#goudan .leg{animation:none!important}}
   `;
   document.head.appendChild(style);
 
@@ -35,7 +34,7 @@
   document.documentElement.appendChild(dog);
 
   const lines = ['汪！我叫狗蛋 🐶', '狗蛋在此，谁敢不点赞！', '给狗蛋一根骨头吧 🦴', '别点啦，狗蛋害羞了', '作者呢？又在偷懒吧', '汪汪！欢迎来玩'];
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let napping = false;
   let x = 20, y = innerHeight - 80, tx = 200, ty = 200, speed = 120, rest = 0, last = performance.now(), say, timer, n = 0;
 
   const maxX = () => Math.max(0, innerWidth - 92);
@@ -53,7 +52,7 @@
   const tick = now => {
     const dt = Math.min((now - last) / 1000, .05);
     last = now;
-    if (rest > 0) {
+    if (napping || rest > 0) {
       rest -= dt;
       dog.classList.remove('run');
     } else {
@@ -89,6 +88,9 @@
     timer = setTimeout(() => say.hidden = true, 2200);
   });
 
-  if (calm) dog.style.transform = `translate(${x}px, ${y}px)`;
-  else { pick(); requestAnimationFrame(tick); }
+  // 双击让狗蛋趴下休息，再双击继续跑
+  dog.addEventListener('dblclick', () => napping = !napping);
+
+  pick();
+  requestAnimationFrame(tick);
 })();
