@@ -2990,12 +2990,8 @@
     </script>
 
     <script>
-        // ============================================================
-        // 🎨 搞怪控制台输出 · 高样式版
-        // 直接放到网站 <script> 里，别人按 F12 就会看到
-        // ============================================================
 
-        // 1️⃣ 大字标题
+
         console.log(
             "%c👋 嘿！你偷偷按了 F12？",
             "font-size:32px; font-weight:900; color:#ff6b6b; " +
@@ -3004,7 +3000,7 @@
             "border-radius:12px; letter-spacing:2px;"
         );
 
-        // 2️⃣ 警告条
+
         console.log(
             "%c🤫 别看了，代码里全是 bug，再看我就要社死了",
             "font-size:16px; font-weight:bold; color:#fff; " +
@@ -3012,28 +3008,27 @@
             "box-shadow:0 4px 0 #c92a2a;"
         );
 
-        // 3️⃣ 驱动说明
         console.log(
-            "%c🐛 本项目由「复制」「粘贴」「改一改」强力驱动",
+            "%c🐛 本项目由「复制」「粘贴」「改一改」强力驱动 并且本人极度不愿意写注释 所以你看到的代码可能会让你怀疑人生",
             "font-size:15px; color:#1971c2; font-style:italic; " +
             "border-left:4px solid #74c0fc; padding-left:10px;"
         );
 
-        // 4️⃣ 奶茶邀请
+
         console.log(
             "%c👀 既然来了，不如……请我喝杯奶茶？",
             "font-size:15px; color:#9c36b5; font-weight:bold; " +
             "background:#f3d9fa; padding:6px 12px; border-radius:20px;"
         );
 
-        // 5️⃣ 台阶下
+
         console.log(
             "%c🍵 开玩笑的，来都来了，随便看看 8 ~",
             "font-size:15px; color:#2b8a3e; " +
             "text-decoration:underline wavy #8ce99a;"
         );
 
-        // 6️⃣ ASCII 字符画
+
         console.log(
             "%c" +
             "  ╭─────────────────────╮\n" +
@@ -3045,18 +3040,58 @@
             "border:2px dashed #8ce99a; line-height:1.5;"
         );
 
-        // 7️⃣ 彩色分隔线
+
         console.log(
             "%c✨ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✨",
             "font-size:12px; color:#ffa94d; letter-spacing:3px;"
         );
 
-        // 8️⃣ 中二彩蛋
+
         console.log(
             "%c⚡ 警告：检测到好奇的灵魂，正在启动彩蛋程序……",
             "font-size:14px; font-weight:bold; color:#e8590c; " +
             "text-shadow:0 0 8px #ffa94d;"
         );
+
+
+        (function dynamicName() {
+            const name = "JORENOE";
+            const colors = ["#ff6b6b", "#ffa94d", "#ffd43b", "#8ce99a", "#74c0fc", "#b197fc", "#f783ac"];
+            const totalFrames = 14;
+            const styledFrames = [];
+
+            for (let f = 0; f < totalFrames; f++) {
+                let format = "";
+                const styles = [];
+                for (let i = 0; i < name.length; i++) {
+                    const color = colors[(i + f) % colors.length];
+                    const glow = f % 2 === 0 ? "0 0 12px " + color : "0 0 4px " + color;
+                    format += `%c${name[i]}`;
+                    styles.push(
+                        `font-size:28px; font-weight:900; color:${color}; ` +
+                        `text-shadow:${glow}; letter-spacing:2px; ` +
+                        `display:inline-block; transform:translateY(${f % 2 === 0 ? "-2px" : "2px"});`
+                    );
+                }
+                styledFrames.push([format, ...styles]);
+            }
+
+            styledFrames.forEach((frame, idx) => {
+                setTimeout(() => {
+                    console.log(...frame);
+                }, idx * 220);
+            });
+
+            setTimeout(() => {
+                console.log(
+                    "%c✦ JORENOE ✦  感谢你的好奇心",
+                    "font-size:16px; font-weight:bold; color:#fff; " +
+                    "background:linear-gradient(90deg,#ff6b6b,#b197fc,#74c0fc); " +
+                    "padding:8px 20px; border-radius:24px; letter-spacing:3px; " +
+                    "box-shadow:0 0 20px rgba(177,151,252,0.6);"
+                );
+            }, styledFrames.length * 220 + 120);
+        })();
     </script>
 
     <!-- 页面增强JS -->
