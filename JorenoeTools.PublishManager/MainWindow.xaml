@@ -426,14 +426,11 @@
                                     </StackPanel>
                                     <StackPanel Grid.Row="2" Grid.Column="0">
                                         <TextBlock Text="Category"/>
-                                        <ComboBox x:Name="CategoryBox" IsEditable="True" IsTextSearchEnabled="True" Text="tools">
-                                            <ComboBoxItem Content="tools"/>
-                                            <ComboBoxItem Content="personal"/>
+                                        <ComboBox x:Name="CategoryBox" IsEditable="True" IsTextSearchEnabled="True" Text="utility">
+                                            <ComboBoxItem Content="utility"/>
+                                            <ComboBoxItem Content="windows"/>
                                             <ComboBoxItem Content="developer"/>
-                                            <ComboBoxItem Content="system"/>
-                                            <ComboBoxItem Content="network"/>
-                                            <ComboBoxItem Content="security"/>
-                                            <ComboBoxItem Content="productivity"/>
+                                            <ComboBoxItem Content="personal"/>
                                             <ComboBoxItem Content="other"/>
                                         </ComboBox>
                                     </StackPanel>
@@ -469,6 +466,9 @@
                                 </Grid>
                                 <TextBlock Text="Website"/>
                                 <TextBox x:Name="WebsiteBox" Text="https://jorenoe.top"/>
+                                <TextBlock Text="Image  ·  卡片图片（可留空）"/>
+                                <TextBox x:Name="ImageBox"/>
+                                <Button Content="上传图片" Click="UploadReleaseImage_Click" HorizontalAlignment="Left" Margin="0,0,0,10"/>
                                 <TextBlock Text="Description"/>
                                 <TextBox x:Name="DescriptionBox" Height="68" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
                             </StackPanel>
@@ -545,6 +545,7 @@
                                 <TextBox x:Name="LabelsBox"/>
                                 <TextBlock Text="BODY / COMMENT  ·  MARKDOWN" FontSize="10" Foreground="#A7A4B7"/>
                                 <TextBox x:Name="IssueBodyBox" Height="210" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AcceptsTab="True"/>
+                                <Button Content="插入图片" Click="UploadIssueImage_Click" HorizontalAlignment="Left" Margin="0,0,0,8"/>
                                 <WrapPanel>
                                     <Button Content="创建 Issue" Click="CreateIssue_Click"/>
                                     <Button Content="编辑" Click="EditIssue_Click" Background="#242238" BorderBrush="#39324F"/>

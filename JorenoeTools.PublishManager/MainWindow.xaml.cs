@@ -91,19 +91,60 @@ public partial class MainWindow : Window
         return $"{size:0.##} {units[unit]}";
     }
 
-    private string BuildMeta() => $@"<!-- JORENOE_META
-product: {ProductBox.Text}
-title: {ReleaseTitleBox.Text}
-version: {TagBox.Text}
-category: {CategoryBox.Text}
-icon: {IconBox.Text}
-description: {DescriptionBox.Text}
-technology: {TechnologyBox.Text}
-platform: {PlatformBox.Text}
-website: {WebsiteBox.Text}
--->
+    // 网站按“每行一个 key: value”解析，所以要去掉换行。
+    private static string OneLine(string value) => value.ReplaceLineEndings(" ").Trim();
+
+    private string BuildMeta()
+    {
+        // 下拉项是“🧰  工具箱”这种格式，只写入前面的图标。
+        var icon = IconBox.Text.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
+        var image = string.IsNullOrWhiteSpace(ImageBox.Text) ? "" : $"image: {OneLine(ImageBox.Text)}\n";
+
+        return $@"<!-- JORENOE_META
+product: {OneLine(ProductBox.Text)}
+title: {OneLine(ReleaseTitleBox.Text)}
+version: {OneLine(TagBox.Text)}
+category: {OneLine(CategoryBox.Text)}
+icon: {icon}
+description: {OneLine(DescriptionBox.Text)}
+technology: {OneLine(TechnologyBox.Text)}
+platform: {OneLine(PlatformBox.Text)}
+website: {OneLine(WebsiteBox.Text)}
+{image}-->
 
 {NotesBox.Text}";
+    }
+
+    private async Task<string?> PickAndUploadImage(string folder)
+    {
+        var dialog = new OpenFileDialog { Filter = "图片|*.png;*.jpg;*.jpeg;*.gif;*.webp" };
+        if (dialog.ShowDialog() != true) return null;
+        ReadSettings();
+        StatusText.Text = "正在上传图片…";
+        var url = await _github.UploadImageAsync(folder, dialog.FileName, _settings.DefaultBranch);
+        StatusText.Text = $"图片已上传到 {folder}";
+        return url;
+    }
+
+    private async void UploadReleaseImage_Click(object sender, RoutedEventArgs e) => await Run(async () =>
+    {
+        var url = await PickAndUploadImage("ReleaseImageStores");
+        if (url == null) { StatusText.Text = "已取消"; return; }
+        ImageBox.Text = url;
+        MetaPreviewBox.Text = BuildMeta();
+    });
+
+    private async void UploadIssueImage_Click(object sender, RoutedEventArgs e) => await Run(async () =>
+    {
+        var url = await PickAndUploadImage("IssuesImageStores");
+        if (url == null) { StatusText.Text = "已取消"; return; }
+        // 插入到光标位置
+        var markdown = $"{Environment.NewLine}![图片]({url}){Environment.NewLine}";
+        var index = IssueBodyBox.CaretIndex;
+        IssueBodyBox.Text = IssueBodyBox.Text.Insert(index, markdown);
+        IssueBodyBox.CaretIndex = index + markdown.Length;
+    });
+
     private void PreviewMeta_Click(object sender, RoutedEventArgs e) => MetaPreviewBox.Text = BuildMeta();
     private void ChooseAssets_Click(object sender, RoutedEventArgs e)
     {

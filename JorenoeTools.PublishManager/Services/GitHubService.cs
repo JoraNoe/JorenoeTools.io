@@ -169,6 +169,26 @@ public sealed class GitHubService
 
         throw new Exception($"附件上传连续失败（已尝试 {maxAttempts} 次）：{lastError?.Message}", lastError);
     }
+    /// <summary>把图片提交到仓库指定文件夹，返回可直接访问的图片地址。</summary>
+    public async Task<string> UploadImageAsync(string folder, string file, string branch)
+    {
+        var ext = Path.GetExtension(file).ToLowerInvariant();
+        if (ext is not (".png" or ".jpg" or ".jpeg" or ".gif" or ".webp"))
+            throw new InvalidOperationException("仅支持 png、jpg、jpeg、gif、webp 图片。");
+        if (new FileInfo(file).Length > 10 * 1024 * 1024)
+            throw new InvalidOperationException("图片不能超过 10 MB。");
+
+        // 用时间戳命名，避免重名和中文路径问题。
+        var name = $"{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid().ToString("N")[..6]}{ext}";
+        var result = await Send(HttpMethod.Put, Base + $"/contents/{folder}/{name}", new {
+            message = $"Upload image {name}",
+            content = Convert.ToBase64String(await File.ReadAllBytesAsync(file)),
+            branch
+        });
+        return result?["content"]?["download_url"]?.GetValue<string>()
+            ?? throw new Exception("图片已提交，但没有返回图片地址。");
+    }
+
     public async Task<JsonNode?> CreateIssueAsync(string title, string body, string labels)
     {
         var arr = labels.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
