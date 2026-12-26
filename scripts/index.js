@@ -462,19 +462,19 @@ function createReleaseCard(item) {
         links.appendChild(websiteA);
     }
 
-    const share = createElement("button", "share-btn", "复制链接");
-    share.type = "button";
-    share.addEventListener("click", async () => {
-        const url = new URL(location.pathname, location.origin);
-        url.searchParams.set("tool", item.key);
-        url.hash = "tools";
-        try {
-            await navigator.clipboard.writeText(url.href);
-            share.textContent = "已复制";
-        } catch {
-            share.textContent = "复制失败";
-        }
-    });
+    // const share = createElement("button", "share-btn", "复制链接");
+    // share.type = "button";
+    // share.addEventListener("click", async () => {
+    //     const url = new URL(location.pathname, location.origin);
+    //     url.searchParams.set("tool", item.key);
+    //     url.hash = "tools";
+    //     try {
+    //         await navigator.clipboard.writeText(url.href);
+    //         share.textContent = "已复制";
+    //     } catch {
+    //         share.textContent = "复制失败";
+    //     }
+    // });
     links.appendChild(share);
 
     bottom.appendChild(links);
