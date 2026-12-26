@@ -475,7 +475,7 @@ function createReleaseCard(item) {
     //         share.textContent = "复制失败";
     //     }
     // });
-    links.appendChild(share);
+    // links.appendChild(share);
 
     bottom.appendChild(links);
 
