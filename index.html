@@ -3551,8 +3551,18 @@
             if (url) {
                 link.href = url;
                 const when = latest.date ? new Date(latest.date).toLocaleDateString("zh-CN") : "";
-                link.textContent = `最近发布：${latest.title} ${latest.version}${latest.prerelease ? "（预发布）" : ""} ${when}`;
+                link.textContent = `最近发布：${latest.title} ${VersionConvert(latest)} ${when}`;
             }
+        }
+
+        function VersionConvert(d){
+            if(d.prerelease){
+                return d.version.split('-')[1] + "（预发布）";
+            }else if(d.draft){
+                return d.version.split('-')[1] + "（草稿）";
+            }else {
+                return d.version.split('-')[1] + "（正式版）";
+            }    
         }
 
         /* =====================================================
