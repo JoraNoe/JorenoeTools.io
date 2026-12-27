@@ -1,50 +1,64 @@
-// visit-counter.js
+// 访问统计（Upstash）：总访问量、访客数、今日访问量
 (function () {
   const URL = 'https://crisp-mallard-38781.upstash.io';
-  const TOKEN = 'AZd9AAIgcDExZjcyM2EwODlkMzU0MGExODI2NGE0NzQ1MjU5NmYzOQ';
-  const KEY = 'counter';
+  const TOKEN = '这里填第 1 步生成的受限 Token'; // 绝对不要填默认的完整权限 Token
 
-  function render(el, text) {
-    if (el) el.textContent = 'upstash测试使用 ，总访问量：' + text;
+  // 页面里同一个 id 出现了两次，所以全部都要更新
+  function render(id, value) {
+    document.querySelectorAll(`[id="${id}"]`).forEach(el => {
+      el.textContent = value;
+    });
   }
 
-  function mount() {
-    let el = document.getElementById('visit-counter');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'visit-counter';
-      el.style.textAlign = 'center';
-      el.style.padding = '12px';
-      el.style.fontSize = '13px';
-      el.style.color = '#888';
-      document.body.appendChild(el);
-    }
-
-    render(el, '加载中...');
-
-    fetch(`${URL}/incr/${KEY}`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${TOKEN}`
+  // 给每个浏览器生成一个匿名编号，用来统计访客数
+  function getVisitorId() {
+    const newId = Date.now().toString(36) + Math.random().toString(36).slice(2);
+    try {
+      let id = localStorage.getItem('visitor-id');
+      if (!id) {
+        id = newId;
+        localStorage.setItem('visitor-id', id);
       }
-    })
-      .then(res => {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(data => {
-        const count = Number(data.result ?? 0);
-        render(el, count.toLocaleString());
-      })
-      .catch(err => {
-        console.warn('visit counter failed:', err);
-        render(el, '暂不可用');
+      return id;
+    } catch {
+      return newId;
+    }
+  }
+
+  async function count() {
+    const ids = ['busuanzi_site_pv', 'busuanzi_site_uv', 'busuanzi_today_pv'];
+    // 按北京时间划分“今天”，格式 YYYY-MM-DD
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
+
+    try {
+      const res = await fetch(`${URL}/pipeline`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${TOKEN}` },
+        body: JSON.stringify([
+          ['INCR', 'stats:pv'],
+          ['PFADD', 'stats:uv', getVisitorId()],
+          ['PFCOUNT', 'stats:uv'],
+          ['INCR', `stats:pv:${today}`]
+        ]),
+        signal: AbortSignal.timeout(8000)
       });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+
+      const data = await res.json();
+      const failed = data.find(item => item.error);
+      if (failed) throw new Error(failed.error);
+
+      const [pv, , uv, todayPv] = data.map(item => Number(item.result));
+      [pv, uv, todayPv].forEach((n, i) => render(ids[i], n.toLocaleString()));
+    } catch (err) {
+      console.warn('访问统计失败:', err);
+      ids.forEach(id => render(id, '暂不可用'));
+    }
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount);
+    document.addEventListener('DOMContentLoaded', count);
   } else {
-    mount();
+    count();
   }
 })();
