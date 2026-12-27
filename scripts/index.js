@@ -526,21 +526,21 @@ function createAssetRow(asset, primary) {
         [formatSize(asset.size), `${(asset.download_count || 0).toLocaleString()} 次`].filter(Boolean).join(" · ")));
     row.appendChild(link);
 
-    const hash = /^sha256:([0-9a-f]{64})$/i.exec(asset.digest || "")?.[1];
-    if (hash) {
-        const copy = createElement("button", "hash-btn", `SHA256 ${hash.slice(0, 12)}… 复制`);
-        copy.type = "button";
-        copy.title = hash;
-        copy.addEventListener("click", async () => {
-            try {
-                await navigator.clipboard.writeText(hash);
-                copy.textContent = "已复制完整 SHA256";
-            } catch {
-                copy.textContent = hash; // 复制失败时直接显示，方便手动选择
-            }
-        });
-        row.appendChild(copy);
-    }
+    // const hash = /^sha256:([0-9a-f]{64})$/i.exec(asset.digest || "")?.[1];
+    // if (hash) {
+    //     const copy = createElement("button", "hash-btn", `SHA256 ${hash.slice(0, 12)}… 复制`);
+    //     copy.type = "button";
+    //     copy.title = hash;
+    //     copy.addEventListener("click", async () => {
+    //         try {
+    //             await navigator.clipboard.writeText(hash);
+    //             copy.textContent = "已复制完整 SHA256";
+    //         } catch {
+    //             copy.textContent = hash; // 复制失败时直接显示，方便手动选择
+    //         }
+    //     });
+    //     row.appendChild(copy);
+    // }
     return row;
 }
 
