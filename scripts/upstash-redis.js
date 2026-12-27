@@ -1,7 +1,7 @@
 // 访问统计（Upstash）：总访问量、访客数、今日访问量
 (function () {
   const URL = 'https://crisp-mallard-38781.upstash.io';
-  const TOKEN = '这里填第 1 步生成的受限 Token'; // 绝对不要填默认的完整权限 Token
+  const TOKEN = 'AZd9AAIgcDExZjcyM2EwODlkMzU0MGExODI2NGE0NzQ1MjU5NmYzOQ'; 
 
   // 页面里同一个 id 出现了两次，所以全部都要更新
   function render(id, value) {
