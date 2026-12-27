@@ -1,4 +1,4 @@
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Windows;
@@ -43,8 +43,8 @@ public partial class MainWindow : Window
         int darkMode = 1;
         DwmSetWindowAttribute(hwnd, 20, ref darkMode, sizeof(int));
 
-        // 标题栏背景颜色：#090E1A
-        int captionColor = 0x001A0E09;
+        // 标题栏背景颜色：#0E0E11
+        int captionColor = 0x00110E0E;
         DwmSetWindowAttribute(hwnd, 35, ref captionColor, sizeof(int));
 
         // 标题文字颜色：白色
@@ -52,7 +52,7 @@ public partial class MainWindow : Window
         DwmSetWindowAttribute(hwnd, 36, ref textColor, sizeof(int));
 
         // 标题栏边框颜色
-        int borderColor = 0x001A0E09;
+        int borderColor = 0x00110E0E;
         DwmSetWindowAttribute(hwnd, 34, ref borderColor, sizeof(int));
     }
     private void Configure()
@@ -120,9 +120,13 @@ website: {OneLine(WebsiteBox.Text)}
         var dialog = new OpenFileDialog { Filter = "图片|*.png;*.jpg;*.jpeg;*.gif;*.webp" };
         if (dialog.ShowDialog() != true) return null;
         ReadSettings();
-        StatusText.Text = "正在上传图片…";
-        var url = await _github.UploadImageAsync(folder, dialog.FileName, _settings.DefaultBranch);
-        StatusText.Text = $"图片已上传到 {folder}";
+        StatusText.Text = "正在压缩图片…";
+        var before = new FileInfo(dialog.FileName).Length;
+        var (data, ext) = await Task.Run(() => ImageCompressor.Compress(dialog.FileName));
+        var size = $"{FormatBytes(before)} → {FormatBytes(data.Length)}";
+        StatusText.Text = $"正在上传图片（{size}）…";
+        var url = await _github.UploadImageAsync(folder, data, ext, _settings.DefaultBranch);
+        StatusText.Text = $"图片已上传到 {folder}（{size}）";
         return url;
     }
 
