@@ -34,7 +34,7 @@
         "immutable": false,
         "prerelease": false,
         "created_at": "2026-12-27T05:26:20Z",
-        "updated_at": "2026-12-27T05:27:38Z",
+        "updated_at": "2026-12-27T05:34:45Z",
         "published_at": "2026-12-27T05:27:05Z",
         "assets": [
             {
@@ -76,7 +76,7 @@
         ],
         "tarball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/tarball/JorenoeToolsPublishMG-v1.0.3",
         "zipball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/zipball/JorenoeToolsPublishMG-v1.0.3",
-        "body": "<!-- JORENOE_META\nproduct: JorenoeTools\ntitle: 管理Github仓库\nversion: JorenoeToolsPublishMG-v1.0.3\ncategory: personal\nicon: 💻\ndescription: 设置自己的Github>Token 测试链接  即可管理 Release （支持附件上传） 和 Issues （CRUD）\ntechnology: .NET 10 / WPF\nplatform: Windows x64\nwebsite: https://joranoe.github.io/JorenoeTools.io/#tools\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261227-132620-898a34.png\n-->\n\n## 更新内容\r\n更改风格，增加图片压缩功能"
+        "body": "<!-- JORENOE_META\r\nproduct: 管理Github仓库\r\ntitle: 管理Github仓库\r\nversion: JorenoeToolsPublishMG-v1.0.3\r\ncategory: personal\r\nicon: 💻\r\ndescription: 设置自己的Github>Token 测试链接  即可管理 Release （支持附件上传） 和 Issues （CRUD）\r\ntechnology: .NET 10 / WPF\r\nplatform: Windows x64\r\nwebsite: https://joranoe.github.io/JorenoeTools.io/#tools\r\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261227-132620-898a34.png\r\n-->\r\n\r\n## 更新内容\r\n更改风格，增加图片压缩功能"
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/releases/499196506",
