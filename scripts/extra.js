@@ -10,6 +10,7 @@
     // 系统关闭动画效果的访客不显示
     if (!force && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     const c = el('canvas', 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483000');
+    c.className = 'fx-snow';
     document.body.append(c);
     const ctx = c.getContext('2d');
     if (!ctx) return;
@@ -24,7 +25,7 @@
     let last = 0;
     (function fall(now = 0) {
       requestAnimationFrame(fall);
-      if (now - last < 33) return;
+      if (now - last < 33 || document.documentElement.classList.contains('no-fx')) return;
       const k = Math.min(now - last, 100) / 16.7; last = now;
       ctx.clearRect(0, 0, c.width, c.height);
       flakes.forEach(f => {
