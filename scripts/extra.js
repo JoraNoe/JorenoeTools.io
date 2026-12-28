@@ -13,16 +13,25 @@
     document.body.append(c);
     const ctx = c.getContext('2d');
     if (!ctx) return;
-    const flakes = Array.from({ length: 45 }, () => ({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 3 }));
-    (function fall() {
-      if (c.width !== innerWidth || c.height !== innerHeight) { c.width = innerWidth; c.height = innerHeight }
-      ctx.clearRect(0, 0, c.width, c.height);
-      ctx.fillStyle = '#fff'; ctx.shadowColor = '#7aa2ff'; ctx.shadowBlur = 6;
-      flakes.forEach(f => {
-        f.y = (f.y + f.r / 2500) % 1;
-        ctx.beginPath(); ctx.arc(f.x * c.width + Math.sin(f.y * 20 + f.r) * 15, f.y * c.height, f.r, 0, 7); ctx.fill();
-      });
+    const flakes = Array.from({ length: 28 }, () => ({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 3 }));
+    // 带光晕的雪花只画一次，之后直接贴图，避免每帧计算阴影
+    const dot = el('canvas'); dot.width = dot.height = 24;
+    const d2 = dot.getContext('2d');
+    d2.fillStyle = '#fff'; d2.shadowColor = '#7aa2ff'; d2.shadowBlur = 6;
+    d2.beginPath(); d2.arc(12, 12, 6, 0, 7); d2.fill();
+    const resize = () => { c.width = innerWidth; c.height = innerHeight };
+    addEventListener('resize', resize); resize();
+    let last = 0;
+    (function fall(now = 0) {
       requestAnimationFrame(fall);
+      if (now - last < 33) return;
+      const k = Math.min(now - last, 100) / 16.7; last = now;
+      ctx.clearRect(0, 0, c.width, c.height);
+      flakes.forEach(f => {
+        f.y = (f.y + f.r * k / 2500) % 1;
+        const size = f.r * 4;
+        ctx.drawImage(dot, f.x * c.width + Math.sin(f.y * 20 + f.r) * 15 - size / 2, f.y * c.height - size / 2, size, size);
+      });
     })();
   }
 

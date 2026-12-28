@@ -153,3 +153,9 @@ html[data-theme=light] .avatar img{box-shadow:0 0 0 3px #fff,0 0 0 5px #7c5cff,0
 @media(max-width:600px){.rank-row{grid-template-columns:28px 36px 1fr auto;padding:12px 14px}.rank-row .rank-bar{display:none}}
 html[data-theme=light] .rank-medal{color:#3a2a00}
 html[data-theme=light] .rank-section{background:radial-gradient(ellipse at 50% 0%,rgba(245,196,81,.14),transparent 60%)}
+/* ===== 滚动性能优化 ===== */
+header, header.scrolled { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.hero::before { filter: none; animation: none; }
+.gradient-text { animation: none; }
+#jtProg { width: 100%; transform-origin: left; transform: scaleX(0); }
+#goudan { will-change: transform; }

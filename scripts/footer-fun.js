@@ -76,7 +76,12 @@
       el.style.transform = `translateX(${back ? max * 2 - p : p}px)`;
       el.querySelector('span').style.transform = back ? 'none' : 'scaleX(-1)';
     }
-    requestAnimationFrame(run);
+    if (visible) frame = requestAnimationFrame(run);
   };
-  requestAnimationFrame(run);
+  let visible = false, frame = 0;
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    cancelAnimationFrame(frame);
+    if (visible) frame = requestAnimationFrame(run);
+  }).observe(track);
 })();

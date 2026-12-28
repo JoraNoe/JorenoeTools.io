@@ -242,12 +242,18 @@
     document.body.insertAdjacentHTML('afterbegin', '<div id="jtProg"></div>');
     const prog = document.getElementById('jtProg');
     const ids = ['home', 'ranking', 'tools', 'activity', 'about', 'guestbook', 'disclaimer'];
-    const onScroll = () => {
+    const sections = ids.map(i => [i, document.getElementById(i)]);
+    let waiting = false, active = '';
+    const update = () => {
+      waiting = false;
       const h = document.documentElement.scrollHeight - innerHeight;
-      prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
-      let cur = ids[0]; ids.forEach(i => { const s = document.getElementById(i); if (s && s.getBoundingClientRect().top < 140) cur = i });
+      let cur = ids[0]; sections.forEach(([i, s]) => { if (s && s.getBoundingClientRect().top < 140) cur = i });
+      prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+      if (cur === active) return;
+      active = cur;
       document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
     };
+    const onScroll = () => { if (!waiting) { waiting = true; requestAnimationFrame(update) } };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     /* 首页标语 + 鼠标光晕 */
     const desc = document.querySelector('.hero-description');
