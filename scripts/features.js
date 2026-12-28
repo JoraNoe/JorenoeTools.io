@@ -41,6 +41,7 @@
       link.after(row);
     });
     const share = btn('分享', () => copy(location.origin + location.pathname + '#tool-' + encodeURIComponent(item.product), share));
+    share.classList.add('fx-share');
     card.querySelector('.tool-links').append(share);
     return card;
   };

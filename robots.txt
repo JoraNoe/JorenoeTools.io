@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://joranoe.github.io/JorenoeTools.io/sitemap.xml
