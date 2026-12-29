@@ -155,7 +155,7 @@
         "immutable": false,
         "prerelease": false,
         "created_at": "2026-12-29T11:55:24Z",
-        "updated_at": "2026-12-29T12:04:18Z",
+        "updated_at": "2026-12-29T15:59:19Z",
         "published_at": "2026-12-28T13:18:48Z",
         "assets": [
             {
@@ -197,7 +197,7 @@
         ],
         "tarball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/tarball/监控端-v1.0.0",
         "zipball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/zipball/监控端-v1.0.0",
-        "body": "<!-- JORENOE_META\r\nproduct: 监控端\r\ntitle: 监控端\r\nversion: v1.0.0\r\ncategory: personal\r\nicon: 💻\r\ndescription: 监控端\r\ntechnology: .NET 10 / WPF\r\nplatform: Windows x64\r\nwebsite: #\r\n-->\r\n\r\n"
+        "body": "<!-- JORENOE_META\r\nproduct: 监控端\r\ntitle: 监控端\r\nversion: v1.0.0\r\ncategory: personal\r\nicon: 💻\r\ndescription: 监控端\r\ntechnology: .NET 10 / WPF\r\nplatform: Windows x64\r\nwebsite: #\r\n-->\r\n## 更新内容  \r\n安装服务\r\n"
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/releases/499210922",
