@@ -34,12 +34,49 @@
         "immutable": false,
         "prerelease": false,
         "created_at": "2026-12-29T15:21:52Z",
-        "updated_at": "2026-12-29T15:22:27Z",
+        "updated_at": "2026-12-29T16:08:26Z",
         "published_at": "2026-12-29T15:22:27Z",
-        "assets": [],
+        "assets": [
+            {
+                "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/releases/assets/965997724",
+                "id": 965997724,
+                "node_id": "RA_kwDOWAMzhs45k_Sc",
+                "name": "JorenoePrankLab.exe",
+                "label": null,
+                "uploader": {
+                    "login": "JoraNoe",
+                    "id": 57209261,
+                    "node_id": "MDQ6VXNlcjU3MjA5MjYx",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/57209261?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/JoraNoe",
+                    "html_url": "https://github.com/JoraNoe",
+                    "followers_url": "https://api.github.com/users/JoraNoe/followers",
+                    "following_url": "https://api.github.com/users/JoraNoe/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/JoraNoe/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/JoraNoe/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/JoraNoe/subscriptions",
+                    "organizations_url": "https://api.github.com/users/JoraNoe/orgs",
+                    "repos_url": "https://api.github.com/users/JoraNoe/repos",
+                    "events_url": "https://api.github.com/users/JoraNoe/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/JoraNoe/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "content_type": "application/x-msdownload",
+                "state": "uploaded",
+                "size": 139781168,
+                "digest": "sha256:981f98db6be7d969dbec31a94bb69121437dfb0e30ca7004bd20b5a92d148063",
+                "download_count": 0,
+                "created_at": "2026-12-29T15:52:28Z",
+                "updated_at": "2026-12-29T16:08:16Z",
+                "browser_download_url": "https://github.com/JoraNoe/JorenoeTools.io/releases/download/%E6%81%B6%E6%90%9E%E7%97%85%E6%AF%92%E9%9B%86%E5%90%88-v1.0.0/JorenoePrankLab.exe"
+            }
+        ],
         "tarball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/tarball/恶搞病毒集合-v1.0.0",
         "zipball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/zipball/恶搞病毒集合-v1.0.0",
-        "body": "<!-- JORENOE_META\nproduct: 恶搞病毒集合\ntitle: 恶搞病毒集合\nversion: 恶搞病毒集合-v1.0.0\ncategory: personal\nicon: 💻\ndescription: 模拟不会损坏 系统\ntechnology: .NET 10 / WPF\nplatform: Windows x64\nwebsite: #\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261229-232152-32a650.png\n-->\n\n模拟不会损坏 系统"
+        "body": "<!-- JORENOE_META\r\nproduct: 恶搞病毒集合\r\ntitle: 恶搞病毒集合\r\nversion: 恶搞病毒集合-v1.0.0\r\ncategory: personal\r\nicon: 💻\r\ndescription: 模拟不会损坏 系统\r\ntechnology: .NET 10 / WPF\r\nplatform: Windows x64\r\nwebsite: #\r\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261229-232152-32a650.png\r\n-->\r\n\r\n# 模拟不会损坏 系统"
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/releases/500990474",
