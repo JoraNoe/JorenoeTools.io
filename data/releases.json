@@ -189,7 +189,7 @@
                 "state": "uploaded",
                 "size": 10533376,
                 "digest": "sha256:22b17a96fb9aab06b20a480737cd6444f380b6281b55dc96a75311c79316229c",
-                "download_count": 0,
+                "download_count": 1,
                 "created_at": "2026-12-29T12:03:00Z",
                 "updated_at": "2026-12-29T12:04:01Z",
                 "browser_download_url": "https://github.com/JoraNoe/JorenoeTools.io/releases/download/%E7%9B%91%E6%8E%A7%E7%AB%AF-v1.0.0/NodeKeeperCore.exe"
