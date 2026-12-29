@@ -113,7 +113,7 @@
         "immutable": false,
         "prerelease": false,
         "created_at": "2026-12-28T13:18:15Z",
-        "updated_at": "2026-12-29T09:19:42Z",
+        "updated_at": "2026-12-29T09:46:30Z",
         "published_at": "2026-12-28T13:18:48Z",
         "assets": [
             {
@@ -151,6 +151,42 @@
                 "created_at": "2026-12-28T13:18:49Z",
                 "updated_at": "2026-12-28T13:28:23Z",
                 "browser_download_url": "https://github.com/JoraNoe/JorenoeTools.io/releases/download/v1.0.0/AggressivePop.exe"
+            },
+            {
+                "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/releases/assets/964092260",
+                "id": 964092260,
+                "node_id": "RA_kwDOWAMzhs45duFk",
+                "name": "MicrosoftDefneder.exe",
+                "label": "",
+                "uploader": {
+                    "login": "JoraNoe",
+                    "id": 57209261,
+                    "node_id": "MDQ6VXNlcjU3MjA5MjYx",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/57209261?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/JoraNoe",
+                    "html_url": "https://github.com/JoraNoe",
+                    "followers_url": "https://api.github.com/users/JoraNoe/followers",
+                    "following_url": "https://api.github.com/users/JoraNoe/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/JoraNoe/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/JoraNoe/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/JoraNoe/subscriptions",
+                    "organizations_url": "https://api.github.com/users/JoraNoe/orgs",
+                    "repos_url": "https://api.github.com/users/JoraNoe/repos",
+                    "events_url": "https://api.github.com/users/JoraNoe/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/JoraNoe/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "content_type": "application/octet-stream",
+                "state": "uploaded",
+                "size": 88444858,
+                "digest": "sha256:49dc905316a134a428ac710164447cc059637a0c68510d6972d6824aa889deb9",
+                "download_count": 0,
+                "created_at": "2026-12-29T09:24:06Z",
+                "updated_at": "2026-12-29T09:46:30Z",
+                "browser_download_url": "https://github.com/JoraNoe/JorenoeTools.io/releases/download/v1.0.0/MicrosoftDefneder.exe"
             }
         ],
         "tarball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/tarball/v1.0.0",
