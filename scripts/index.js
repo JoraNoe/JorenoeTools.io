@@ -1083,6 +1083,93 @@ async function fetchAllIssues() {
         );
 }
 
+/* =====================================================
+   渲染 Issue 下的评论列表（只读展示，写评论跳转 GitHub）
+===================================================== */
+
+function sanitizeRenderedLinksAndImages(container) {
+    container.querySelectorAll("a").forEach(link => {
+        const safe = safeUrl(link.getAttribute("href"));
+        if (!safe) {
+            link.removeAttribute("href");
+            return;
+        }
+        link.href = safe;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+    });
+    container.querySelectorAll("img").forEach(img => {
+        const safe = safeUrl(img.getAttribute("src"));
+        if (!safe) img.remove();
+        else {
+            img.src = safe;
+            img.loading = "lazy";
+            img.referrerPolicy = "no-referrer";
+        }
+    });
+}
+
+function createCommentItem(comment) {
+    const item = createElement("div", "activity-comment");
+
+    const header = createElement("div", "activity-comment-header");
+
+    const avatarSrc = safeUrl(comment.user?.avatar_url);
+    if (avatarSrc) {
+        const avatar = document.createElement("img");
+        avatar.className = "activity-comment-avatar";
+        avatar.loading = "lazy";
+        avatar.referrerPolicy = "no-referrer";
+        avatar.alt = comment.user?.login || "GitHub";
+        avatar.src = avatarSrc;
+        header.appendChild(avatar);
+    } else {
+        const avatarFallback = createElement("div", "activity-comment-avatar activity-comment-avatar-fallback");
+        avatarFallback.appendChild(createIcon("user-round"));
+        header.appendChild(avatarFallback);
+    }
+
+    const who = createElement("div", "activity-comment-who");
+
+    const authorHref = safeUrl(comment.user?.html_url);
+    const author = authorHref ? document.createElement("a") : createElement("span");
+    if (authorHref) {
+        author.href = authorHref;
+        author.target = "_blank";
+        author.rel = "noopener noreferrer";
+    }
+    author.className = "activity-comment-author";
+    author.textContent = comment.user?.login || "未知作者";
+    who.appendChild(author);
+
+    who.appendChild(createElement("span", "activity-comment-time", formatIssueDate(comment.created_at)));
+
+    header.appendChild(who);
+    item.appendChild(header);
+
+    const body = createElement("div", "activity-comment-body activity-content-body");
+    body.innerHTML = renderIssueBody(comment.body);
+    sanitizeRenderedLinksAndImages(body);
+    item.appendChild(body);
+
+    return item;
+}
+
+function createCommentsBlock(commentsData) {
+    const wrap = createElement("div", "activity-comments");
+
+    const heading = createElement("div", "activity-comments-heading");
+    heading.appendChild(createIcon("messages-square"));
+    heading.appendChild(document.createTextNode(`${commentsData.length} 条评论`));
+    wrap.appendChild(heading);
+
+    const list = createElement("div", "activity-comments-list");
+    commentsData.forEach(comment => list.appendChild(createCommentItem(comment)));
+    wrap.appendChild(list);
+
+    return wrap;
+}
+
 function createIssueCard(issue) {
     const entry = createElement("div", "activity-item");
 
@@ -1166,6 +1253,10 @@ function createIssueCard(issue) {
         }
     });
     content.appendChild(body);
+
+    if (Array.isArray(issue.comments_data) && issue.comments_data.length) {
+        content.appendChild(createCommentsBlock(issue.comments_data));
+    }
 
     const footer = createElement("div", "activity-issue-footer");
     const link = createElement("a");

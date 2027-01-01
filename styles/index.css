@@ -1720,6 +1720,111 @@
             height: 13px;
         }
 
+        /* ---------- 动态下方的评论列表（只读展示） ---------- */
+
+        .activity-comments {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #202b40;
+        }
+
+        .activity-comments-heading {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 12px;
+            color: #8491a9;
+            font-size: 11px;
+            font-weight: 650;
+            letter-spacing: .3px;
+        }
+
+        .activity-comments-heading i,
+        .activity-comments-heading svg {
+            width: 13px;
+            height: 13px;
+            color: #738cff;
+        }
+
+        .activity-comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .activity-comment {
+            padding: 12px 14px;
+            border: 1px solid #202b40;
+            border-radius: 10px;
+            background: rgba(12, 18, 32, .6);
+        }
+
+        .activity-comment-header {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 8px;
+        }
+
+        .activity-comment-avatar {
+            flex: 0 0 auto;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #293957;
+        }
+
+        .activity-comment-avatar-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #738cff;
+            background: #151f32;
+        }
+
+        .activity-comment-avatar-fallback i,
+        .activity-comment-avatar-fallback svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .activity-comment-who {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .activity-comment-author {
+            color: #e5eaff;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        a.activity-comment-author:hover {
+            color: #aabaff;
+        }
+
+        .activity-comment-time {
+            color: #71809b;
+            font-size: 10px;
+        }
+
+        .activity-comment-body {
+            margin-left: 35px;
+            color: #aab4c8;
+            font-size: 12.5px;
+            line-height: 1.75;
+        }
+
+        @media(max-width:560px) {
+            .activity-comment-body {
+                margin-left: 0;
+            }
+        }
+
         .activity-empty,
         .activity-loading {
             padding: 42px 16px;

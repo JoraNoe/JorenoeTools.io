@@ -136,6 +136,47 @@ async function getIssues() {
     return allIssues;
 }
 
+// ==================== 获取单个 Issue 的评论（只读展示） ====================
+
+async function getIssueComments(issueNumber) {
+    const allComments = [];
+    let page = 1;
+
+    while (true) {
+        const url =
+            `${API_BASE_URL}/issues/${issueNumber}/comments` +
+            `?per_page=100&page=${page}`;
+
+        const comments = await requestGitHub(url);
+
+        if (!Array.isArray(comments) || comments.length === 0) {
+            break;
+        }
+
+        // 只保留前端展示需要的字段，避免 JSON 体积膨胀
+        allComments.push(...comments.map(comment => ({
+            id: comment.id,
+            body: comment.body,
+            created_at: comment.created_at,
+            updated_at: comment.updated_at,
+            html_url: comment.html_url,
+            user: comment.user ? {
+                login: comment.user.login,
+                avatar_url: comment.user.avatar_url,
+                html_url: comment.user.html_url
+            } : null
+        })));
+
+        page++;
+
+        if (comments.length < 100) {
+            break;
+        }
+    }
+
+    return allComments;
+}
+
 // ==================== 保存 JSON 文件 ====================
 
 async function saveJson(filePath, data) {
@@ -191,7 +232,24 @@ async function syncIssues() {
         new Date(a.updated_at || a.created_at || 0)
     );
 
-    // 直接保存 GitHub 原始 Issues 数据
+    // 为每条动态附加评论内容：前台只读展示，写评论仍跳转 GitHub 原始 Issue
+    console.log(`正在同步 ${result.length} 条 Issue 的评论...`);
+
+    for (const issue of result) {
+        if (!issue.comments) {
+            issue.comments_data = [];
+            continue;
+        }
+
+        try {
+            issue.comments_data = await getIssueComments(issue.number);
+        } catch (error) {
+            console.warn(`Issue #${issue.number} 评论获取失败：${error.message}`);
+            issue.comments_data = [];
+        }
+    }
+
+    // 保存 GitHub 原始 Issues 数据（附带 comments_data 评论列表）
     await saveJson(ISSUES_OUTPUT_FILE, result);
 
     console.log(`Issues 同步完成：${result.length} 条`);
