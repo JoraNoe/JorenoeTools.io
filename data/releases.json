@@ -34,7 +34,7 @@
         "immutable": false,
         "prerelease": false,
         "created_at": "2026-12-31T15:54:41Z",
-        "updated_at": "2027-01-01T03:28:08Z",
+        "updated_at": "2027-01-01T04:17:51Z",
         "published_at": "2027-01-01T03:28:03Z",
         "assets": [
             {
@@ -76,7 +76,7 @@
         ],
         "tarball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/tarball/监控端-v1.0.4",
         "zipball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/zipball/监控端-v1.0.4",
-        "body": "<!-- JORENOE_META\nproduct: 监控端\ntitle: 监控端\nversion: 监控端-v1.0.4\ncategory: personal\nicon: 💻\ndescription: 监控端\ntechnology: .NET 10 / WPF\nplatform: Windows x64\nwebsite: #\n-->\n\n监控端，修复Bug ，增加图片传输 "
+        "body": "<!-- JORENOE_META\r\nproduct: 监控端\r\ntitle: 监控端\r\nversion: 监控端-v1.0.4\r\ncategory: personal\r\nicon: 💻\r\ndescription: 监控端，个人备份方便下载，不做分享请勿下载\r\ntechnology: .NET 10 / WPF\r\nplatform: Windows x64\r\nwebsite: #\r\n-->\r\n\r\n监控端，修复Bug ，增加图片传输 个人备份，请勿下载。"
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/releases/505554450",
