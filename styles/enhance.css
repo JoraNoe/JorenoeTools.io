@@ -106,6 +106,15 @@ html[data-theme=light] .activity-state.closed{background:#eceff5;border-color:#d
 html[data-theme=light] :is(.search,.activity-search-box input){color:var(--text)!important}
 html[data-theme=light] .activity-live{background:#e3f7ec;color:#14935f}
 html[data-theme=light] .activity-empty,html[data-theme=light] .activity-loading{background:#fff;border-color:var(--border)}
+html[data-theme=light] .activity-comments{border-color:var(--border)}
+html[data-theme=light] .activity-comments-heading{color:var(--muted)}
+html[data-theme=light] .activity-comments-heading i,html[data-theme=light] .activity-comments-heading svg{color:var(--primary)}
+html[data-theme=light] .activity-comment{background:#fff;border-color:var(--border);box-shadow:0 4px 14px rgba(40,60,120,.05)}
+html[data-theme=light] .activity-comment-avatar{border-color:var(--border)}
+html[data-theme=light] .activity-comment-avatar-fallback{background:var(--soft);color:var(--primary)}
+html[data-theme=light] .activity-comment-author{color:var(--text)}
+html[data-theme=light] a.activity-comment-author:hover{color:var(--primary)}
+html[data-theme=light] .activity-comment-time{color:var(--muted)}
 html[data-theme=light] footer{color:var(--muted);border-color:var(--border)}
 html[data-theme=light] footer strong{color:var(--text)}
 html[data-theme=light] .tools-section,html[data-theme=light] .activity-section{border-color:var(--border)}
