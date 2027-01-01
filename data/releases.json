@@ -587,7 +587,7 @@
         "immutable": false,
         "prerelease": false,
         "created_at": "2026-12-27T05:01:15Z",
-        "updated_at": "2026-12-27T05:03:50Z",
+        "updated_at": "2027-01-01T04:20:49Z",
         "published_at": "2026-12-27T05:03:45Z",
         "assets": [
             {
@@ -629,7 +629,7 @@
         ],
         "tarball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/tarball/Navicat破解Wimmm-v1.0.0",
         "zipball_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/zipball/Navicat破解Wimmm-v1.0.0",
-        "body": "<!-- JORENOE_META\nproduct: Navicat破解Wimmm\ntitle: Navicat破解Wimmm\nversion: Navicat破解Wimmm-v1.0.0\ncategory: developer\nicon: 💻\ndescription: 支持Navicat16-18(最新版本) 如何使用  看\ntechnology: 16，17，18\nplatform: Windows x64\nwebsite: https://github.com/moshowgame/Navicat_Keygen_Patch\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261227-130115-bdfdd9.png\n-->\n\n📥 Step 1: Download Resources / 第一步：下载资源（Wimmm.dll 包括 32  和 64  自己区分使用）\r\n💻 Step 2: Install Navicat / 第二步：安装 Navicat\r\n中文: 下载并安装 Navicat Premium 16/17/18（仅用于学习时，更推荐官方免费版 Navicat Premium Lite）\r\nEnglish: Download and install Navicat Premium 16/17/18. For learning purposes, the official free Navicat Premium Lite is recommended.\r\n🔒 Step 3: Close Program / 第三步：关闭程序\r\nEnglish: Close Navicat completely before proceeding\r\n中文: 安装完成后请勿打开 Navicat，如已打开请先完全退出\r\n🔧 Step 4: Apply Patch / 第四步：应用补丁\r\nEnglish: Unzip and place the correct winmm.dll (match your system architecture) into the Navicat installation folder\r\n中文: 解压并将对应系统版本的 winmm.dll 放置到 Navicat 安装目录\r\n✅ Step 5: Complete / 第五步：完成\r\nEnglish: Finish! Ready to use 🎉\r\n中文: 完成！可以开始使用了 🎉"
+        "body": "<!-- JORENOE_META\r\nproduct: Navicat破解Wimmm\r\ntitle: Navicat破解Wimmm\r\nversion: Navicat破解Wimmm-v1.0.0\r\ncategory: developer\r\nicon: 💻\r\ndescription: 支持Navicat16-18(最新版本) 如何使用  看下面详情👇\r\ntechnology: 16，17，18\r\nplatform: Windows x64\r\nwebsite: https://github.com/moshowgame/Navicat_Keygen_Patch\r\nimage: https://raw.githubusercontent.com/JoraNoe/JorenoeTools.io/main/ReleaseImageStores/20261227-130115-bdfdd9.png\r\n-->\r\n\r\n📥 Step 1: Download Resources / 第一步：下载资源（Wimmm.dll 包括 32  和 64  自己区分使用）\r\n💻 Step 2: Install Navicat / 第二步：安装 Navicat\r\n中文: 下载并安装 Navicat Premium 16/17/18（仅用于学习时，更推荐官方免费版 Navicat Premium Lite）\r\nEnglish: Download and install Navicat Premium 16/17/18. For learning purposes, the official free Navicat Premium Lite is recommended.\r\n🔒 Step 3: Close Program / 第三步：关闭程序\r\nEnglish: Close Navicat completely before proceeding\r\n中文: 安装完成后请勿打开 Navicat，如已打开请先完全退出\r\n🔧 Step 4: Apply Patch / 第四步：应用补丁\r\nEnglish: Unzip and place the correct winmm.dll (match your system architecture) into the Navicat installation folder\r\n中文: 解压并将对应系统版本的 winmm.dll 放置到 Navicat 安装目录\r\n✅ Step 5: Complete / 第五步：完成\r\nEnglish: Finish! Ready to use 🎉\r\n中文: 完成！可以开始使用了 🎉"
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/releases/498528311",
