@@ -79,9 +79,9 @@
             }
         ],
         "milestone": null,
-        "comments": 1,
+        "comments": 2,
         "created_at": "2026-12-04T05:14:59Z",
-        "updated_at": "2026-12-30T22:16:26Z",
+        "updated_at": "2027-01-01T03:33:37Z",
         "closed_at": null,
         "assignee": {
             "login": "JoraNoe",
@@ -141,7 +141,33 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/17/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": [
+            {
+                "id": 8236352289,
+                "body": "感谢，大佬",
+                "created_at": "2026-12-30T22:16:26Z",
+                "updated_at": "2026-12-30T22:16:26Z",
+                "html_url": "https://github.com/JoraNoe/JorenoeTools.io/issues/17#issuecomment-8236352289",
+                "user": {
+                    "login": "WZYBB88",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/373169463?v=4",
+                    "html_url": "https://github.com/WZYBB88"
+                }
+            },
+            {
+                "id": 8272181074,
+                "body": "客气",
+                "created_at": "2027-01-01T03:33:37Z",
+                "updated_at": "2027-01-01T03:33:37Z",
+                "html_url": "https://github.com/JoraNoe/JorenoeTools.io/issues/17#issuecomment-8272181074",
+                "user": {
+                    "login": "JoraNoe",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/57209261?v=4",
+                    "html_url": "https://github.com/JoraNoe"
+                }
+            }
+        ]
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/61",
@@ -234,7 +260,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/61/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/60",
@@ -327,7 +354,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/60/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/59",
@@ -420,7 +448,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/59/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/58",
@@ -513,7 +542,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/58/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/57",
@@ -628,7 +658,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/57/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/55",
@@ -732,7 +763,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/55/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/56",
@@ -825,7 +857,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/56/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/53",
@@ -938,7 +971,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/53/timeline",
         "performed_via_github_app": null,
         "state_reason": "not_planned",
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/52",
@@ -1051,7 +1085,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/52/timeline",
         "performed_via_github_app": null,
         "state_reason": "not_planned",
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/54",
@@ -1144,7 +1179,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/54/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/51",
@@ -1237,7 +1273,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/51/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/49",
@@ -1330,7 +1367,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/49/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/45",
@@ -1411,7 +1449,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/45/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/44",
@@ -1492,7 +1531,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/44/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/43",
@@ -1573,7 +1613,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/43/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/42",
@@ -1654,7 +1695,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/42/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/41",
@@ -1735,7 +1777,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/41/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/40",
@@ -1816,7 +1859,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/40/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/39",
@@ -1897,7 +1941,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/39/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/38",
@@ -1978,7 +2023,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/38/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/37",
@@ -2059,7 +2105,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/37/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/36",
@@ -2140,7 +2187,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/36/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/35",
@@ -2221,7 +2269,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/35/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/34",
@@ -2302,7 +2351,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/34/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/33",
@@ -2383,7 +2433,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/33/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/32",
@@ -2464,7 +2515,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/32/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/31",
@@ -2545,7 +2597,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/31/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/30",
@@ -2626,7 +2679,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/30/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/29",
@@ -2707,7 +2761,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/29/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/28",
@@ -2788,7 +2843,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/28/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/27",
@@ -2869,7 +2925,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/27/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/26",
@@ -2950,7 +3007,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/26/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/24",
@@ -3031,7 +3089,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/24/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/22",
@@ -3112,7 +3171,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/22/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/21",
@@ -3193,7 +3253,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/21/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/19",
@@ -3274,7 +3335,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/19/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/18",
@@ -3355,7 +3417,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/18/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/16",
@@ -3436,7 +3499,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/16/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/15",
@@ -3517,7 +3581,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/15/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/10",
@@ -3598,7 +3663,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/10/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/14",
@@ -3679,7 +3745,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/14/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/13",
@@ -3760,7 +3827,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/13/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/12",
@@ -3841,7 +3909,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/12/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/11",
@@ -3922,7 +3991,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/11/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/9",
@@ -4003,7 +4073,8 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/9/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     },
     {
         "url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/8",
@@ -4084,6 +4155,7 @@
         "timeline_url": "https://api.github.com/repos/JoraNoe/JorenoeTools.io/issues/8/timeline",
         "performed_via_github_app": null,
         "state_reason": null,
-        "pinned_comment": null
+        "pinned_comment": null,
+        "comments_data": []
     }
 ]
